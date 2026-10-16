@@ -309,6 +309,7 @@ typedef struct BgActor {
 #define BGACTOR_1 (1 << 1)
 #define BGACTOR_COLLISION_DISABLED (1 << 2) // The collision of the bgActor is disabled
 #define BGACTOR_CEILING_COLLISION_DISABLED (1 << 3) // The ceilings in the collision of the bgActor are ignored
+#define BGACTOR_FLOOR_COLLISION_DISABLED (1 << 4) // The floors in the collision of the bgActor are ignored
 
 typedef struct DynaCollisionContext {
     /* 0x0000 */ u8 bitFlag;
@@ -419,10 +420,12 @@ s32 BgCheck_AnyLineTest2(CollisionContext* colCtx, Vec3f* posA, Vec3f* posB, Vec
 s32 BgCheck_AnyLineTest3(CollisionContext* colCtx, Vec3f* posA, Vec3f* posB, Vec3f* posResult, CollisionPoly** outPoly,
                          s32 chkWall, s32 chkFloor, s32 chkCeil, s32 chkOneFace, s32* bgId);
 s32 BgCheck_SphVsFirstPoly(CollisionContext* colCtx, Vec3f* center, f32 radius);
+s32 BgCheck_SphVsFirstWall(CollisionContext* colCtx, Vec3f* center, f32 radius);
 s32 DynaPoly_IsBgIdBgActor(s32 bgId);
 void DynaPoly_DisableCollision(struct PlayState* play, DynaCollisionContext* dyna, s32 bgId);
 void DynaPoly_EnableCollision(struct PlayState* play, DynaCollisionContext* dyna, s32 bgId);
 void DynaPoly_DisableCeilingCollision(struct PlayState* play, DynaCollisionContext* dyna, s32 bgId);
+void DynaPoly_DisableFloorCollision(struct PlayState* play, DynaCollisionContext* dyna, s32 bgId);
 s32 DynaPoly_SetBgActor(struct PlayState* play, DynaCollisionContext* dyna, struct Actor* actor,
                         CollisionHeader* colHeader);
 struct DynaPolyActor* DynaPoly_GetActor(CollisionContext* colCtx, s32 bgId);

@@ -266,7 +266,9 @@ void ViMode_UpdateAspectRatio(void) {
     s32 width;
     void* fb;
 
-    switch (ASPECT_RATIO) {
+    if (osMemSize < 0x800000)
+        width = SCREEN_WIDTH_INIT;
+    else switch (ASPECT_RATIO) {
         case 1:
             width = 432;
             break;

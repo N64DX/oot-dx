@@ -54,8 +54,8 @@ Spawn beneath_the_graveyard_sceneEntranceList0x000118[] = {
 };
 
 u16 beneath_the_graveyard_sceneExitList_00011C[] = {
-    ENTR_GLOOMY_GRAVEYARD_1,
     ENTR_GLOOMY_GRAVEYARD_2,
+    ENTR_GLOOMY_GRAVEYARD_3,
 };
 
 EnvLightSettings beneath_the_graveyard_sceneLightSettings0x000120[] = {

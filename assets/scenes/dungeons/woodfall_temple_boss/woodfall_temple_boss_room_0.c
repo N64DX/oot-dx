@@ -12,7 +12,7 @@ SceneCmd woodfall_temple_boss_room_0[] = {
     SCENE_CMD_SKYBOX_DISABLES(true, true),
     SCENE_CMD_TIME_SETTINGS(255, 255, 3),
     SCENE_CMD_ROOM_SHAPE(&woodfall_temple_boss_room_0RoomShapeCullable_0001F0),
-    SCENE_CMD_OBJECT_LIST(13, woodfall_temple_boss_room_0ObjectList_000040),
+    SCENE_CMD_OBJECT_LIST(14, woodfall_temple_boss_room_0ObjectList_000040),
     SCENE_CMD_ACTOR_LIST(21, woodfall_temple_boss_room_0ActorEntry_000050),
     SCENE_CMD_END(),
 };
@@ -31,28 +31,29 @@ s16 woodfall_temple_boss_room_0ObjectList_000040[] = {
     OBJECT_DINOFOS,
     OBJECT_SK2,
     OBJECT_IK,
+    OBJECT_WOOD_PILLAR,
 };
 
 ActorEntry woodfall_temple_boss_room_0ActorEntry_000050[] = {
-    { ACTOR_EN_DEKUNUTSBOSS, {    0 , 0,    0 }, { 0, 0, 0 }, 0x03FE }, // Clear: 00, Switch: 10
-    { ACTOR_EN_KUSA,         { -315,  0, -690 }, { 0, 0, 0 }, 0x007B },
-    { ACTOR_EN_KUSA,         {  315,  0, -690 }, { 0, 0, 0 }, 0x002B },
-    { ACTOR_EN_KUSA,         { -390,  0, -660 }, { 0, 0, 0 }, 0x002B },
-    { ACTOR_EN_KUSA,         {  390,  0, -660 }, { 0, 0, 0 }, 0x007B },
-    { ACTOR_EN_KUSA,         { -660,  0, -390 }, { 0, 0, 0 }, 0x007B },
-    { ACTOR_EN_KUSA,         {  660,  0, -390 }, { 0, 0, 0 }, 0x002B },
-    { ACTOR_EN_KUSA,         { -690,  0, -315 }, { 0, 0, 0 }, 0x002B },
-    { ACTOR_EN_KUSA,         {  690,  0, -315 }, { 0, 0, 0 }, 0x007B },
-    { ACTOR_EN_KUSA,         { -690,  0,  315 }, { 0, 0, 0 }, 0x007B },
-    { ACTOR_EN_KUSA,         {  690,  0,  315 }, { 0, 0, 0 }, 0x002B },
-    { ACTOR_EN_KUSA,         { -660,  0,  390 }, { 0, 0, 0 }, 0x002B },
-    { ACTOR_EN_KUSA,         {  660,  0,  390 }, { 0, 0, 0 }, 0x007B },
-    { ACTOR_EN_KUSA,         {  390,  0,  660 }, { 0, 0, 0 }, 0x002B },
-    { ACTOR_EN_KUSA,         { -390,  0,  660 }, { 0, 0, 0 }, 0x007B },
-    { ACTOR_EN_KUSA,         {  315,  0,  690 }, { 0, 0, 0 }, 0x007B },
-    { ACTOR_EN_KUSA,         { -315,  0,  690 }, { 0, 0, 0 }, 0x002B },
-    { ACTOR_OBJ_SYOKUDAI,    {  360,  0,  690 }, { 0, 0, 0 }, 0x1050 }, // Sets switch: 0x10
-    { ACTOR_OBJ_SYOKUDAI,    { -360,  0,  690 }, { 0, 0, 0 }, 0x1050 }, // Sets switch: 0x10
+    { ACTOR_EN_DEKUNUTSBOSS, {    0 , 0,    0 }, { 0, 0, 0 }, 0x03FE }, // Clear: 00, Switch: 3E
+    { ACTOR_EN_KUSA,         { -315,  0, -690 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         {  315,  0, -690 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         { -390,  0, -660 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         {  390,  0, -660 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         { -660,  0, -390 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         {  660,  0, -390 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         { -690,  0, -315 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         {  690,  0, -315 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         { -690,  0,  315 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         {  690,  0,  315 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         { -660,  0,  390 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         {  660,  0,  390 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         {  390,  0,  660 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         { -390,  0,  660 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         {  315,  0,  690 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_EN_KUSA,         { -315,  0,  690 }, { 0, 0, 0 }, 0x0003 },
+    { ACTOR_BG_WOOD_PILLAR,  {  360,  0,  690 }, { 0, 0, 0 }, 0x10BE }, // Switch: 0x3E
+    { ACTOR_BG_WOOD_PILLAR,  { -360,  0,  690 }, { 0, 0, 0 }, 0x10BE }, // Switch: 0x3E
     { ACTOR_EN_KAREBABA,     {  690,  0,    0 }, { 0, 0, 0 }, 0x0000 },
     { ACTOR_EN_KAREBABA,     { -690,  0,    0 }, { 0, 0, 0 }, 0x0000 },
 };

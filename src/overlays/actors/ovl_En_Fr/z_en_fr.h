@@ -7,7 +7,6 @@
 
 struct EnFr;
 
-
 #define FROG_GET_INDEX(region, index)       (((region-1) * 4) + index - 1)
 #define FROG_SET_INDEX_BIT(region, index)   (gSaveContext.save.info.frogQuest.found |= (1 << FROG_GET_INDEX(region, index)))
 #define FROG_GET_INDEX_BIT(region, index)   (gSaveContext.save.info.frogQuest.found &  (1 << FROG_GET_INDEX(region, index)))

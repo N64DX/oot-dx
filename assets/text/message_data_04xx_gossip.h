@@ -784,8 +784,8 @@ MSG(
 BOX_BREAK
 
 "There are frog groups in:\n"
-"Spring Lake, Goron Mines, Woodfall,\n"
-"Forbidden Woods and Stone Tower."
+"Spring Lake, Goron Village, Woodfall,\n"
+"Forbidden Woods and Great Bay."
 ),
 MSG(),
 MSG()

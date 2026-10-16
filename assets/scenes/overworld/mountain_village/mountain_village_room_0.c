@@ -5,6 +5,7 @@
 #include "array_count.h"
 #include "gfx.h"
 #include "object.h"
+#include "item.h"
 
 SceneCmd mountain_village_room_0[] = {
     SCENE_CMD_ALTERNATE_HEADER_LIST(mountain_village_room_0AlternateHeaders),
@@ -42,45 +43,45 @@ s16 mountain_village_room_0ObjectList_00004C[] = {
 };
 
 ActorEntry mountain_village_room_0ActorEntry_000074[] = {
-    { ACTOR_EN_KAKASI2,        {   510,  363,   900 }, {    0,      0, 14 }, 0x053E }, // Switch: 3E
-    { ACTOR_OBJ_SYOKUDAI,      {  -818,    8,  -170 }, {    0, 0x1770,  0 }, 0x243F },
-    { ACTOR_OBJ_COMB,          {  1025,  271,   695 }, {    0, 0xFE0C,  0 }, 0x0081 },
-    { ACTOR_EN_ITEM00,         {    79,  -30,   807 }, {    0,      0,  0 }, 0x0902 }, // Collect: 09
-    { ACTOR_OBJ_TSUBO,         {   510,  363,   700 }, {    0,      0,  0 }, 0x3914 }, // Collect: 1C
-    { ACTOR_EN_GS,             {  -805,    4,  1346 }, {    0, 0x63F0,  0 }, 0xFF23 },
-    { ACTOR_EN_RIVER_SOUND,    { -1217,   16,   450 }, {    0,      0,  0 }, 0x0003 },
-    { ACTOR_BG_SPOT18_SHUTTER, {   470, 1408, -1575 }, {    0, 0xF830,  0 }, 0x00FF },
-    { ACTOR_OBJ_HAMISHI,       {   146,  -30,   831 }, {    0,      0,  0 }, 0x0200 }, // Switch: 00
-    { ACTOR_OBJ_HAMISHI,       {   147,  -30,   770 }, {    0,      0,  0 }, 0x0001 }, // Switch: 01
-    { ACTOR_OBJ_HAMISHI,       {    79,  -30,   805 }, {    0,      0,  0 }, 0x0002 }, // Switch: 02
-    { ACTOR_EN_ISHI,           {   244, 1408, -1322 }, {    0,      0,  0 }, 0x0110 },
-    { ACTOR_EN_ISHI,           {   514, 1408, -1213 }, {    0,      0,  0 }, 0x0110 },
-    { ACTOR_EN_ISHI,           {   654,  -17,   850 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_EN_ISHI,           {   686,  -14,   808 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_EN_ISHI,           {   656,  -20,   936 }, {    0,      0,  0 }, 0x0300 },
-    { ACTOR_EN_ISHI,           {   705,  -18,   973 }, {    0,      0,  0 }, 0x0300 },
-    { ACTOR_EN_ISHI,           {   626,  -20,   892 }, {    0,      0,  0 }, 0x0300 },
-    { ACTOR_EN_KANBAN,         {   -46,  -25,   723 }, {    0, 0xC000,  0 }, 0x0050 }, // Signpost to Blacksmith 
-    { ACTOR_EN_KANBAN,         {  -421,    8,   336 }, {    0, 0x0A8C,  0 }, 0x0051 }, // Signpost near bridge
-    { ACTOR_EN_KANBAN,         {  1761,   15,   986 }, {    0, 0x7A24,  0 }, 0x0052 }, // Signpost towards Goron Caves
-    { ACTOR_EN_KANBAN,         { -1064,    8,   -79 }, {    0, 0x32C8,  0 }, 0x0053 }, // Signpost towards Forbidden Woods
-    { ACTOR_EN_KANBAN,         {   345,    8,  -305 }, {    0,      0,  0 }, 0x0054 }, // Signpost to across the water 
-    { ACTOR_EN_KUSA,           {  -279,  -66,  1379 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_EN_KUSA,           {  -203,  -47,  1155 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_EN_KUSA,           {  -545,   -8,  1069 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_EN_KUSA,           {   781,  -28,  1139 }, {    0,      0,  0 }, 0x1F00 },
-    { ACTOR_OBJ_MURE2,         {   267,  -29,   402 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_OBJ_MURE2,         {    86,   -9,   145 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_OBJ_MURE2,         {   365,  -18,   165 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_OBJ_MURE,          {   292,   50,   230 }, {    0,      0,  0 }, 0x4324 },
-    { ACTOR_OBJ_MURE,          {  -319,    0,  1279 }, {    0,      0,  0 }, 0x5324 },
-    { ACTOR_OBJ_MURE,          {   327,  -30,  -637 }, {    0,      0,  0 }, 0x3322 },
-    { ACTOR_OBJ_MURE,          {  -971,  -30,   457 }, {    0,      0,  0 }, 0x6322 },
-    { ACTOR_OBJ_FLOWERPOT,     {    87,   71,   720 }, {    0,      0,  0 }, 0x4000 }, // Collect: 20, Green Rupee
-    { ACTOR_OBJ_FLOWERPOT,     {    87,   71,   880 }, {    0,      0,  0 }, 0x4400 }, // Collect: 22, Green Rupee
-    { ACTOR_EN_CROW,           {   311,  943,   272 }, {    0,      0,  0 }, 0x0000 },
-    { ACTOR_EN_BEE,            {   219,   13,    71 }, {    0,      0,  0 }, 0x0000 },
-    { ACTOR_EN_BEE,            {  -471,  -10,  1228 }, {    0,      0,  0 }, 0x0000 },
+    { ACTOR_EN_KAKASI2,        {   510,  363,   900 }, { 0,      0, 14 }, 0x053E }, // Switch: 3E
+    { ACTOR_OBJ_SYOKUDAI,      {  -818,    8,  -170 }, { 0, 0x1770,  0 }, 0x243F },
+    { ACTOR_OBJ_COMB,          {  1025,  271,   695 }, { 0, 0xFE0C,  0 }, 0x0081 },
+    { ACTOR_EN_ITEM00,         {    79,  -30,   807 }, { 0,      0,  0 }, 0x0902 }, // Collect: 09
+    { ACTOR_OBJ_TSUBO,         {   510,  363,   700 }, { 0,      0,  0 }, 0x3914 }, // Collect: 1C
+    { ACTOR_EN_GS,             {  -805,    4,  1346 }, { 0, 0x63F0,  0 }, 0xFF23 },
+    { ACTOR_EN_RIVER_SOUND,    { -1217,   16,   450 }, { 0,      0,  0 }, 0x0003 },
+    { ACTOR_BG_SPOT18_SHUTTER, {   470, 1408, -1575 }, { 0, 0xF830,  0 }, 0x00FF },
+    { ACTOR_OBJ_HAMISHI,       {   146,  -30,   831 }, { 0,      0,  0 }, 0x0200 }, // Switch: 00
+    { ACTOR_OBJ_HAMISHI,       {   147,  -30,   770 }, { 0,      0,  0 }, 0x0001 }, // Switch: 01
+    { ACTOR_OBJ_HAMISHI,       {    79,  -30,   805 }, { 0,      0,  0 }, 0x0002 }, // Switch: 02
+    { ACTOR_EN_ISHI,           {   244, 1408, -1322 }, { 0,      0,  0 }, 0x0110 },
+    { ACTOR_EN_ISHI,           {   514, 1408, -1213 }, { 0,      0,  0 }, 0x0110 },
+    { ACTOR_EN_ISHI,           {   654,  -17,   850 }, { 0,      0,  0 }, 0x0200 },
+    { ACTOR_EN_ISHI,           {   686,  -14,   808 }, { 0,      0,  0 }, 0x0200 },
+    { ACTOR_EN_ISHI,           {   656,  -20,   936 }, { 0,      0,  0 }, 0x0300 },
+    { ACTOR_EN_ISHI,           {   705,  -18,   973 }, { 0,      0,  0 }, 0x0300 },
+    { ACTOR_EN_ISHI,           {   626,  -20,   892 }, { 0,      0,  0 }, 0x0300 },
+    { ACTOR_EN_KANBAN,         {   -46,  -25,   723 }, { 0, 0xC000,  0 }, 0x0050 }, // Signpost to Blacksmith 
+    { ACTOR_EN_KANBAN,         {  -421,    8,   336 }, { 0, 0x0A8C,  0 }, 0x0051 }, // Signpost near bridge
+    { ACTOR_EN_KANBAN,         {  1761,   15,   986 }, { 0, 0x7A24,  0 }, 0x0052 }, // Signpost towards Goron Caves
+    { ACTOR_EN_KANBAN,         { -1064,    8,   -79 }, { 0, 0x32C8,  0 }, 0x0053 }, // Signpost towards Forbidden Woods
+    { ACTOR_EN_KANBAN,         {   345,    8,  -305 }, { 0,      0,  0 }, 0x0054 }, // Signpost to across the water 
+    { ACTOR_EN_KUSA,           {  -279,  -66,  1379 }, { 0,      0,  0 }, 0x0200 },
+    { ACTOR_EN_KUSA,           {  -203,  -47,  1155 }, { 0,      0,  0 }, 0x0200 },
+    { ACTOR_EN_KUSA,           {  -545,   -8,  1069 }, { 0,      0,  0 }, 0x0200 },
+    { ACTOR_EN_KUSA,           {   781,  -28,  1139 }, { 0,      0,  0 }, 0x1F00 },
+    { ACTOR_OBJ_MURE2,         {   267,  -29,   402 }, { 0,      0,  0 }, 0x0200 },
+    { ACTOR_OBJ_MURE2,         {    86,   -9,   145 }, { 0,      0,  0 }, 0x0200 },
+    { ACTOR_OBJ_MURE2,         {   365,  -18,   165 }, { 0,      0,  0 }, 0x0200 },
+    { ACTOR_OBJ_MURE,          {   292,   50,   230 }, { 0,      0,  0 }, 0x4324 },
+    { ACTOR_OBJ_MURE,          {  -319,    0,  1279 }, { 0,      0,  0 }, 0x5324 },
+    { ACTOR_OBJ_MURE,          {   327,  -30,  -637 }, { 0,      0,  0 }, 0x3322 },
+    { ACTOR_OBJ_MURE,          {  -971,  -30,   457 }, { 0,      0,  0 }, 0x6322 },
+    { ACTOR_OBJ_FLOWERPOT,     {    87,   71,   720 }, { 0,      0,  0 }, 0x4000 }, // Collect: 20, Green Rupee
+    { ACTOR_OBJ_FLOWERPOT,     {    87,   71,   880 }, { 0,      0,  0 }, 0x4400 }, // Collect: 22, Green Rupee
+    { ACTOR_EN_CROW,           {   311,  943,   272 }, { 0,      0,  0 }, 0x0000 },
+    { ACTOR_EN_BEE,            {   219,   13,    71 }, { 0,      0,  0 }, 0x0000 },
+    { ACTOR_EN_BEE,            {  -471,  -10,  1228 }, { 0,      0,  0 }, 0x0000 },
 };
 
 RoomShapeCullable mountain_village_room_0RoomShapeCullable_0003D0 = { 
@@ -158,69 +159,69 @@ s16 mountain_village_room_0ObjectList_timeskip[] = {
 };
 
 ActorEntry mountain_village_room_0ActorEntry_timeskip[] = {
-    { ACTOR_EN_KAKASI2,        {   510,  363,   900 }, {    0,      0, 14 }, 0x053E }, // Switch: 3E
-    { ACTOR_OBJ_SYOKUDAI,      {  -818,    8,  -170 }, {    0, 0x1770,  0 }, 0x243F },
-    { ACTOR_OBJ_SYOKUDAI3,     {   400,  -40,  -300 }, {    0,      0,  0 }, 0x243F },
-    { ACTOR_OBJ_COMB,          {  1025,  271,   695 }, {    0, 0xFE0C,  0 }, 0x0081 },
-    { ACTOR_EN_ITEM00,         {    79,  -30,   807 }, {    0,      0,  0 }, 0x0902 }, // Collect: 09
-    { ACTOR_OBJ_TSUBO,         {   510,  363,   700 }, {    0,      0,  0 }, 0x3914 }, // Collect: 1C
-    { ACTOR_EN_GS,             {  -805,    4,  1346 }, {    0, 0x63F0,  0 }, 0xFF23 },
-    { ACTOR_EN_RIVER_SOUND,    { -1217,   16,   450 }, {    0,      0,  0 }, 0x0003 },
-    { ACTOR_BG_SPOT18_SHUTTER, {   470, 1408, -1575 }, {    0, 0xF830,  0 }, 0x00FF },
-    { ACTOR_OBJ_HAMISHI,       {   146,  -30,   831 }, {    0,      0,  0 }, 0x0000 }, // Switch: 00
-    { ACTOR_OBJ_HAMISHI,       {   147,  -30,   770 }, {    0,      0,  0 }, 0x0001 }, // Switch: 01
-    { ACTOR_OBJ_HAMISHI,       {    79,  -30,   805 }, {    0,      0,  0 }, 0x0002 }, // Switch: 02
-    { ACTOR_EN_ISHI,           {   244, 1408, -1322 }, {    0,      0,  0 }, 0x0110 },
-    { ACTOR_EN_ISHI,           {   514, 1408, -1213 }, {    0,      0,  0 }, 0x0110 },
-    { ACTOR_EN_ISHI,           {   654,  -17,   850 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_EN_ISHI,           {   686,  -14,   808 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_EN_ISHI,           {   656,  -20,   936 }, {    0,      0,  0 }, 0x0300 },
-    { ACTOR_EN_ISHI,           {   705,  -18,   973 }, {    0,      0,  0 }, 0x0300 },
-    { ACTOR_EN_ISHI,           {   626,  -20,   892 }, {    0,      0,  0 }, 0x0300 },
-    { ACTOR_EN_KANBAN,         {   -46,  -25,   723 }, {    0, 0xC000,  0 }, 0x0050 }, // Signpost to Blacksmith 
-    { ACTOR_EN_KANBAN,         {  -421,    8,   336 }, {    0, 0x0A8C,  0 }, 0x0051 }, // Signpost near bridge
-    { ACTOR_EN_KANBAN,         {  1761,   15,   986 }, {    0, 0x7A24,  0 }, 0x0052 }, // Signpost towards Goron Caves
-    { ACTOR_EN_KANBAN,         { -1064,    8,   -79 }, {    0, 0x32C8,  0 }, 0x0053 }, // Signpost towards Forbidden Woods
-    { ACTOR_EN_KANBAN,         {   345,    8,  -305 }, {    0,      0,  0 }, 0x0054 }, // Signpost to across the water 
-    { ACTOR_EN_KUSA,           {  -279,  -66,  1379 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_EN_KUSA,           {  -203,  -47,  1155 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_EN_KUSA,           {  -545,   -8,  1069 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_EN_KUSA,           {   781,  -28,  1139 }, {    0,      0,  0 }, 0x1F00 },
-    { ACTOR_OBJ_MURE2,         {   267,  -29,   402 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_OBJ_MURE2,         {    86,   -9,   145 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_OBJ_MURE2,         {   365,  -18,   165 }, {    0,      0,  0 }, 0x0200 },
-    { ACTOR_OBJ_MURE,          {   292,   50,   230 }, {    0,      0,  0 }, 0x4324 },
-    { ACTOR_OBJ_MURE,          {  -319,    0,  1279 }, {    0,      0,  0 }, 0x5324 },
-    { ACTOR_OBJ_MURE,          {   327,  -30,  -637 }, {    0,      0,  0 }, 0x3322 },
-    { ACTOR_OBJ_MURE,          {  -971,  -30,   457 }, {    0,      0,  0 }, 0x6322 },
-    { ACTOR_OBJ_FLOWERPOT,     {    87,   71,   720 }, {    0,      0,  0 }, 0x4000 }, // Collect: 20, Green Rupee
-    { ACTOR_OBJ_FLOWERPOT,     {    87,   71,   880 }, {    0,      0,  0 }, 0x4400 }, // Collect: 22, Green Rupee
-    { ACTOR_OBJ_WARPSTONE,     {  -573,    8,  -230 }, {    0,      0,  0 }, 0x0002 }, // Serenade of Water
-    { ACTOR_EN_BEE,            {   219,   13,    71 }, {    0,      0,  0 }, 0x0020 },
-    { ACTOR_EN_GO3,            {   615, 1408, -1438 }, {    0, 0xEE39,  0 }, 0x0003 },
-    { ACTOR_EN_GO3,            {   693, 1408, -1407 }, {    0, 0xEE39,  0 }, 0x0013 },
-    { ACTOR_EN_BOX,            { -1425,    8,   376 }, { 0x3E, 0xADF8,  0 }, 0x4000 }, // Chest: 00
-    { ACTOR_EN_FR,             {  -844,       -5,   836       }, {    0, 0x3900,  0 }, 0x0300 }, // Master Frog
-    { ACTOR_EN_FR,             {  -805,       -5,   917       }, {    0, 0x3E00,  0 }, 0x0121 }, // Yellow (Spring Lake)
-    { ACTOR_EN_FR,             {  -844,       -5,   996       }, {    0, 0x4E00,  0 }, 0x0131 }, // Yellow (Spring Lake)
-    { ACTOR_EN_FR,             {  -884,       -5,   915       }, {    0, 0x4000,  0 }, 0x0141 }, // Yellow (Spring Lake)
-    { ACTOR_EN_FR,             {  -933,       -5,   964       }, {    0, 0x4C00,  0 }, 0x0151 }, // Yellow (Spring Lake)
-    { ACTOR_EN_FR,             {  -805,       -5,   917 - 250 }, {    0, 0x3E00,  0 }, 0x0112 }, // Blue   (Ancient Hollow & Forbidden Woods)
-    { ACTOR_EN_FR,             {  -844,       -5,   996 - 250 }, {    0, 0x4E00,  0 }, 0x0122 }, // Blue   (Ancient Hollow & Forbidden Woods)
-    { ACTOR_EN_FR,             {  -884,       -5,   915 - 250 }, {    0, 0x4000,  0 }, 0x0132 }, // Blue   (Ancient Hollow & Forbidden Woods)
-    { ACTOR_EN_FR,             {  -933,       -5,   964 - 250 }, {    0, 0x4C00,  0 }, 0x0142 }, // Blue   (Ancient Hollow & Forbidden Woods)
-    { ACTOR_EN_FR,             {  -805,       -5,   917 - 400 }, {    0, 0x3E00,  0 }, 0x0113 }, // Red    (Goron Mines)
-    { ACTOR_EN_FR,             {  -844,       -5,   996 - 400 }, {    0, 0x4E00,  0 }, 0x0123 }, // Red    (Goron Mines)
-    { ACTOR_EN_FR,             {  -884,       -5,   915 - 400 }, {    0, 0x4000,  0 }, 0x0133 }, // Red    (Goron Mines) 
-    { ACTOR_EN_FR,             {  -933,       -5,   964 - 400 }, {    0, 0x4C00,  0 }, 0x0143 }, // Red    (Goron Mines) 
-    { ACTOR_EN_FR,             {  -805 - 200, -5,   917       }, {    0, 0x3E00,  0 }, 0x0114 }, // Purple (Woodfall)
-    { ACTOR_EN_FR,             {  -844 - 200, -5,   996       }, {    0, 0x4E00,  0 }, 0x0124 }, // Purple (Woodfall)
-    { ACTOR_EN_FR,             {  -884 - 200, -5,   915       }, {    0, 0x4000,  0 }, 0x0134 }, // Purple (Woodfall)
-    { ACTOR_EN_FR,             {  -933 - 200, -5,   964       }, {    0, 0x4C00,  0 }, 0x0144 }, // Purple (Woodfall)
-    { ACTOR_EN_FR,             {  -805 - 200, -5,   917 - 200 }, {    0, 0x3E00,  0 }, 0x0115 }, // White  (Stone Tower)
-    { ACTOR_EN_FR,             {  -844 - 200, -5,   996 - 200 }, {    0, 0x4E00,  0 }, 0x0125 }, // White  (Stone Tower)
-    { ACTOR_EN_FR,             {  -884 - 200, -5,   915 - 200 }, {    0, 0x4000,  0 }, 0x0135 }, // White  (Stone Tower)
-    { ACTOR_EN_FR,             {  -933 - 200, -5,   964 - 200 }, {    0, 0x4C00,  0 }, 0x0145 }, // White  (Stone Tower)
+    { ACTOR_EN_KAKASI2,        {   510,  363,   900 }, {              0,      0, 14 }, 0x053E }, // Switch: 3E
+    { ACTOR_OBJ_SYOKUDAI,      {  -818,    8,  -170 }, {              0, 0x1770,  0 }, 0x243F },
+    { ACTOR_OBJ_SYOKUDAI3,     {   400,  -40,  -300 }, {              0,      0,  0 }, 0x243F },
+    { ACTOR_OBJ_COMB,          {  1025,  271,   695 }, {              0, 0xFE0C,  0 }, 0x0081 },
+    { ACTOR_EN_ITEM00,         {    79,  -30,   807 }, {              0,      0,  0 }, 0x0902 }, // Collect: 09
+    { ACTOR_OBJ_TSUBO,         {   510,  363,   700 }, {              0,      0,  0 }, 0x3914 }, // Collect: 1C
+    { ACTOR_EN_GS,             {  -805,    4,  1346 }, {              0, 0x63F0,  0 }, 0xFF23 },
+    { ACTOR_EN_RIVER_SOUND,    { -1217,   16,   450 }, {              0,      0,  0 }, 0x0003 },
+    { ACTOR_BG_SPOT18_SHUTTER, {   470, 1408, -1575 }, {              0, 0xF830,  0 }, 0x00FF },
+    { ACTOR_OBJ_HAMISHI,       {   146,  -30,   831 }, {              0,      0,  0 }, 0x0000 }, // Switch: 00
+    { ACTOR_OBJ_HAMISHI,       {   147,  -30,   770 }, {              0,      0,  0 }, 0x0001 }, // Switch: 01
+    { ACTOR_OBJ_HAMISHI,       {    79,  -30,   805 }, {              0,      0,  0 }, 0x0002 }, // Switch: 02
+    { ACTOR_EN_ISHI,           {   244, 1408, -1322 }, {              0,      0,  0 }, 0x0110 },
+    { ACTOR_EN_ISHI,           {   514, 1408, -1213 }, {              0,      0,  0 }, 0x0110 },
+    { ACTOR_EN_ISHI,           {   654,  -17,   850 }, {              0,      0,  0 }, 0x0200 },
+    { ACTOR_EN_ISHI,           {   686,  -14,   808 }, {              0,      0,  0 }, 0x0200 },
+    { ACTOR_EN_ISHI,           {   656,  -20,   936 }, {              0,      0,  0 }, 0x0300 },
+    { ACTOR_EN_ISHI,           {   705,  -18,   973 }, {              0,      0,  0 }, 0x0300 },
+    { ACTOR_EN_ISHI,           {   626,  -20,   892 }, {              0,      0,  0 }, 0x0300 },
+    { ACTOR_EN_KANBAN,         {   -46,  -25,   723 }, {              0, 0xC000,  0 }, 0x0050 }, // Signpost to Blacksmith 
+    { ACTOR_EN_KANBAN,         {  -421,    8,   336 }, {              0, 0x0A8C,  0 }, 0x0051 }, // Signpost near bridge
+    { ACTOR_EN_KANBAN,         {  1761,   15,   986 }, {              0, 0x7A24,  0 }, 0x0052 }, // Signpost towards Goron Caves
+    { ACTOR_EN_KANBAN,         { -1064,    8,   -79 }, {              0, 0x32C8,  0 }, 0x0053 }, // Signpost towards Forbidden Woods
+    { ACTOR_EN_KANBAN,         {   345,    8,  -305 }, {              0,      0,  0 }, 0x0054 }, // Signpost to across the water 
+    { ACTOR_EN_KUSA,           {  -279,  -66,  1379 }, {              0,      0,  0 }, 0x0200 },
+    { ACTOR_EN_KUSA,           {  -203,  -47,  1155 }, {              0,      0,  0 }, 0x0200 },
+    { ACTOR_EN_KUSA,           {  -545,   -8,  1069 }, {              0,      0,  0 }, 0x0200 },
+    { ACTOR_EN_KUSA,           {   781,  -28,  1139 }, {              0,      0,  0 }, 0x1F00 },
+    { ACTOR_OBJ_MURE2,         {   267,  -29,   402 }, {              0,      0,  0 }, 0x0200 },
+    { ACTOR_OBJ_MURE2,         {    86,   -9,   145 }, {              0,      0,  0 }, 0x0200 },
+    { ACTOR_OBJ_MURE2,         {   365,  -18,   165 }, {              0,      0,  0 }, 0x0200 },
+    { ACTOR_OBJ_MURE,          {   292,   50,   230 }, {              0,      0,  0 }, 0x4324 },
+    { ACTOR_OBJ_MURE,          {  -319,    0,  1279 }, {              0,      0,  0 }, 0x5324 },
+    { ACTOR_OBJ_MURE,          {   327,  -30,  -637 }, {              0,      0,  0 }, 0x3322 },
+    { ACTOR_OBJ_MURE,          {  -971,  -30,   457 }, {              0,      0,  0 }, 0x6322 },
+    { ACTOR_OBJ_FLOWERPOT,     {    87,   71,   720 }, {              0,      0,  0 }, 0x4000 }, // Collect: 20, Green Rupee
+    { ACTOR_OBJ_FLOWERPOT,     {    87,   71,   880 }, {              0,      0,  0 }, 0x4400 }, // Collect: 22, Green Rupee
+    { ACTOR_OBJ_WARPSTONE,     {  -573,    8,  -230 }, {              0,      0,  0 }, 0x0002 }, // Serenade of Water
+    { ACTOR_EN_BEE,            {   219,   13,    71 }, {              0,      0,  0 }, 0x0020 },
+    { ACTOR_EN_GO3,            {   615, 1408, -1438 }, {              0, 0xEE39,  0 }, 0x0003 },
+    { ACTOR_EN_GO3,            {   693, 1408, -1407 }, {              0, 0xEE39,  0 }, 0x0013 },
+    { ACTOR_EN_BOX,            { -1425,    8,   376 }, { GI_HEART_PIECE, 0xADF8,  0 }, 0x4000 }, // Chest: 00
+    { ACTOR_EN_FR,    {  -844,       -5,  836       }, {              0, 0x3900,  0 }, 0x0300 }, // Master Frog
+    { ACTOR_EN_FR,    {  -805,       -5,  917       }, {              0, 0x3E00,  0 }, 0x0111 }, // Frog #1: Yellow (Spring Lake)
+    { ACTOR_EN_FR,    {  -844,       -5,  996       }, {              0, 0x4E00,  0 }, 0x0121 }, // Frog #2: Yellow (Spring Lake)
+    { ACTOR_EN_FR,    {  -884,       -5,  915       }, {              0, 0x4000,  0 }, 0x0131 }, // Frog #3: Yellow (Spring Lake)
+    { ACTOR_EN_FR,    {  -933,       -5,  964       }, {              0, 0x4C00,  0 }, 0x0141 }, // Frog #4: Yellow (Spring Lake)
+    { ACTOR_EN_FR,    {  -805,       -5,  917 - 250 }, {              0, 0x3E00,  0 }, 0x8112 }, // Frog #1: Blue   (Forbidden Woods)
+    { ACTOR_EN_FR,    {  -844,       -5,  996 - 250 }, {              0, 0x4E00,  0 }, 0x8122 }, // Frog #2: Blue   (Forbidden Woods)
+    { ACTOR_EN_FR,    {  -884,       -5,  915 - 250 }, {              0, 0x4000,  0 }, 0x8132 }, // Frog #3: Blue   (Forbidden Woods)
+    { ACTOR_EN_FR,    {  -933,       -5,  964 - 250 }, {              0, 0x4C00,  0 }, 0x8142 }, // Frog #4: Blue   (Forbidden Woods)
+    { ACTOR_EN_FR,    {  -805,       -5,  917 - 400 }, {              0, 0x3E00,  0 }, 0x8113 }, // Frog #1: Red    (Goron Village)
+    { ACTOR_EN_FR,    {  -844,       -5,  996 - 400 }, {              0, 0x4E00,  0 }, 0x8123 }, // Frog #2: Red    (Goron Village)
+    { ACTOR_EN_FR,    {  -884,       -5,  915 - 400 }, {              0, 0x4000,  0 }, 0x8133 }, // Frog #3: Red    (Goron Village)
+    { ACTOR_EN_FR,    {  -933,       -5,  964 - 400 }, {              0, 0x4C00,  0 }, 0x8143 }, // Frog #4: Red    (Goron Village)
+    { ACTOR_EN_FR,    {  -805 - 200, -5,  917       }, {              0, 0x3E00,  0 }, 0x8114 }, // Frog #1: Purple (Woodfall)
+    { ACTOR_EN_FR,    {  -844 - 200, -5,  996       }, {              0, 0x4E00,  0 }, 0x8124 }, // Frog #2: Purple (Woodfall)
+    { ACTOR_EN_FR,    {  -884 - 200, -5,  915       }, {              0, 0x4000,  0 }, 0x8134 }, // Frog #3: Purple (Woodfall)
+    { ACTOR_EN_FR,    {  -933 - 200, -5,  964       }, {              0, 0x4C00,  0 }, 0x8144 }, // Frog #4: Purple (Woodfall)
+    { ACTOR_EN_FR,    {  -805 - 200, -5,  917 - 200 }, {              0, 0x3E00,  0 }, 0x8115 }, // Frog #1: White  (Great Bay)
+    { ACTOR_EN_FR,    {  -844 - 200, -5,  996 - 200 }, {              0, 0x4E00,  0 }, 0x8125 }, // Frog #2: White  (Great Bay)
+    { ACTOR_EN_FR,    {  -884 - 200, -5,  915 - 200 }, {              0, 0x4000,  0 }, 0x8135 }, // Frog #3: White  (Great Bay)
+    { ACTOR_EN_FR,    {  -933 - 200, -5,  964 - 200 }, {              0, 0x4C00,  0 }, 0x8145 }, // Frog #4: White  (Great Bay)
 };
 
 RoomShapeCullable mountain_village_room_0RoomShapeCullable_timeskip = { 

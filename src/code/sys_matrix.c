@@ -392,6 +392,13 @@ void Matrix_MultVec3f(Vec3f* src, Vec3f* dest) {
     dest->z = cmf->zw + (cmf->zx * src->x + cmf->zy * src->y + cmf->zz * src->z);
 }
 
+void Matrix_MultVec3fXZ(Vec3f* src, Vec3f* dest) {
+    MtxF* cmf = sCurrentMatrix;
+
+    dest->x = cmf->xw + (cmf->xx * src->x + cmf->xy * src->y + cmf->xz * src->z);
+    dest->z = cmf->zw + (cmf->zx * src->x + cmf->zy * src->y + cmf->zz * src->z);
+}
+
 void Matrix_MtxFCopy(MtxF* dest, MtxF* src) {
     int i;
     f32* destf = (f32*)dest;

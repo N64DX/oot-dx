@@ -14,7 +14,7 @@ SceneCmd ikana_canyon_room_4[] = {
     SCENE_CMD_TIME_SETTINGS(255, 255, 10),
     SCENE_CMD_ROOM_SHAPE(&ikana_canyon_room_4RoomShapeCullable_000140),
     SCENE_CMD_OBJECT_LIST(14, ikana_canyon_room_4ObjectList_000058),
-    SCENE_CMD_ACTOR_LIST(5, ikana_canyon_room_4ActorEntry_000084),
+    SCENE_CMD_ACTOR_LIST(7, ikana_canyon_room_4ActorEntry_000084),
     SCENE_CMD_END(),
 };
 
@@ -42,11 +42,13 @@ s16 ikana_canyon_room_4ObjectList_000058[] = {
 };
 
 ActorEntry ikana_canyon_room_4ActorEntry_000084[] = {
-    { ACTOR_EN_GS,       { 3323, -160, 3940 }, { 0, 0xC800, 0 }, 0xFF25 },
-    { ACTOR_EN_ITEM00,   { 3238, -160, 3901 }, { 0,      0, 0 }, 0x1E06 },
-    { ACTOR_EN_KANBAN,   { 2265, -160, 4554 }, { 0, 0x3D00, 0 }, 0x005B },
-    { ACTOR_EN_SHOPNUTS, { 2657, -160, 4261 }, { 0,      0, 0 }, 0x000C },
-    { ACTOR_BG_WEATHER,  { 2500, -160, 4500 }, { 0,      0, 0 }, 0x6601 },
+    { ACTOR_EN_GS,        { 3323, -160, 3940 }, { 0, 0xC800, 0 }, 0xFF25 },
+    { ACTOR_EN_ITEM00,    { 3238, -160, 3901 }, { 0,      0, 0 }, 0x1E06 }, // Collect: 1E, Piece of Heart
+    { ACTOR_EN_KANBAN,    { 2265, -160, 4554 }, { 0, 0x3D00, 0 }, 0x005B },
+    { ACTOR_EN_SHOPNUTS,  { 2657, -160, 4261 }, { 0,      0, 0 }, 0x000C },
+    { ACTOR_BG_WEATHER,   { 2500, -160, 4500 }, { 0,      0, 0 }, 0x6601 },
+    { ACTOR_OBJ_ETCETERA, { 2659, -160, 4263 }, { 0,      0, 0 }, 0x007F },
+    { ACTOR_OBJ_ETCETERA, { 3212, -160, 3966 }, { 0,      0, 0 }, 0x007F },
 };
 
 RoomShapeCullable ikana_canyon_room_4RoomShapeCullable_000140 = { 

@@ -12,7 +12,7 @@ SceneCmd mountain_smithy_room_0[] = {
     SCENE_CMD_SKYBOX_DISABLES(true, true),
     SCENE_CMD_TIME_SETTINGS(255, 255, 0),
     SCENE_CMD_ROOM_SHAPE(&mountain_smithy_room_0RoomShapeCullable_0000F0),
-    SCENE_CMD_OBJECT_LIST(9, mountain_smithy_room_0ObjectList_000040),
+    SCENE_CMD_OBJECT_LIST(10, mountain_smithy_room_0ObjectList_000040),
     SCENE_CMD_ACTOR_LIST(8, mountain_smithy_room_0ActorEntry_000048),
     SCENE_CMD_END(),
 };
@@ -25,6 +25,7 @@ s16 mountain_smithy_room_0ObjectList_000040[] = {
     OBJECT_GI_SHIELD_1,
     OBJECT_GI_SHIELD_2,
     OBJECT_GI_SHIELD_2_MM,
+    OBJECT_GI_SHIELD_3,
     OBJECT_GI_SHIELD_3_MM,
     OBJECT_GI_SOLDOUT,
 };

@@ -26,6 +26,7 @@
 
 #include "assets/objects/gameplay_field_keep/gameplay_field_keep.h"
 #include "assets/objects/object_fr/object_fr.h"
+#include "assets/objects/object_fr/object_fr_extra.h"
 
 #define FLAGS                                                                                  \
     (ACTOR_FLAG_ATTENTION_ENABLED | ACTOR_FLAG_FRIENDLY | ACTOR_FLAG_UPDATE_CULLING_DISABLED | \
@@ -379,7 +380,8 @@ void EnFr_Update(Actor* thisx, PlayState* play) {
     s32 frogIndex;
     s32 pad2;
 
-    if (this->type != FROG_ZORAS_RIVER) {
+    if (Object_IsLoaded(&play->objectCtx, this->requiredObjectSlot) && this->type != FROG_ZORAS_RIVER) {
+        this->actor.flags &= ~(ACTOR_FLAG_UPDATE_DURING_OCARINA | ACTOR_FLAG_UPDATE_CULLING_DISABLED);
         Collider_InitCylinder(play, &this->collider);
         Collider_SetCylinder(play, &this->collider, &this->actor, &sCylinderInit);
         Actor_SetScale(&this->actor, this->type == FROG_MASTER ? 0.027f : 0.015f);
@@ -1264,16 +1266,18 @@ void EnFr_Draw(Actor* thisx, PlayState* play) {
     EnFr* this = (EnFr*)thisx;
     s16 frogIndex = this->actor.params;
 
-    if (this->type == FROG_RETURNED && (GET_PLAYER(play)->getItemId > 0 || this->actor.xzDistToPlayer > 1000.0f || (Message_GetState(&play->msgCtx) != TEXT_STATE_NONE && !sIsFrogTextbox)))
-        return;
-
     if (this->type != FROG_ZORAS_RIVER) {
         OPEN_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
         Gfx_SetupDL_25Opa(play->state.gfxCtx);
         gDPSetEnvColor(POLY_OPA_DISP++, sEnFrColor[frogIndex].r, sEnFrColor[frogIndex].g, sEnFrColor[frogIndex].b, 255);
         gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_VIRTUAL(eyeTextures[this->eyeTexIndex]));
         gSPSegment(POLY_OPA_DISP++, 0x09, SEGMENTED_TO_VIRTUAL(eyeTextures[this->eyeTexIndex]));
-        SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL, NULL, this);
+        if (this->type == FROG_RETURNED) {
+            MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, play->state.gfxCtx, __FILE__, __LINE__);
+            gSPDisplayList(POLY_OPA_DISP++, gStaticFrogDL);
+        } else {
+            SkelAnime_DrawFlexOpa(play, this->skelAnime.skeleton, this->skelAnime.jointTable, this->skelAnime.dListCount, NULL, NULL, this);
+        }
         CLOSE_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
         return;
     }

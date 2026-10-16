@@ -143,6 +143,9 @@ void MapMark_DrawForDungeon(PlayState* play) {
 
         markPoint = &mapMarkIconData->points[0];
         for (i = 0; i < mapMarkIconData->count; i++) {
+            if (mapMarkIconData->markType == MAP_MARK_BOSS && play->sceneId == SCENE_STONE_TOWER_TEMPLE)
+                break;
+            
             if ((mapMarkIconData->markType != MAP_MARK_CHEST) || !Flags_GetTreasure(play, markPoint->chestFlag)) {
                 markInfo = USE_MM_HUD ? &sMapMarkMMInfoTable[mapMarkIconData->markType] : &sMapMarkInfoTable[mapMarkIconData->markType];
                 markPointX = R_ENABLE_MIRROR == 1 ? gMapData->dungeonXOffset[dungeon][interfaceCtx->mapRoomNum] + MAP_I_TEX_WIDTH - markPoint->x - (markInfo->textureWidth  * 1.0f) : markPoint->x;
@@ -191,6 +194,9 @@ void MapMark_Draw(PlayState* play) {
         case SCENE_GORON_MINES:
         case SCENE_WOODFALL_TEMPLE:
         case SCENE_WOODFALL_TEMPLE_BOSS:
+        case SCENE_STONE_TOWER_TEMPLE:
+        case SCENE_STONE_TOWER_TEMPLE_INV:
+        case SCENE_STONE_TOWER_TEMPLE_BOSS:
             MapMark_DrawForDungeon(play);
             break;
     }

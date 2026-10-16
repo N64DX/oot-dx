@@ -63,7 +63,7 @@ ZBufValConversionEntry sZBufValConversionTable[1 << 3] = {
 u8 gWeatherMode = WEATHER_MODE_CLEAR; // "E_wether_flg"
 
 u8 gLightConfigAfterUnderwater = 0;
-
+u8 sPrevLightConfig = 0xFF;
 u8 gInterruptSongOfStorms = false;
 
 // Indicates whether the skybox is changing to a different index of the same config (based on time)
@@ -650,6 +650,7 @@ void Environment_Init(PlayState* play2, EnvironmentContext* envCtx, s32 unused) 
 
     envCtx->glareAlpha = 0.0f;
     envCtx->lensFlareAlphaScale = 0.0f;
+    sPrevLightConfig = 0xFF;
 
     envCtx->lightSetting = 0;
     envCtx->prevLightSetting = 0;
@@ -2415,11 +2416,25 @@ void Environment_DrawRain(PlayState* play, View* view, GraphicsContext* gfxCtx) 
 }
 
 void Environment_ChangeLightSetting(PlayState* play, u32 lightSetting) {
-    if ((play->envCtx.lightSetting != lightSetting) && (play->envCtx.lightBlend >= 1.0f) &&
-        (play->envCtx.lightSettingOverride == LIGHT_SETTING_OVERRIDE_NONE)) {
-        if (lightSetting >= LIGHT_SETTING_MAX) {
-            lightSetting = 0;
+    if (play->envCtx.lightMode == LIGHT_MODE_TIME) {
+        if (lightSetting == LIGHT_SETTING_MAX) {
+            if (sPrevLightConfig != 0xFF) {
+                play->envCtx.changeLightEnabled = true;
+                play->envCtx.changeLightNextConfig = sPrevLightConfig;
+                play->envCtx.changeDuration = 20;
+                play->envCtx.changeLightTimer = play->envCtx.changeDuration;
+                sPrevLightConfig = 0xFF;
+            }
+        } else if (play->envCtx.changeLightNextConfig != lightSetting) {
+            sPrevLightConfig = play->envCtx.lightConfig;
+            play->envCtx.changeLightEnabled = true;
+            play->envCtx.changeLightNextConfig = lightSetting;
+            play->envCtx.changeDuration = 20;
+            play->envCtx.changeLightTimer = play->envCtx.changeDuration;
         }
+    } else if (play->envCtx.lightSetting != lightSetting && play->envCtx.lightBlend >= 1.0f && play->envCtx.lightSettingOverride == LIGHT_SETTING_OVERRIDE_NONE) {
+        if (lightSetting >= LIGHT_SETTING_MAX)
+            lightSetting = 0;
 
         play->envCtx.lightBlend = 0.0f;
         play->envCtx.prevLightSetting = play->envCtx.lightSetting;
@@ -3303,7 +3318,7 @@ void Environment_WarpSongLeave(PlayState* play) {
 }
 
 s32 Environment_IsSceneUpsideDown(PlayState* play) {
-    if (play->sceneId == SCENE_STONE_TOWER_INVERTED || play->sceneId == SCENE_STONE_TOWER_TEMPLE_INVERTED)
+    if (play->sceneId == SCENE_STONE_TOWER_INV || play->sceneId == SCENE_STONE_TOWER_TEMPLE_INV)
         return true;
     return false;
 }

@@ -13,7 +13,7 @@ SceneCmd goron_village_room_0[] = {
     SCENE_CMD_SKYBOX_DISABLES(false, false),
     SCENE_CMD_TIME_SETTINGS(255, 255, 10),
     SCENE_CMD_ROOM_SHAPE(&goron_village_room_0RoomShapeCullable_0000F0),
-    SCENE_CMD_OBJECT_LIST(11, goron_village_room_0ObjectList_00004C),
+    SCENE_CMD_OBJECT_LIST(12, goron_village_room_0ObjectList_00004C),
     SCENE_CMD_ACTOR_LIST(6, goron_village_room_0ActorEntry_00005C),
     SCENE_CMD_END(),
 };
@@ -36,15 +36,16 @@ s16 goron_village_room_0ObjectList_00004C[] = {
     OBJECT_KIBAKO2,
     OBJECT_KA,
     OBJECT_MAMENOKI,
+    OBJECT_ICE_OBJECTS
 };
 
 ActorEntry goron_village_room_0ActorEntry_00005C[] = {
-    { ACTOR_EN_KANBAN,          {  -982, -200,   171 }, {      0, 0x1111,      0 }, 0x0056 },
-    { ACTOR_EN_KANBAN,          {  1241, -200,  -741 }, {      0, 0xA4FA,      0 }, 0x0057 },
-    { ACTOR_EN_KANBAN,          {  -942, -200, -1866 }, {      0, 0xFDDE,      0 }, 0x0058 },
-    { ACTOR_EN_ITEM00,          {   211,  120,   665 }, {      0,      0,      0 }, 0x1E06 },
-    { ACTOR_BG_ICE_SHELTER,     { -1130, -140, -2050 }, {      0,      0,      0 }, 0x0708 }, // Switch: 08
-    { ACTOR_BG_SPOT18_SHUTTER,  {  -850, -200,    72 }, {      0, 0x0FA0,      0 }, 0x00FF },
+    { ACTOR_EN_KANBAN,      {  -982, -200,   171 }, { 0, 0x1111,      0 }, 0x0056 },
+    { ACTOR_EN_KANBAN,      {  1241, -200,  -741 }, { 0, 0xA4FA,      0 }, 0x0057 },
+    { ACTOR_EN_KANBAN,      {  -942, -200, -1866 }, { 0, 0xFDDE,      0 }, 0x0058 },
+    { ACTOR_EN_ITEM00,      {   211,  120,   665 }, { 0,      0,      0 }, 0x1E06 },
+    { ACTOR_BG_ICE_SHELTER, { -1130, -140, -2050 }, { 0,      0,      0 }, 0x0708 }, // Switch: 08
+    { ACTOR_BG_TOBIRA01,    {  -868, -200,    26 }, { 0, 0x0FA0,      1 }, 0xFF01 },
 };
 
 RoomShapeCullable goron_village_room_0RoomShapeCullable_0000F0 = { 
@@ -103,7 +104,7 @@ SceneCmd goron_village_room_0Set_timeskip[] = {
     SCENE_CMD_SKYBOX_DISABLES(false, false),
     SCENE_CMD_TIME_SETTINGS(255, 255, 10),
     SCENE_CMD_ROOM_SHAPE(&goron_village_room_0RoomShapeCullable_0000F0),
-    SCENE_CMD_OBJECT_LIST(14, goron_village_room_0ObjectList_timeskip),
+    SCENE_CMD_OBJECT_LIST(15, goron_village_room_0ObjectList_timeskip),
     SCENE_CMD_ACTOR_LIST(12, goron_village_room_0ActorEntry_timeskip),
     SCENE_CMD_END(),
 };
@@ -120,24 +121,25 @@ s16 goron_village_room_0ObjectList_timeskip[] = {
     OBJECT_KIBAKO2,
     OBJECT_KA,
     OBJECT_MAMENOKI,
+    OBJECT_ICE_OBJECTS,
     OBJECT_FR,
     OBJECT_SEK,
     OBJECT_BEAST,
 };
 
 ActorEntry goron_village_room_0ActorEntry_timeskip[] = {
-    { ACTOR_EN_KANBAN,          {  -982, -200,   171 }, {      0, 0x1111,      0 }, 0x0056 },
-    { ACTOR_EN_KANBAN,          {  1241, -200,  -741 }, {      0, 0xA4FA,      0 }, 0x0057 },
-    { ACTOR_EN_KANBAN,          {  -942, -200, -1866 }, {      0, 0xFDDE,      0 }, 0x0058 },
-    { ACTOR_EN_ITEM00,          {   211,  120,   665 }, {      0,      0,      0 }, 0x1E06 },
-    { ACTOR_EN_SHOPNUTS,        {   165, -200,   488 }, {      0, 0x8BFC,      0 }, 0x000B },
-    { ACTOR_BG_ICE_SHELTER,     { -1130, -140, -2050 }, {      0,      0,      0 }, 0x0708 }, // Switch: 08
-    { ACTOR_BG_SPOT18_SHUTTER,  {  -850, -200,    72 }, {      0, 0x0FA0,      0 }, 0x00FF },
-    { ACTOR_OBJ_BEAN,           {   250, -200,   450 }, {      0,      0,      0 }, 0x010A }, // Switch: 0A
-    { ACTOR_EN_GO3,             {  -665, -200,    50 }, {      0, 0x0FA0,      0 }, 0x0001 },
-    { ACTOR_EN_WEATHER_TAG,     {   400,  200,  1000 }, {      0,      0,      0 }, 0x2008 },
-    { ACTOR_EN_BEAST,           {  -900, -200, -1600 }, {      0, 0x2EE0,      0 }, 0x9F00 }, // Switch: 1F
-    { ACTOR_OBJ_WARPSTONE,      {  1070, -200,  -925 }, {      0, 0x5000,      0 }, 0x0001 }, // Bolero of Fire
+    { ACTOR_EN_KANBAN,      {  -982, -200,   171 }, { 0, 0x1111,      0 }, 0x0056 },
+    { ACTOR_EN_KANBAN,      {  1241, -200,  -741 }, { 0, 0xA4FA,      0 }, 0x0057 },
+    { ACTOR_EN_KANBAN,      {  -942, -200, -1866 }, { 0, 0xFDDE,      0 }, 0x0058 },
+    { ACTOR_EN_ITEM00,      {   211,  120,   665 }, { 0,      0,      0 }, 0x1E06 },
+    { ACTOR_EN_SHOPNUTS,    {   165, -200,   488 }, { 0, 0x8BFC,      0 }, 0x000B },
+    { ACTOR_BG_ICE_SHELTER, { -1130, -140, -2050 }, { 0,      0,      0 }, 0x0708 }, // Switch: 08
+    { ACTOR_BG_TOBIRA01,    {  -868, -200,    26 }, { 0, 0x0FA0,      1 }, 0xFF00 },
+    { ACTOR_OBJ_BEAN,       {   250, -200,   450 }, { 0,      0,      0 }, 0x010A }, // Switch: 0A
+    { ACTOR_EN_GO3,         {  -665, -200,    50 }, { 0, 0x0FA0,      0 }, 0x0001 },
+    { ACTOR_EN_WEATHER_TAG, {   400,  200,  1000 }, { 0,      0,      0 }, 0x2008 },
+    { ACTOR_EN_BEAST,       {  -900, -200, -1600 }, { 0, 0x2EE0,      0 }, 0x9F00 }, // Switch: 1F
+    { ACTOR_OBJ_WARPSTONE,  {  1070, -200,  -925 }, { 0, 0x5000,      0 }, 0x0001 }, // Bolero of Fire
 };
 
 SceneCmd goron_village_room_0Set_cleansed[] = {
@@ -163,9 +165,9 @@ s16 goron_village_room_0ObjectList_cleansed[] = {
     OBJECT_KIBAKO2,
     OBJECT_KA,
     OBJECT_MAMENOKI,
+    OBJECT_ICE_OBJECTS,
     OBJECT_FR,
     OBJECT_SEK,
-    OBJECT_ICE_OBJECTS,
 };
 
 ActorEntry goron_village_room_0ActorEntry_cleansed[] = {
