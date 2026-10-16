@@ -81,7 +81,7 @@ void ItemEditor_SetCQItem(u8 firstItem, u8 lastItem, u8 slot, PlayState* play) {
 
 void ItemEditor_SetArrow(u8 item, u8 upgrade, u8 slot, PlayState* play) {
     if (!IS_CHILD_QUEST) {
-        gSaveContext.save.info.inventory.items[slot] = (gSaveContext.save.info.inventory.items[slot] == ITEM_NONE ? item : ITEM_NONE);
+        gSaveContext.save.info.inventory.items[slot] = (gSaveContext.save.info.inventory.items[slot] == item ? ITEM_NONE : item);
         if (SLOT(item))
             gSaveContext.save.info.upgradeItems |= gBitFlags[upgrade];
         else gSaveContext.save.info.upgradeItems &= ~gBitFlags[upgrade];
@@ -222,9 +222,13 @@ void ItemEditor_SetEquipment(u8 item, u8 type, u8 upgrade, PlayState* play) {
                 if (!CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_DEKU)) {
                     gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG_ALT(type, item);
                     gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_WOODEN];
+                    if (HAS_SHIELD_DURABILITY)
+                        DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_DEKU)), ITEM_ICON_SIZE, __FILE__, __LINE__);
                 } else if (!CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN)) {
                     gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG_ALT(type, item);
                     gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_SHIELD_WOODEN];
+                    if (HAS_SHIELD_DURABILITY)
+                        DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_WOODEN)), ITEM_ICON_SIZE, __FILE__, __LINE__);
                 } else {
                     gSaveContext.save.info.inventory.equipment &= ~OWNED_EQUIP_FLAG_ALT(type, item);
                     gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_WOODEN];
@@ -233,18 +237,39 @@ void ItemEditor_SetEquipment(u8 item, u8 type, u8 upgrade, PlayState* play) {
                 if (!CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_HEROS)) {
                     gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG_ALT(type, item);
                     gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_METAL];
+                    if (HAS_SHIELD_DURABILITY)
+                        DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_HEROS)), ITEM_ICON_SIZE, __FILE__, __LINE__);
                 } else if (!CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL)) {
                     gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG_ALT(type, item);
                     gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_SHIELD_METAL];
+                    if (HAS_SHIELD_DURABILITY)
+                        DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_METAL)), ITEM_ICON_SIZE, __FILE__, __LINE__);
                 } else {
                     gSaveContext.save.info.inventory.equipment &= ~OWNED_EQUIP_FLAG_ALT(type, item);
                     gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_METAL];
+                }
+            } else if (item == EQUIP_INV_SHIELD_MIRROR) {
+                if (!CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_MIRROR)) {
+                    gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG_ALT(type, item);
+                    gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_SACRED];
+                    if (HAS_SHIELD_DURABILITY)
+                        DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_MIRROR)), ITEM_ICON_SIZE, __FILE__, __LINE__);
+                } else if (!CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED)) {
+                    gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG_ALT(type, item);
+                    gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_SHIELD_SACRED];
+                    if (HAS_SHIELD_DURABILITY)
+                        DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_SACRED)), ITEM_ICON_SIZE, __FILE__, __LINE__);
+                } else {
+                    gSaveContext.save.info.inventory.equipment &= ~OWNED_EQUIP_FLAG_ALT(type, item);
+                    gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_SACRED];
                 }
             }
         }
 
         if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == (item + 1) && !CHECK_OWNED_EQUIP_ALT(type, item))
             Inventory_ChangeEquipment(EQUIP_TYPE_SHIELD, EQUIP_VALUE_SHIELD_NONE);
+        if (HAS_SHIELD_DURABILITY)
+            gSaveContext.save.info.shields[item].durability = Player_GetMaxShieldDurability(item+1);
     } else if (type == EQUIP_TYPE_TUNIC) {
         if (CUR_EQUIP_VALUE(EQUIP_TYPE_TUNIC) == (item + 1) && !CHECK_OWNED_EQUIP_ALT(type, item))
             Inventory_ChangeEquipment(EQUIP_TYPE_TUNIC, EQUIP_VALUE_TUNIC_KOKIRI);
@@ -290,17 +315,17 @@ void ItemEditor_SetHealth(u8 type, u8 max, u8 isQuad, PlayState* play) {
     } else {
         health = &gSaveContext.save.info.playerData.healthCapacity;
         maxHealth = max * 0x10;
-        minHealth = 4;
+        minHealth = 0x30;
     }
 
     if (play->state.input[0].press.button == BTN_A) {
-        rounded = (*health / 4) * 4;
-        next = rounded + 4;
+        rounded = (*health / 0x10) * 0x10;
+        next = rounded + 0x10;
         *health = (next <= maxHealth) ? next : maxHealth;
     } else if (play->state.input[0].press.button == BTN_B) {
-        rounded = ((*health + 3) / 4) * 4;
-        prev = rounded - 4;
-        *health = (*health > minHealth) ? ((prev < *health) ? prev : *health - 4) : minHealth;
+        rounded = ((*health + 0xF) / 0x10) * 0x10;
+        prev = rounded - 0x10;
+        *health = (*health > minHealth) ? ((prev < *health) ? prev : *health - 0x10) : minHealth;
     } else if (play->state.input[0].press.button == BTN_CUP) {
         *health = maxHealth;
     } else if (play->state.input[0].press.button == BTN_CDOWN) {
@@ -481,7 +506,7 @@ void ItemEditor_SetFlagsClear(u8 clear, u8 param2, u8 param3, PlayState* play) {
             sf->chest = play->actorCtx.flags.chest = value;
             break;
         case 1:
-            sf->swch = play->actorCtx.flags.swch = play->actorCtx.flags.tempSwch = value;
+            sf->swch = sf->swch2 = play->actorCtx.flags.swch = play->actorCtx.flags.swch2 = play->actorCtx.flags.tempSwch = value;
             break;
         case 2:
             sf->clear = play->actorCtx.flags.clear = play->actorCtx.flags.tempClear = value;
@@ -490,9 +515,8 @@ void ItemEditor_SetFlagsClear(u8 clear, u8 param2, u8 param3, PlayState* play) {
             sf->collect = play->actorCtx.flags.collect = play->actorCtx.flags.tempCollect = value;
             break;
         case 4:
-            sf->extra.quest = value;
-            sf->extra.exit = value;
-            sf->extra.unk = value;
+            sf->quest = value;
+            sf->exit = value;
             break;
         case 5:
             sf->rooms = value;
@@ -507,11 +531,13 @@ char* ItemEditor_GetItem(u8 item, u8 param2, u8 slot) {
     if (IS_CHILD_QUEST) {
         switch (item) {
             case ITEM_ARROW_FIRE:
-                return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_FIRE)  ? "Set" : "None";
+                return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_FIRE)   ? "Set" : "None";
             case ITEM_ARROW_ICE:
-                return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_ICE)   ? "Set" : "None";
+                return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_ICE)    ? "Set" : "None";
             case ITEM_ARROW_LIGHT:
-                return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_LIGHT) ? "Set" : "None";
+                return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_LIGHT)  ? "Set" : "None";
+            case ITEM_ARROW_SILVER:
+                return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_SILVER) ? "Set" : "None";
         }
 
         switch (gSaveContext.save.info.inventory.items[slot]) {
@@ -534,6 +560,11 @@ char* ItemEditor_GetItem(u8 item, u8 param2, u8 slot) {
         }
     }
 
+    if (item == ITEM_ARROW_LIGHT)
+        return gSaveContext.save.info.inventory.items[slot] == ITEM_ARROW_LIGHT  ? "Set" : "None";
+    else if (item == ITEM_ARROW_SILVER)
+        return gSaveContext.save.info.inventory.items[slot] == ITEM_ARROW_SILVER ? "Set" : "None";
+
     switch (gSaveContext.save.info.inventory.items[slot]) {
         case ITEM_DEKU_STICK:
         case ITEM_DEKU_NUT:
@@ -542,6 +573,7 @@ char* ItemEditor_GetItem(u8 item, u8 param2, u8 slot) {
         case ITEM_BOW_FIRE:
         case ITEM_BOW_ICE:
         case ITEM_BOW_LIGHT:
+        case ITEM_BOW_SILVER:
         case ITEM_ARROW_FIRE:
         case ITEM_DINS_FIRE:
         case ITEM_SLINGSHOT:
@@ -552,7 +584,6 @@ char* ItemEditor_GetItem(u8 item, u8 param2, u8 slot) {
         case ITEM_LENS_OF_TRUTH:
         case ITEM_MAGIC_BEAN:
         case ITEM_HAMMER:
-        case ITEM_ARROW_LIGHT:
         case ITEM_NAYRUS_LOVE:
             return "Set";
 
@@ -690,25 +721,22 @@ char* ItemEditor_GetEquipment(u8 item, u8 type, u8 upgrade) {
             return CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN) ? "Wooden Shield" : "Deku Shield";
         else if (item == EQUIP_INV_SHIELD_HEROS && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_HEROS))
             return CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL) ? "Metal Shield" : "Hero's Shield";
+         else if (item == EQUIP_INV_SHIELD_MIRROR && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_MIRROR))
+            return CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED) ? "Sacred Shield" : "Mirror Shield";
     }
 
     return (CHECK_OWNED_EQUIP_ALT(type, item)) ? "Set" : "None";
 }
 
 char* ItemEditor_GetHealth(u8 type, u8 param2, u8 isQuad) {
-    static char buf[8];
+    static char buf[3];
     u16 health;
-    u8 quarter = 0;
     u8 i = 0;
 
     if (type == 0) {
-        health = gSaveContext.save.info.playerData.health;
-        quarter = (health % 0x10) / 4;
-        health /= 0x10;
+        health = gSaveContext.save.info.playerData.health / 0x10;
     } else if (type == 1) {
-        health = gSaveContext.save.info.playerData.healthCapacity;
-        quarter = (health % 0x10) / 4;
-        health /= 0x10;
+        health = gSaveContext.save.info.playerData.healthCapacity / 0x10;
     } else if (type == 2) {
         if (isQuad) {
             switch (gSaveContext.save.info.playerData.isDoubleDefenseAcquired) {
@@ -735,12 +763,6 @@ char* ItemEditor_GetHealth(u8 type, u8 param2, u8 isQuad) {
         buf[i++] = '0' + (health / 10 % 10);
 
     buf[i++] = '0' + (health % 10);
-    if (type <= 1) {
-        buf[i++] = ' ';
-        buf[i++] = '0' + quarter;
-        buf[i++] = '/';
-        buf[i++] = '4';
-    }
     buf[i] = '\0';
 
     return buf;
@@ -908,7 +930,8 @@ ItemEditorEntry sItemEditorItemEntries[] = {
     { SHOW_OPTION_ALL_QUESTS, ITEM_ARROW_FIRE,    UPGRADE_ARROW_FIRE,   SLOT_ARROW_FIRE,    "Fire Arrow",    ItemEditor_SetArrow,        ItemEditor_GetItem        },
     { SHOW_OPTION_ALL_QUESTS, ITEM_ARROW_ICE,     UPGRADE_ARROW_ICE,    SLOT_ARROW_ICE,     "Ice Arrow",     ItemEditor_SetArrow,        ItemEditor_GetItem        },
     { SHOW_OPTION_ALL_QUESTS, ITEM_ARROW_LIGHT,   UPGRADE_ARROW_LIGHT,  SLOT_ARROW_LIGHT,   "Light Arrow",   ItemEditor_SetArrow,        ItemEditor_GetItem        },
-    { SHOW_OPTION_ONLY_CQ,    UPGRADE_ARROW_BOMB, 0,                    0,                  "Bomb Arrow",    ItemEditor_SetUpgradeItem,  ItemEditor_GetUpgradeItem },
+    { SHOW_OPTION_ALL_QUESTS, ITEM_ARROW_SILVER,  UPGRADE_ARROW_SILVER, SLOT_ARROW_SILVER,  "Silver Arrow",  ItemEditor_SetArrow,        ItemEditor_GetItem        },
+    { SHOW_OPTION_ALL_QUESTS, UPGRADE_ARROW_BOMB, 0,                    0,                  "Bomb Arrow",    ItemEditor_SetUpgradeItem,  ItemEditor_GetUpgradeItem },
     { SHOW_OPTION_ALL_QUESTS, ITEM_BOOMERANG,     ITEM_BOOMERANG,       SLOT_BOOMERANG,     "Boomerang",     ItemEditor_SetItem,         ItemEditor_GetItem        },
     { SHOW_OPTION_ALL_QUESTS, ITEM_HOOKSHOT,      ITEM_LONGSHOT,        SLOT_HOOKSHOT,      "Hookshot",      ItemEditor_SetItem,         ItemEditor_GetItem        },
     { SHOW_OPTION_ALL_QUESTS, ITEM_HAMMER,        ITEM_HAMMER,          SLOT_HAMMER,        "Hammer",        ItemEditor_SetItem,         ItemEditor_GetItem        },
@@ -949,10 +972,12 @@ ItemEditorEntry sItemEditorEquipmentEntries[] = {
     { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SWORD_MASTER,   EQUIP_TYPE_SWORD,  1, "Goddess Sword", ItemEditor_SetEquipment, ItemEditor_GetEquipment },
     { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SWORD_BIGGORON, EQUIP_TYPE_SWORD,  1, "Silver Sword",  ItemEditor_SetEquipment, ItemEditor_GetEquipment },
     { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SWORD_RAZOR,    EQUIP_TYPE_SWORD,  0, "Razor Sword",   ItemEditor_SetEquipment, ItemEditor_GetEquipment },
-    { SHOW_OPTION_ALL_QUESTS, EQUIP_INV_SHIELD_DEKU,    EQUIP_TYPE_SHIELD, 1, "Deku Shield",   ItemEditor_SetEquipment, ItemEditor_GetEquipment },
-    { SHOW_OPTION_ALL_QUESTS, EQUIP_INV_SHIELD_HYLIAN,  EQUIP_TYPE_SHIELD, 0, "Hylian Shield", ItemEditor_SetEquipment, ItemEditor_GetEquipment },
-    { SHOW_OPTION_ALL_QUESTS, EQUIP_INV_SHIELD_MIRROR,  EQUIP_TYPE_SHIELD, 0, "Mirror Shield", ItemEditor_SetEquipment, ItemEditor_GetEquipment },
+    { SHOW_OPTION_NO_CQ,      EQUIP_INV_SHIELD_DEKU,    EQUIP_TYPE_SHIELD, 0, "Deku Shield",   ItemEditor_SetEquipment, ItemEditor_GetEquipment },
+    { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_DEKU,    EQUIP_TYPE_SHIELD, 1, "Deku Shield",   ItemEditor_SetEquipment, ItemEditor_GetEquipment },
     { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_HEROS,   EQUIP_TYPE_SHIELD, 1, "Hero's Shield", ItemEditor_SetEquipment, ItemEditor_GetEquipment },
+    { SHOW_OPTION_ALL_QUESTS, EQUIP_INV_SHIELD_HYLIAN,  EQUIP_TYPE_SHIELD, 0, "Hylian Shield", ItemEditor_SetEquipment, ItemEditor_GetEquipment },
+    { SHOW_OPTION_NO_CQ,      EQUIP_INV_SHIELD_MIRROR,  EQUIP_TYPE_SHIELD, 0, "Mirror Shield", ItemEditor_SetEquipment, ItemEditor_GetEquipment },
+    { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_MIRROR,  EQUIP_TYPE_SHIELD, 1, "Mirror Shield", ItemEditor_SetEquipment, ItemEditor_GetEquipment },
     { SHOW_OPTION_ALL_QUESTS, EQUIP_INV_TUNIC_GORON,    EQUIP_TYPE_TUNIC,  0, "Goron Tunic",   ItemEditor_SetEquipment, ItemEditor_GetEquipment },
     { SHOW_OPTION_ALL_QUESTS, EQUIP_INV_TUNIC_ZORA,     EQUIP_TYPE_TUNIC,  0, "Zora Tunic",    ItemEditor_SetEquipment, ItemEditor_GetEquipment },
     { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_TUNIC_SPIRIT,   EQUIP_TYPE_TUNIC,  0, "Spirit Tunic",  ItemEditor_SetEquipment, ItemEditor_GetEquipment },
@@ -962,34 +987,36 @@ ItemEditorEntry sItemEditorEquipmentEntries[] = {
 };
 
 ItemEditorEntry sItemEditorUpgradesEntries[] = {
-    { SHOW_OPTION_ALL_QUESTS, 0,                        0, 0, "Health",                   ItemEditor_SetHealth,      ItemEditor_GetHealth      },
-    { SHOW_OPTION_NO_CQ,      1,                       20, 0, "Max Health",               ItemEditor_SetHealth,      ItemEditor_GetHealth      },
-    { SHOW_OPTION_NO_CQ,      2,                       20, 0, "Double Defense",           ItemEditor_SetHealth,      ItemEditor_GetHealth      },   
-    { SHOW_OPTION_ONLY_CQ,    1,                       30, 0, "Max Health",               ItemEditor_SetHealth,      ItemEditor_GetHealth      },
-    { SHOW_OPTION_ONLY_CQ,    2,                       30, 1, "Double Defense",           ItemEditor_SetHealth,      ItemEditor_GetHealth      },
-    { SHOW_OPTION_ALL_QUESTS, 0,                        0, 0, "Piece of Heart",           ItemEditor_SetHeart,       ItemEditor_GetHeart       },
-    { SHOW_OPTION_ALL_QUESTS, 0,                        0, 0, "Magic",                    ItemEditor_SetMagic,       ItemEditor_GetMagic       },
-    { SHOW_OPTION_ONLY_CQ,    UPGRADE_HALF_MAGIC_COST,  0, 0, "Half Magic Cost",          ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
-    { SHOW_OPTION_ONLY_CQ,    UPGRADE_ENHANCED_SPIN,    0, 0, "Enhanced Spin",            ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
-    { SHOW_OPTION_NO_CQ,      UPG_WALLET,               2, 0, "Wallet",                   ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_ONLY_CQ,    UPG_WALLET,               6, 0, "Wallet",                   ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_ALL_QUESTS, UPG_DEKU_STICKS,          3, 0, "Deku Stick",               ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_ALL_QUESTS, UPG_DEKU_NUTS,            3, 0, "Deku Nuts",                ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_NO_CQ,      UPG_BULLET_BAG,           3, 0, "Bullet Bag",               ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_NO_CQ,      UPG_QUIVER,               3, 0, "Quiver",                   ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_NO_CQ,      UPG_BOMB_BAG,             3, 0, "Bomb Bag",                 ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_ONLY_CQ,    UPG_BULLET_BAG,           4, 0, "Bullet Bag",               ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_ONLY_CQ,    UPG_QUIVER,               4, 0, "Quiver",                   ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_ONLY_CQ,    UPG_BOMB_BAG,             4, 0, "Bomb Bag",                 ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_ALL_QUESTS, UPG_STRENGTH,             3, 0, "Strength",                 ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_ALL_QUESTS, UPG_SCALE,                2, 0, "Scale",                    ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
-    { SHOW_OPTION_ONLY_CQ,    UPGRADE_PERFECT_BLOCK,    0, 0, "Perfect Block",            ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
-    { SHOW_OPTION_ONLY_CQ,    UPGRADE_AMULET_OF_ENERGY, 0, 0, "Amulet of Energy",         ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
-    { SHOW_OPTION_ONLY_CQ,    UPGRADE_AMBER_EARRINGS,   0, 0, "Amber Earrings",           ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
-    { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_DEKU,    7, 0, "Deku Shield Durability",   ItemEditor_SetDurability,  ItemEditor_GetDurability  },
-    { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_HYLIAN,  7, 0, "Hylian Shield Durability", ItemEditor_SetDurability,  ItemEditor_GetDurability  },
-    { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_HEROS,   7, 0, "Hero's Shield Durability", ItemEditor_SetDurability,  ItemEditor_GetDurability  },
-    { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_MIRROR,  7, 0, "Mirror Shield Durability", ItemEditor_SetDurability,  ItemEditor_GetDurability  },
+    { SHOW_OPTION_ALL_QUESTS, 0,                                   0, 0, "Health",                   ItemEditor_SetHealth,      ItemEditor_GetHealth      },
+    { SHOW_OPTION_NO_CQ,      1,                                  20, 0, "Max Health",               ItemEditor_SetHealth,      ItemEditor_GetHealth      },
+    { SHOW_OPTION_NO_CQ,      2,                                  20, 0, "Double Defense",           ItemEditor_SetHealth,      ItemEditor_GetHealth      },   
+    { SHOW_OPTION_ONLY_CQ,    1,                                  30, 0, "Max Health",               ItemEditor_SetHealth,      ItemEditor_GetHealth      },
+    { SHOW_OPTION_ONLY_CQ,    2,                                  30, 1, "Double Defense",           ItemEditor_SetHealth,      ItemEditor_GetHealth      },
+    { SHOW_OPTION_ALL_QUESTS, 0,                                   0, 0, "Piece of Heart",           ItemEditor_SetHeart,       ItemEditor_GetHeart       },
+    { SHOW_OPTION_ALL_QUESTS, 0,                                   0, 0, "Magic",                    ItemEditor_SetMagic,       ItemEditor_GetMagic       },
+    { SHOW_OPTION_ONLY_CQ,    UPGRADE_HALF_MAGIC_COST,             0, 0, "Half Magic Cost",          ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
+    { SHOW_OPTION_ONLY_CQ,    UPGRADE_ENHANCED_SPIN,               0, 0, "Enhanced Spin",            ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
+    { SHOW_OPTION_NO_CQ,      UPG_WALLET,                          2, 0, "Wallet",                   ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_ONLY_CQ,    UPG_WALLET,                          6, 0, "Wallet",                   ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_ALL_QUESTS, UPG_DEKU_STICKS,                     3, 0, "Deku Stick",               ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_ALL_QUESTS, UPG_DEKU_NUTS,                       3, 0, "Deku Nuts",                ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_NO_CQ,      UPG_BULLET_BAG,                      3, 0, "Bullet Bag",               ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_NO_CQ,      UPG_QUIVER,                          3, 0, "Quiver",                   ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_NO_CQ,      UPG_BOMB_BAG,                        3, 0, "Bomb Bag",                 ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_ONLY_CQ,    UPG_BULLET_BAG,                      4, 0, "Bullet Bag",               ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_ONLY_CQ,    UPG_QUIVER,                          4, 0, "Quiver",                   ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_ONLY_CQ,    UPG_BOMB_BAG,                        4, 0, "Bomb Bag",                 ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_ALL_QUESTS, UPG_STRENGTH,                        3, 0, "Strength",                 ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_ALL_QUESTS, UPG_SCALE,                           2, 0, "Scale",                    ItemEditor_SetUpgrade,     ItemEditor_GetUpgrade     },
+    { SHOW_OPTION_ONLY_CQ,    UPGRADE_PERFECT_BLOCK,               0, 0, "Perfect Block",            ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
+    { SHOW_OPTION_ONLY_CQ,    UPGRADE_AMULET_OF_ENERGY,            0, 0, "Amulet of Energy",         ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
+    { SHOW_OPTION_ONLY_CQ,    UPGRADE_AMBER_EARRINGS,              0, 0, "Amber Earrings",           ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
+    { SHOW_OPTION_ONLY_CQ,    UPGRADE_SWORD_MASTER_DEFENSE_IGNORE, 0, 0, "Master Sword Anti-Armor",  ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
+    { SHOW_OPTION_ONLY_CQ,    UPGRADE_SWORD_MASTER_BEAM,           0, 0, "Master Sword Beam",        ItemEditor_SetUpgradeItem, ItemEditor_GetUpgradeItem },
+    { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_DEKU,               7, 0, "Deku Shield Durability",   ItemEditor_SetDurability,  ItemEditor_GetDurability  },
+    { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_HYLIAN,             7, 0, "Hylian Shield Durability", ItemEditor_SetDurability,  ItemEditor_GetDurability  },
+    { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_HEROS,              7, 0, "Hero's Shield Durability", ItemEditor_SetDurability,  ItemEditor_GetDurability  },
+    { SHOW_OPTION_ONLY_CQ,    EQUIP_INV_SHIELD_MIRROR,             7, 0, "Mirror Shield Durability", ItemEditor_SetDurability,  ItemEditor_GetDurability  },
 };
 
 ItemEditorEntry sItemEditorSongEntries[] = {
@@ -1034,6 +1061,7 @@ ItemEditorEntry sItemEditorDungeonKeysEntries[] = {
     { SHOW_OPTION_ALL_QUESTS, SCENE_SHADOW_TEMPLE,                  0, 0, "Shadow Temple",      ItemEditor_SetKeys, ItemEditor_GetKeys },
     { SHOW_OPTION_ALL_QUESTS, SCENE_SPIRIT_TEMPLE,                  0, 0, "Spirit Temple",      ItemEditor_SetKeys, ItemEditor_GetKeys },
     { SHOW_OPTION_ONLY_CQ,    SCENE_DODONGOS_CAVERN_BOSS,           0, 0, "Woodfall Temple",    ItemEditor_SetKeys, ItemEditor_GetKeys },
+    { SHOW_OPTION_ONLY_CQ,    SCENE_GANONS_TOWER,                   0, 0, "Stone Tower Temple", ItemEditor_SetKeys, ItemEditor_GetKeys },
     { SHOW_OPTION_ALL_QUESTS, SCENE_ICE_CAVERN,                     0, 0, "Ice Cavern",         ItemEditor_SetKeys, ItemEditor_GetKeys },
     { SHOW_OPTION_ALL_QUESTS, SCENE_BOTTOM_OF_THE_WELL,             0, 0, "Bottom of the Well", ItemEditor_SetKeys, ItemEditor_GetKeys },
     { SHOW_OPTION_ALL_QUESTS, SCENE_THIEVES_HIDEOUT,                0, 0, "Thieves' Hideout",   ItemEditor_SetKeys, ItemEditor_GetKeys },
@@ -1054,6 +1082,7 @@ ItemEditorEntry sItemEditorDungeonQuestEntries[] = {
     { SHOW_OPTION_ALL_QUESTS, SCENE_SHADOW_TEMPLE,                  0, 0, "Shadow Temple",      ItemEditor_SetDungeon, ItemEditor_GetDungeon },
     { SHOW_OPTION_ALL_QUESTS, SCENE_SPIRIT_TEMPLE,                  0, 0, "Spirit Temple",      ItemEditor_SetDungeon, ItemEditor_GetDungeon },
     { SHOW_OPTION_ONLY_CQ,    SCENE_DODONGOS_CAVERN_BOSS,           0, 0, "Woodfall Temple",    ItemEditor_SetDungeon, ItemEditor_GetDungeon },
+    { SHOW_OPTION_ONLY_CQ,    SCENE_GANONS_TOWER,                   0, 0, "Stone Tower Temple", ItemEditor_SetDungeon, ItemEditor_GetDungeon },
     { SHOW_OPTION_ONLY_CQ,    SCENE_JABU_JABU_BOSS,                 0, 0, "Goron Mines",        ItemEditor_SetDungeon, ItemEditor_GetDungeon },
     { SHOW_OPTION_ALL_QUESTS, SCENE_ICE_CAVERN,                     0, 0, "Ice Cavern",         ItemEditor_SetDungeon, ItemEditor_GetDungeon },
     { SHOW_OPTION_ALL_QUESTS, SCENE_BOTTOM_OF_THE_WELL,             0, 0, "Bottom of the Well", ItemEditor_SetDungeon, ItemEditor_GetDungeon },

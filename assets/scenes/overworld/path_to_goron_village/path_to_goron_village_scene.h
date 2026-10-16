@@ -6,6 +6,7 @@
 #include "scene.h"
 #include "ultra64.h"
 
+extern SceneCmd* path_to_goron_village_sceneAlternateHeaders[];
 extern ActorEntry path_to_goron_village_sceneStartPositionList0x000088[];
 extern RomFile path_to_goron_village_sceneRoomList0x0000B8[];
 extern Spawn path_to_goron_village_sceneEntranceList0x0000C0[];

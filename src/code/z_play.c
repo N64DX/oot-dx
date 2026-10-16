@@ -1831,7 +1831,9 @@ void Play_SpawnScene(PlayState* this, s32 sceneId, s32 spawn) {
             textId = SCENE_CASTLE_COURTYARD_GUARDS_DAY;
         else if (sceneId == SCENE_GROTTOS2 || sceneId == SCENE_GROTTOS_GROVE)
             textId = SCENE_GROTTOS;
-        else if (sceneId == SCENE_STONE_TOWER_INVERTED)
+        else if (sceneId == SCENE_STONE_TOWER_INV)
+            textId = SCENE_STONE_TOWER;
+        else if (sceneId == SCENE_STONE_TOWER_TEMPLE_INV)
             textId = SCENE_STONE_TOWER_TEMPLE;
         else if (gSaveContext.save.entranceIndex == ENTR_WINDMILL_AND_DAMPES_GRAVE_0 || gSaveContext.save.entranceIndex == ENTR_LON_LON_BUILDINGS_1 || (sceneId == SCENE_MARKET_GUARD_HOUSE && gSaveContext.sceneLayer >= 2 && gSaveContext.sceneLayer <= 3) )
             textId += 0x100;
@@ -2126,9 +2128,9 @@ u8 Play_GetOriginalSceneId(u8 sceneId) {
          return SCENE_DODONGOS_CAVERN_BOSS;
     else if (sceneId == SCENE_PURPLE_ICE_CAVERN)
          return SCENE_GANONS_TOWER_COLLAPSE_INTERIOR;
-    else if (sceneId == SCENE_STONE_TOWER_TEMPLE || sceneId == SCENE_STONE_TOWER_TEMPLE_INVERTED || sceneId == SCENE_STONE_TOWER_TEMPLE_BOSS)
+    else if (sceneId == SCENE_STONE_TOWER_TEMPLE || sceneId == SCENE_STONE_TOWER_TEMPLE_INV || sceneId == SCENE_STONE_TOWER_TEMPLE_BOSS)
         return SCENE_GANONS_TOWER;
-    else if (sceneId == SCENE_STONE_TOWER_INVERTED)
+    else if (sceneId == SCENE_STONE_TOWER_INV)
         return SCENE_STONE_TOWER;
 
     else if (sceneId == SCENE_FORBIDDEN_WOODS) // Reusing shop scenes for other scenes
@@ -2168,6 +2170,7 @@ void Play_SaveSceneFlags(PlayState* this) {
     else savedSceneFlags = &gSaveContextExtended.sceneFlags[sceneId - ARRAY_COUNT(gSaveContext.save.info.sceneFlags)];
     savedSceneFlags->chest = this->actorCtx.flags.chest;
     savedSceneFlags->swch = this->actorCtx.flags.swch;
+    savedSceneFlags->swch2 = this->actorCtx.flags.swch2;
     savedSceneFlags->clear = this->actorCtx.flags.clear;
     savedSceneFlags->collect = this->actorCtx.flags.collect;
 }
@@ -2362,6 +2365,24 @@ void Play_SaveTimerChallenge(PlayState* this) {
             gSaveContext.save.entranceIndex = this->nextEntranceIndex;
         Sram_WriteSave(&this->sramCtx);
         Sram_MempakWriteSave(gSaveContext.fileNum);
+    }
+}
+
+u8 Play_IsForsakenKingdomScene(PlayState* this) {
+    switch (this->sceneId) {
+        case SCENE_FORSAKEN_KINGDOM:
+        case SCENE_GLOOMY_GRAVEYARD:
+        case SCENE_BENEATH_THE_GRAVEYARD:
+        case SCENE_PURPLE_ICE_CAVERN:
+        case SCENE_ROYAL_VAULT:
+        case SCENE_STONE_TOWER:
+        case SCENE_STONE_TOWER_INV:
+        case SCENE_STONE_TOWER_TEMPLE:
+        case SCENE_STONE_TOWER_TEMPLE_INV:
+        case SCENE_STONE_TOWER_TEMPLE_BOSS:
+            return true;
+        default:
+            return false;
     }
 }
 

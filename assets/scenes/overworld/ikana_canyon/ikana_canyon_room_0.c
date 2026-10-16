@@ -44,13 +44,13 @@ s16 ikana_canyon_room_0ObjectList_000058[] = {
 };
 
 ActorEntry ikana_canyon_room_0ActorEntry_000084[] = {
-    { ACTOR_EN_BB,           {  -1824,   797, 1262 }, {    0,      0,    0 }, 0xFFFF },
-    { ACTOR_EN_BB,           {   -521,   593, -441 }, {    0,      0,    0 }, 0xFFFF },
-    { ACTOR_EN_BB,           {   -124,   181, 2551 }, {    0,      0,    0 }, 0xFFFF },
-    { ACTOR_EN_BB,           {   -111,   168, 1697 }, {    0,      0,    0 }, 0xFFFF },
-    { ACTOR_EN_BB,           {    -96,   592, -453 }, {    0,      0,    0 }, 0xFFFF },
-    { ACTOR_EN_BB,           {    143,   458,  568 }, {    0,      0,    0 }, 0xFFFF },
-    { ACTOR_EN_BB,           {    760,   600,  240 }, {    0,      0,    0 }, 0xFFFF },
+    { ACTOR_EN_BB,           {  -1824,   797, 1262 }, {    0,      0,    0 }, 0xFFFA },
+    { ACTOR_EN_BB,           {   -521,   593, -441 }, {    0,      0,    0 }, 0xFFFA },
+    { ACTOR_EN_BB,           {   -124,   181, 2551 }, {    0,      0,    0 }, 0xFFFa },
+    { ACTOR_EN_BB,           {   -111,   168, 1697 }, {    0,      0,    0 }, 0xFFFA },
+    { ACTOR_EN_BB,           {    -96,   592, -453 }, {    0,      0,    0 }, 0xFFFA },
+    { ACTOR_EN_BB,           {    143,   458,  568 }, {    0,      0,    0 }, 0xFFFA },
+    { ACTOR_EN_BB,           {    760,   600,  240 }, {    0,      0,    0 }, 0xFFFA },
     { ACTOR_EN_CROW,         {   -744,   763,  357 }, {    0,      0,    0 }, 0x0000 },
     { ACTOR_EN_CROW,         {   -677,   540, 2571 }, {    0,      0,    0 }, 0x0000 },
     { ACTOR_EN_CROW,         {   -478,   497, 1527 }, {    0,      0,    0 }, 0x0000 },

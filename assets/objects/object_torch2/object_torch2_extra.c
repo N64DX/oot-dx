@@ -27,7 +27,7 @@ static Vtx gDarkYoungFourSwordBladeVtx[] = {
 };
 
 static Vtx gDarkYoungHerosShieldVtx[] = {
-#include "assets/objects/object_link_child/shields/heros_shield.vtx.inc"
+#include "assets/objects/object_link_child/shields/gHerosShieldVtx.inc.c"
 };
 
 #define DARK_BODY_EYE_X  725

@@ -300,18 +300,6 @@ s16 EnGo3_UpdateTalkStateGoronVillageDoor(PlayState* play, EnGo3* this) {
     }
 }
 
-s16 EnGo3_UpdateTalkStateGoronShrineDoor(PlayState* play, EnGo3* this) {
-    switch (Message_GetState(&play->msgCtx)) {
-        case TEXT_STATE_CLOSING:
-            if (this->actor.textId == 0x8404)
-                SET_INFTABLE(INFTABLE_GORON_MINES_DOOR_OPENED);
-            return NPC_TALK_STATE_IDLE;
-
-        default:
-            return NPC_TALK_STATE_TALKING;
-    }
-}
-
 s16 EnGo3_UpdateTalkStateWebbedShrineDoor(PlayState* play, EnGo3* this) {
     switch (Message_GetState(&play->msgCtx)) {
         case TEXT_STATE_CLOSING:
@@ -349,13 +337,12 @@ s16 EnGo3_UpdateTalkState(PlayState* play, Actor* thisx) {
     EnGo3* this = (EnGo3*)thisx;
     switch (this->type) {
         case SPRING_LAKE_GORON_GENERIC:
+        case SPRING_LAKE_GORON_SHRINE_DOOR:
             if (Message_GetState(&play->msgCtx) == TEXT_STATE_CLOSING)
                 return NPC_TALK_STATE_IDLE;
             return NPC_TALK_STATE_TALKING;
         case SPRING_LAKE_GORON_VILLAGE_DOOR:
             return EnGo3_UpdateTalkStateGoronVillageDoor(play, this);
-        case SPRING_LAKE_GORON_SHRINE_DOOR:
-            return EnGo3_UpdateTalkStateGoronShrineDoor(play, this);
          case SPRING_LAKE_WEBBED_SHRINE_DOOR:
             return EnGo3_UpdateTalkStateWebbedShrineDoor(play, this);
     }

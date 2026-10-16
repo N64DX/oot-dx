@@ -24,6 +24,8 @@
 #include "play_state.h"
 #include "player.h"
 #include "save.h"
+#include "item.h"
+#include "src/overlays/actors/ovl_En_GirlA/z_en_girla.h"
 
 #include "assets/textures/parameter_static/parameter_static.h"
 #include "assets/textures/parameter_static/parameter_static_all.h"
@@ -160,6 +162,10 @@ u8 setTempEnglish = false;
 MessageTableEntry sJpnMessageEntryTable[] = {
 #define DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) { textId, (_SHIFTL(type, 4, 4) | _SHIFTL(yPos, 0, 4)), _message_##textId##_jpn },
+#undef DEFINE_MESSAGE_NES_EXT
+#undef DEFINE_MESSAGE_JPN_EXT
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) { baseId, (_SHIFTL(type, 4, 4) | _SHIFTL(yPos, 0, 4)), _message_##textId##_jpn },
 #define DEFINE_MESSAGE(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
@@ -176,6 +182,10 @@ MessageTableEntry sJpnMessageEntryTable[] = {
 MessageTableEntry sNesMessageEntryTable[] = {
 #define DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) { textId, (_SHIFTL(type, 4, 4) | _SHIFTL(yPos, 0, 4)), _message_##textId##_nes },
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
+#undef DEFINE_MESSAGE_NES_EXT
+#undef DEFINE_MESSAGE_JPN_EXT
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) { baseId, (_SHIFTL(type, 4, 4) | _SHIFTL(yPos, 0, 4)), _message_##textId##_nes },
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
 #define DEFINE_MESSAGE(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
@@ -191,6 +201,10 @@ MessageTableEntry sNesMessageEntryTable[] = {
 const char* sGerMessageEntryTable[] = {
 #define DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) _message_##textId##_ger,
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
+#undef DEFINE_MESSAGE_NES_EXT
+#undef DEFINE_MESSAGE_JPN_EXT
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) _message_##textId##_ger,
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
 #define DEFINE_MESSAGE(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
@@ -206,6 +220,10 @@ const char* sGerMessageEntryTable[] = {
 const char* sFraMessageEntryTable[] = {
 #define DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) _message_##textId##_fra,
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
+#undef DEFINE_MESSAGE_NES_EXT
+#undef DEFINE_MESSAGE_JPN_EXT
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) _message_##textId##_fra,
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
 #define DEFINE_MESSAGE(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
@@ -224,6 +242,11 @@ MessageTableEntry sJpnMessageEntryTable[] = {
 #define DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) /* Not Present */
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     { textId, (_SHIFTL(type, 4, 4) | _SHIFTL(yPos, 0, 4)), _message_##textId##_jpn },
+#undef DEFINE_MESSAGE_NES_EXT
+#undef DEFINE_MESSAGE_JPN_EXT
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) /* Not Present */
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    { baseId, (_SHIFTL(type, 4, 4) | _SHIFTL(yPos, 0, 4)), _message_##textId##_jpn },
 #define DEFINE_MESSAGE(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
@@ -241,6 +264,11 @@ MessageTableEntry sNesMessageEntryTable[] = {
 #define DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     { textId, (_SHIFTL(type, 4, 4) | _SHIFTL(yPos, 0, 4)), _message_##textId##_nes },
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) /* Not Present */
+#undef DEFINE_MESSAGE_NES_EXT
+#undef DEFINE_MESSAGE_JPN_EXT
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    { baseId, (_SHIFTL(type, 4, 4) | _SHIFTL(yPos, 0, 4)), _message_##textId##_nes },
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) /* Not Present */
 #define DEFINE_MESSAGE(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
@@ -259,6 +287,11 @@ MessageTableEntry sNesMessageEntryTable[] = {
 #define DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     { textId, (_SHIFTL(type, 4, 4) | _SHIFTL(yPos, 0, 4)), _message_##textId##_nes },
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) /* Not Present */
+#undef DEFINE_MESSAGE_NES_EXT
+#undef DEFINE_MESSAGE_JPN_EXT
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    { baseId, (_SHIFTL(type, 4, 4) | _SHIFTL(yPos, 0, 4)), _message_##textId##_nes },
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) /* Not Present */
 #define DEFINE_MESSAGE(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
@@ -275,6 +308,10 @@ MessageTableEntry sNesMessageEntryTable[] = {
 const char* sGerMessageEntryTable[] = {
 #define DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) _message_##textId##_ger,
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) /* Not Present */
+#undef DEFINE_MESSAGE_NES_EXT
+#undef DEFINE_MESSAGE_JPN_EXT
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) _message_##textId##_ger,
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) /* Not Present */
 #define DEFINE_MESSAGE(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
@@ -290,6 +327,10 @@ const char* sGerMessageEntryTable[] = {
 const char* sFraMessageEntryTable[] = {
 #define DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) _message_##textId##_fra,
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) /* Not Present */
+#undef DEFINE_MESSAGE_NES_EXT
+#undef DEFINE_MESSAGE_JPN_EXT
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) _message_##textId##_fra,
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) /* Not Present */
 #define DEFINE_MESSAGE(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
@@ -1723,6 +1764,15 @@ void Message_DrawText(PlayState* play, Gfx** gfxP) {
             case MESSAGE_CHAR_SPACE:
                 msgCtx->textPosX += MESSAGE_SPACE_WIDTH;
                 break;
+            case MESSAGE_DELAY:
+                if (i + 3 > msgCtx->textDrawPos && msgCtx->msgMode == MSGMODE_TEXT_DISPLAYING) {
+                    msgCtx->textDelayTimer = (MSG_BUF_DECODED[i + 1] << 8) | MSG_BUF_DECODED[i + 2];
+                    msgCtx->textDrawPos = i + 3;
+                    *gfxP = gfx;
+                    return;
+                }
+                i += 2;
+                break;
             case MESSAGE_BOX_BREAK:
                 if (msgCtx->msgMode == MSGMODE_TEXT_DISPLAYING) {
                     if (!sTextboxSkipped) {
@@ -1760,7 +1810,7 @@ void Message_DrawText(PlayState* play, Gfx** gfxP) {
                         } else if ((character == MESSAGE_QUICKTEXT_DISABLE) || (character == MESSAGE_PERSISTENT) ||
                                    (character == MESSAGE_EVENT) || (character == MESSAGE_BOX_BREAK_DELAYED) ||
                                    (character == MESSAGE_AWAIT_BUTTON_PRESS) || (character == MESSAGE_BOX_BREAK) ||
-                                   (character == MESSAGE_END)) {
+                                   (character == MESSAGE_CONTINUE) || (character == MESSAGE_END)) {
                             break;
                         }
                     }
@@ -1895,12 +1945,13 @@ void Message_DrawText(PlayState* play, Gfx** gfxP) {
                     Font_LoadMessageBoxIcon(font, TEXTBOX_ICON_ARROW);
                 }
                 break;
+            case MESSAGE_CONTINUE:
             case MESSAGE_END:
                 if (msgCtx->msgMode == MSGMODE_TEXT_DISPLAYING) {
                     msgCtx->msgMode = MSGMODE_TEXT_DONE;
                     if (msgCtx->textboxEndType == TEXTBOX_ENDTYPE_DEFAULT) {
                         SFX_PLAY_CENTERED(NA_SE_SY_MESSAGE_END);
-                        Font_LoadMessageBoxIcon(font, TEXTBOX_ICON_SQUARE);
+                        Font_LoadMessageBoxIcon(font, character == MESSAGE_END ? TEXTBOX_ICON_SQUARE : TEXTBOX_ICON_TRIANGLE);
                         if (play->csCtx.state == 0) {
                             Interface_SetDoAction(play, DO_ACTION_RETURN);
                         }
@@ -2010,6 +2061,20 @@ static const char* upgrade_prefix_name_words[3][4] = {
     { "大きい", "Big ", "Große ",   "Grand " },
     { "巨大な", "Huge ", "Riesig ", "Enorme " },
     { "最大", "Biggest ", "Größte ", "Le Plus Grand " },
+};
+
+static const char* shield_skin_name_words[2][4][4] = {
+    {
+        { "デクの盾", "Deku Shield", "Deku-Schild", "Bouclier Mojo" },
+        { "ハイリアの盾", "Hylian Shield", "Hylia-Schild", "Bouclier Hylien" },
+        { "ミラーシールド", "Mirror Shield", "Spiegel-Schild", "Bouclier Miroir" },
+        { "勇者の盾", "Hero's Shield", "Heroenschild", "Bouclier du Brave" },
+    }, {
+        { "木の盾", "Wooden Shield", "Holzschild", "Bouclier de Bois" },
+        { "", "", "", "" },
+        { "聖なる盾", "Sacred Shield", "Heiliger-Schild", "Bouclier Sacré" },
+        { "メタルシールド", "Metal Shield", "Metalschild", "Bouclier de Métal" },
+    }
 };
 
 static const char* master_sword_words[2][4] = {
@@ -2438,7 +2503,7 @@ void Message_Decode(PlayState* play) {
             curChar = MSG_BUF_DECODED[decodedBufPos] = MSG_BUF[msgCtx->msgBufPos];
 
             if (curChar == MESSAGE_BOX_BREAK || curChar == MESSAGE_TEXTID || curChar == MESSAGE_BOX_BREAK_DELAYED ||
-                curChar == MESSAGE_EVENT || curChar == MESSAGE_END) {
+                curChar == MESSAGE_EVENT || curChar == MESSAGE_CONTINUE || curChar == MESSAGE_END) {
                 // Textbox decoding ends with any of the above text control characters
                 msgCtx->msgMode = MSGMODE_TEXT_DISPLAYING;
                 msgCtx->textDrawPos = 1;
@@ -2543,7 +2608,7 @@ void Message_Decode(PlayState* play) {
                 decodedBufPos--;
             }
 #if !PLATFORM_IQUE
-            else if (curChar == MESSAGE_UPGRADE_SIZE_PREFIX || curChar == MESSAGE_AGE_LAD || curChar == MESSAGE_AGE_ONE || curChar == MESSAGE_AGE_BOY || curChar == MESSAGE_AGE_GUY || curChar == MESSAGE_AGE_GUY_C || curChar == MESSAGE_PLURAL_TOKENS || curChar == MESSAGE_MASTER_SWORD) {
+            else if (curChar == MESSAGE_UPGRADE_SIZE_PREFIX || curChar == MESSAGE_SHIELD_SKIN || curChar == MESSAGE_AGE_LAD || curChar == MESSAGE_AGE_ONE || curChar == MESSAGE_AGE_BOY || curChar == MESSAGE_AGE_GUY || curChar == MESSAGE_AGE_GUY_C || curChar == MESSAGE_PLURAL_TOKENS || curChar == MESSAGE_MASTER_SWORD) {
                 const char* word = NULL;
                 const char* const* words = NULL;
                 u8 len, upgradeType, upgradeValue;
@@ -2555,6 +2620,11 @@ void Message_Decode(PlayState* play) {
                         if (!IS_CHILD_QUEST && upgradeValue == 3)
                             upgradeValue++;
                         words = upgrade_prefix_name_words[upgradeValue - 2];
+                        break;
+                    case MESSAGE_SHIELD_SKIN:
+                        upgradeType = MSG_BUF[++msgCtx->msgBufPos];
+                        upgradeValue = ((upgradeType == EQUIP_INV_SHIELD_DEKU  && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN)) || (upgradeType == EQUIP_INV_SHIELD_MIRROR && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED)) || (upgradeType == EQUIP_INV_SHIELD_HEROS  && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL))) ? 1 : 0;
+                        words = shield_skin_name_words[upgradeValue][upgradeType];
                         break;
                     case MESSAGE_AGE_LAD:
                         words = lad_words[!LINK_IS_CHILD];
@@ -2651,12 +2721,12 @@ void Message_Decode(PlayState* play) {
                     }
                 }
             } else if (curChar == MESSAGE_SHIELD_UPGRADE_LEVEL) {
-                u8 digit = gSaveContext.save.info.shields[msgCtx->textId - 0x9019].upgrade + 1;
+                u8 digit = gSaveContext.save.info.shields[msgCtx->textId - GETITEM_CQ_TEXT(GI_SHIELD_DEKU_UPGRADE)].upgrade + 1;
                 Font_LoadChar(font, digit + '0' - ' ', charTexIdx);
                 MSG_BUF_DECODED[decodedBufPos] = digit + '0';
                 charTexIdx += FONT_CHAR_TEX_SIZE;
             } else if (curChar == MESSAGE_SHIELD_UPGRADE_PRICE) {
-                u8 index      = msgCtx->textId - 0x9212;
+                u8 index      = msgCtx->textId - SHOP_ITEM_BUY_TEXT(SI_DEKU_SHIELD_UPGRADE);
                 u8 upgrade    = gSaveContext.save.info.shields[index].upgrade;
                 digits[0]     = digits[1] = digits[2] = 0;
                 digits[3]     = Player_MaxShieldDurabilityPrices[index][upgrade];
@@ -2937,7 +3007,7 @@ void Message_Decode(PlayState* play) {
                     MSG_BUF_DECODED[++decodedBufPos] = MSG_BUF[++msgCtx->msgBufPos];
                 } else if (curChar == MESSAGE_SHIFT || curChar == MESSAGE_TEXT_SPEED) {
                     MSG_BUF_DECODED[++decodedBufPos] = MSG_BUF[++msgCtx->msgBufPos] & 0xFF;
-                } else if (curChar == MESSAGE_SFX) {
+                } else if (curChar == MESSAGE_SFX || curChar == MESSAGE_DELAY) {
                     MSG_BUF_DECODED[++decodedBufPos] = MSG_BUF[++msgCtx->msgBufPos];
                     MSG_BUF_DECODED[++decodedBufPos] = MSG_BUF[++msgCtx->msgBufPos];
                 } else if (curChar == MESSAGE_TWO_CHOICE) {
@@ -3354,6 +3424,8 @@ void Message_PauseMenu_ShowDescription(PlayState* play, u16 textId, u8 textBoxPo
             textId = 0x0900 + ITEM_ARROW_ICE;
         else if (textId == 0x0900 + ITEM_BOW_LIGHT)
             textId = 0x0900 + ITEM_ARROW_LIGHT;
+        else if (textId == 0x0900 + ITEM_BOW_SILVER)
+            textId = 0x0900 + ITEM_ARROW_SILVER;
     }
 
     msgCtx->textId = textId;

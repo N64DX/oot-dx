@@ -33,7 +33,8 @@ typedef enum EnBoxType {
     /*  9 */ ENBOX_TYPE_LULLABY_BIG,            // big, appear when Zelda's Lullaby is played
     /* 10 */ ENBOX_TYPE_SUNS_BIG,               // big, appear when Sun's Song is played
     /* 11 */ ENBOX_TYPE_SWITCH_FLAG_BIG,        // big, appear on switch flag set
-    /* 12 */ ENBOX_TYPE_SWITCH_FLAG_DECORATED_BIG // boss key chest, different look, same as ENBOX_TYPE_SWITCH_FLAG_BIG otherwise
+    /* 12 */ ENBOX_TYPE_SWITCH_FLAG_DECORATED_BIG, // boss key chest, different look, same as ENBOX_TYPE_SWITCH_FLAG_BIG otherwise
+    /* 13 */ ENBOX_TYPE_SWITCH_FLAG_SMALL        // small, appear on switch flag set
 } EnBoxType;
 
 typedef struct EnBox {
@@ -53,6 +54,7 @@ typedef struct EnBox {
     /* 0x01FA */ u8 iceSmokeTimer;
     /* 0x01FB */ u8 ocarinaState;
     /* 0x01FC */ u8 giItem;
-} EnBox; // size = 0x01FC
+    /* 0x01FD */ u8 upsideDown;
+} EnBox; // size = 0x0200
 
 #endif

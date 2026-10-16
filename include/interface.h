@@ -274,6 +274,7 @@ typedef struct InterfaceContext {
 #define HEARTS_DROWN_ENV_G 0
 #define HEARTS_DROWN_ENV_B 255
 
+u8 Interface_IsMagicBowItem(u8 item);
 void Interface_ChangeHudVisibilityMode(u16 hudVisibilityMode);
 void Interface_SetSceneRestrictions(struct PlayState* play);
 void Inventory_SwapAgeEquipment(void);

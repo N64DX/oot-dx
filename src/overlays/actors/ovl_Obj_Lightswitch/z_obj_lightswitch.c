@@ -69,7 +69,7 @@ static ColliderJntSphElementInit sColliderJntSphElementsInit[] = {
         {
             ELEM_MATERIAL_UNK0,
             { 0x00000000, HIT_SPECIAL_EFFECT_NONE, 0x00 },
-            { 0x00200000, HIT_BACKLASH_NONE, 0x00 },
+            { 0x00202000, HIT_BACKLASH_NONE, 0x00 },
             ATELEM_NONE,
             ACELEM_ON,
             OCELEM_ON,
@@ -110,8 +110,6 @@ void ObjLightswitch_InitCollider(ObjLightswitch* this, PlayState* play) {
 
     Collider_InitJntSph(play, &this->collider);
     Collider_SetJntSph(play, &this->collider, &this->actor, &sColliderJntSphInit, this->colliderElements);
-    if (IS_CHILD_QUEST)
-        this->collider.elements[0].base.acDmgInfo.dmgFlags |= DMG_ARROW_LIGHT;
     Matrix_SetTranslateRotateYXZ(this->actor.world.pos.x,
                                  this->actor.world.pos.y + (this->actor.shape.yOffset * this->actor.scale.y),
                                  this->actor.world.pos.z, &this->actor.shape.rot);
@@ -243,6 +241,9 @@ void ObjLightswitch_SetupOff(ObjLightswitch* this) {
 }
 
 void ObjLightswitch_Off(ObjLightswitch* this, PlayState* play) {
+    if ((this->collider.base.acFlags & AC_HIT) && this->actor.colChkInfo.itemAction == PLAYER_IA_BOW_LIGHT)
+        this->collider.base.acFlags &= ~AC_HIT;
+
     switch (PARAMS_GET_U(this->actor.params, 4, 2)) {
         case OBJLIGHTSWITCH_TYPE_STAY_ON:
         case OBJLIGHTSWITCH_TYPE_2:
@@ -310,6 +311,9 @@ void ObjLightswitch_SetupOn(ObjLightswitch* this) {
 }
 
 void ObjLightswitch_On(ObjLightswitch* this, PlayState* play) {
+    if ((this->collider.base.acFlags & AC_HIT) && this->actor.colChkInfo.itemAction == PLAYER_IA_BOW_LIGHT)
+        this->collider.base.acFlags &= ~AC_HIT;
+
     switch (PARAMS_GET_U(this->actor.params, 4, 2)) {
         case OBJLIGHTSWITCH_TYPE_STAY_ON:
             if (!Flags_GetSwitch(play, PARAMS_GET_U(this->actor.params, 8, 6))) {

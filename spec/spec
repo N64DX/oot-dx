@@ -310,6 +310,8 @@ beginseg
     include "$(BUILD_DIR)/assets/audio/sequences/seq_131_dungeon_appear.o"
     include "$(BUILD_DIR)/assets/audio/sequences/seq_132_enemy2.o"
     include "$(BUILD_DIR)/assets/audio/sequences/seq_133_final_hours.o"
+    include "$(BUILD_DIR)/assets/audio/sequences/seq_134_woodfall_clear.o"
+    include "$(BUILD_DIR)/assets/audio/sequences/seq_135_chase.o"
 endseg
 
 beginseg
@@ -672,6 +674,7 @@ beginseg
     include "$(BUILD_DIR)/src/code/sys_ucode.o"
     include "$(BUILD_DIR)/src/code/sys_rumble.o"
     include "$(BUILD_DIR)/src/code/sys_freeze.o"
+    include "$(BUILD_DIR)/src/code/c_keyframe.o"
 #if DEBUG_FEATURES
     include "$(BUILD_DIR)/src/code/sys_debug_controller.o"
 #endif

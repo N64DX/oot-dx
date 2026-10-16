@@ -47,6 +47,7 @@ typedef struct EnBb {
 } EnBb; // size = 0x0328
 
 typedef enum EnBbType {
+    ENBB_BLUE_JINX = -6,
     ENBB_GREEN_BIG = -5,
     ENBB_GREEN,
     ENBB_WHITE,

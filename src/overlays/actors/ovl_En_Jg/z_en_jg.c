@@ -45,7 +45,7 @@ static ColliderCylinderInit sCylinderInit = {
     {
         ELEM_MATERIAL_UNK0,
         { 0x00000000, 0x00, 0x00 },
-        { 0xF7CFFFFF, 0x00, 0x00 },
+        { 0xFFCFFFFF, 0x00, 0x00 },
         ATELEM_NONE | ATELEM_SFX_NORMAL,
         ACELEM_ON,
         OCELEM_ON,
@@ -55,6 +55,7 @@ static ColliderCylinderInit sCylinderInit = {
 
 static CollisionCheckInfoInit2 sColChkInfoInit = { 0, 50, 80, 0, MASS_IMMOVABLE };
 static EnJgDataStruct2 D_80A481F8[] = { 28.0f, 0.01f, 7, 40.0f };
+static u8 spokeBeforeDoor = false;
 
 typedef enum EnJgAnimation {
     /*  0 */ EN_JG_ANIM_IDLE,
@@ -117,11 +118,16 @@ void EnJg_UpdateCollision(EnJg* this, PlayState* play) {
 }
 
 u16 EnJg_GetTextId(PlayState* play, Actor* thisx) {
-    if (thisx->params == SPRING_LAKE_ELDER_PATH)
-        return !GET_INFTABLE(INFTABLE_FORSAKEN_KINGDOM_DOOR_OPENED) ? 0x841C : 0x841D;
+    if (thisx->params == SPRING_LAKE_ELDER_PATH) {
+        if (GET_INFTABLE(INFTABLE_FORSAKEN_KINGDOM_DOOR_OPENED))
+            return spokeBeforeDoor ? 0x841D : 0x841E;
+        return 0x841C;
+    }
 
     if (!GET_EVENTCHKINF(EVENTCHKINF_CLEANSED_GORON_MINES)) {
-        if (!GET_INFTABLE(INFTABLE_GOT_PERMISSION_FROM_GORON_ELDER)) {
+        if (GET_INFTABLE(INFTABLE_FORSAKEN_KINGDOM_DOOR_OPENED))
+            return 0x841F;
+        else if (!GET_INFTABLE(INFTABLE_GOT_PERMISSION_FROM_GORON_ELDER)) {
             if (GET_INFTABLE(INFTABLE_PROOF_FOR_GORON_ELDER))
                 return 0x8416;
             if (!GET_INFTABLE(INFTABLE_TALKED_TO_GORON_ELDER))
@@ -148,9 +154,10 @@ s16 EnJg_UpdateTalkState(PlayState* play, Actor* thisx) {
                 SET_INFTABLE(INFTABLE_GOT_PERMISSION_FROM_GORON_ELDER);
             else if (this->actor.textId == 0x841A)
                 SET_INFTABLE(INFTABLE_THANKED_BY_GORON_ELDER);
-            else if (this->actor.textId == 0x841C) {
+            else if (this->actor.textId >= 0x841C && this->actor.textId <= 0x841E) {
                 SET_INFTABLE(INFTABLE_THANKED_BY_GORON_ELDER);
                 SET_INFTABLE(INFTABLE_FORSAKEN_KINGDOM_DOOR_OPENED);
+                spokeBeforeDoor = true;
             }
             return NPC_TALK_STATE_IDLE;
 
@@ -190,8 +197,8 @@ void EnJg_SetShape(EnJg* this) {
 void EnJg_Init(Actor* thisx, PlayState* play) {
     EnJg* this = (EnJg*)thisx;
 
-    u8 hasMedallions = CHECK_QUEST_ITEM(QUEST_MEDALLION_FOREST) && CHECK_QUEST_ITEM(QUEST_MEDALLION_FIRE) && CHECK_QUEST_ITEM(QUEST_MEDALLION_WATER) && CHECK_QUEST_ITEM(QUEST_MEDALLION_SHADOW) && CHECK_QUEST_ITEM(QUEST_MEDALLION_SPIRIT);
-    u8 atPath = !GET_INFTABLE(INFTABLE_FORSAKEN_KINGDOM_DOOR_OPENED) && hasMedallions && GET_EVENTCHKINF(EVENTCHKINF_CLEANSED_GORON_MINES);
+    u8 hasMasterSword = CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SWORD, EQUIP_INV_SWORD_MASTER) && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_MASTER) && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_MASTER_DEFENSE_IGNORE) && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_MASTER_BEAM);
+    u8 atPath = !GET_INFTABLE(INFTABLE_FORSAKEN_KINGDOM_DOOR_OPENED) && hasMasterSword && GET_EVENTCHKINF(EVENTCHKINF_CLEANSED_GORON_MINES);
 
     if ((thisx->params == SPRING_LAKE_ELDER_SHRINE && atPath) || (thisx->params == SPRING_LAKE_ELDER_PATH && !atPath))
         Actor_Kill(thisx);

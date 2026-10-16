@@ -10,6 +10,11 @@
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     /* Present */ const char _message_##textId##_jpn[] = jpnMessage;
 
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    /* Not Present */
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    /* Present */ const char _message_##textId##_jpn[] = jpnMessage;
+
 // Font Message
 #define DEFINE_MESSAGE_FFFC(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     /* Present */ const char _message_##textId##_jpn[] = jpnMessage;

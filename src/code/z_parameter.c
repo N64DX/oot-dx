@@ -177,9 +177,9 @@ static RestrictionFlags sRestrictionFlags[] = {
     { SCENE_ANCIENT_GROVE_SHOP, 0x10, 0x10, 0x55 },
     { SCENE_SPRING_LAKE_SMITHY, 0x10, 0x10, 0x55 },
     { SCENE_CAVE_PASSAGE, 0x00, 0x00, 0x1C },
-    { SCENE_STONE_TOWER_INVERTED, 0x00, 0x00, 0x00 },
+    { SCENE_STONE_TOWER_INV, 0x00, 0x00, 0x00 },
     { SCENE_WOODFALL_TEMPLE_BOSS, 0x00, 0x00, 0x1C },
-    { SCENE_STONE_TOWER_TEMPLE_INVERTED, 0x00, 0x00, 0x00 },
+    { SCENE_STONE_TOWER_TEMPLE_INV, 0x00, 0x00, 0x00 },
     { SCENE_STONE_TOWER_TEMPLE_BOSS, 0x00, 0x00, 0x00 },
     { SCENE_GROTTOS2, 0x00, 0x00, 0xD0 },
     { SCENE_GROTTOS_GROVE, 0x00, 0x00, 0xD0 },
@@ -249,8 +249,12 @@ static Gfx sSetupDL_80125A60[] = {
     gsSPEndDisplayList(),
 };
 
-u8 Interface_IsEquipmentItem(u8 item) {
+static u8 Interface_IsEquipmentItem(u8 item) {
     return ((item >= ITEM_SWORDS && item <= ITEM_BOOTS) || item == ITEM_TUNIC_GORON || item == ITEM_TUNIC_ZORA || item == ITEM_BOOTS_IRON || item == ITEM_BOOTS_HOVER);
+}
+
+u8 Interface_IsMagicBowItem(u8 item) {
+    return ((item >= ITEM_BOW_FIRE && item <= ITEM_BOW_LIGHT) || item == ITEM_BOW_SILVER);
 }
 
 // original name: "alpha_change"
@@ -568,7 +572,7 @@ void Interface_UpdateHudAlphas(PlayState* play, s16 dimmingAlpha) {
                 case SCENE_FORSAKEN_KINGDOM:
                 case SCENE_GLOOMY_GRAVEYARD:
                 case SCENE_STONE_TOWER:
-                case SCENE_STONE_TOWER_INVERTED:
+                case SCENE_STONE_TOWER_INV:
                     if (interfaceCtx->minimapAlpha < 170) {
                         interfaceCtx->minimapAlpha = risingAlpha;
                     } else {
@@ -1343,28 +1347,28 @@ void func_80083108(PlayState* play) {
                 if (interfaceCtx->restrictions.all == 0) {
                     if (interfaceCtx->restrictions.magicBow != 0) {
                         for (i=1; i<4; i++) {
-                            if (gSaveContext.save.info.equips.buttonItems[i] >= ITEM_BOW_FIRE && gSaveContext.save.info.equips.buttonItems[i] <= ITEM_BOW_LIGHT) {
+                            if (Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[i])) {
                                 if (gSaveContext.buttonStatus[i] == BTN_ENABLED)
                                     sp28 = true;
                                 gSaveContext.buttonStatus[i] = BTN_DISABLED;
                             }
                         }
                         for (i=0; i<4; i++)
-                            if (Interface_GetItemFromDpad(i) >= ITEM_BOW_FIRE && Interface_GetItemFromDpad(i) <= ITEM_BOW_LIGHT) {
+                            if (Interface_IsMagicBowItem(Interface_GetItemFromDpad(i))) {
                                 if (dpadStatus[i] == BTN_ENABLED)
                                     sp28 = true;
                                 dpadStatus[i] = BTN_DISABLED;
                             }
                     } else if (interfaceCtx->restrictions.magicBow == 0) {
                         for (i=1; i<4; i++) {
-                            if (gSaveContext.save.info.equips.buttonItems[i] >= ITEM_BOW_FIRE && gSaveContext.save.info.equips.buttonItems[i] <= ITEM_BOW_LIGHT) {
+                            if (Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[i])) {
                                 if (gSaveContext.buttonStatus[i] == BTN_DISABLED)
                                     sp28 = true;
                                 gSaveContext.buttonStatus[i] = BTN_ENABLED;
                             }
                         }
                         for (i=0; i<4; i++)
-                            if (Interface_GetItemFromDpad(i) >= ITEM_BOW_FIRE && Interface_GetItemFromDpad(i) <= ITEM_BOW_LIGHT) {
+                            if (Interface_IsMagicBowItem(Interface_GetItemFromDpad(i))) {
                                 if (dpadStatus[i] == BTN_DISABLED)
                                     sp28 = true;
                                 dpadStatus[i] = BTN_ENABLED;
@@ -1425,8 +1429,7 @@ void func_80083108(PlayState* play) {
                             (gSaveContext.save.info.equips.buttonItems[i] != ITEM_OCARINA_FAIRY) &&
                             (gSaveContext.save.info.equips.buttonItems[i] != ITEM_OCARINA_OF_TIME) &&
                             (gSaveContext.save.info.equips.buttonItems[i] != ITEM_MAGIC_BEAN) &&
-                            !((gSaveContext.save.info.equips.buttonItems[i] >= ITEM_BOW_FIRE) &&
-                              (gSaveContext.save.info.equips.buttonItems[i] <= ITEM_BOW_LIGHT)) &&
+                            (!Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[i])) &&
                             !((gSaveContext.save.info.equips.buttonItems[i] >= ITEM_BOTTLE_EMPTY) &&
                               (gSaveContext.save.info.equips.buttonItems[i] <= ITEM_BOTTLE_POE)) &&
                             !((gSaveContext.save.info.equips.buttonItems[i] >= ITEM_WEIRD_EGG) &&
@@ -1443,8 +1446,7 @@ void func_80083108(PlayState* play) {
                     }
                     for (i=0; i<4; i++)
                         if (Interface_GetItemFromDpad(i) != ITEM_DINS_FIRE     && Interface_GetItemFromDpad(i) != ITEM_HOOKSHOT        &&   Interface_GetItemFromDpad(i) != ITEM_LONGSHOT     && Interface_GetItemFromDpad(i) != ITEM_FARORES_WIND && Interface_GetItemFromDpad(i) != ITEM_NAYRUS_LOVE &&
-                            Interface_GetItemFromDpad(i) != ITEM_OCARINA_FAIRY && Interface_GetItemFromDpad(i) != ITEM_OCARINA_OF_TIME && !(Interface_GetItemFromDpad(i) >= ITEM_BOTTLE_EMPTY && Interface_GetItemFromDpad(i) <= ITEM_BOTTLE_POE)  &&
-                          !(Interface_GetItemFromDpad(i) >= ITEM_BOW_FIRE      && Interface_GetItemFromDpad(i) <= ITEM_BOW_LIGHT)      &&
+                            Interface_GetItemFromDpad(i) != ITEM_OCARINA_FAIRY && Interface_GetItemFromDpad(i) != ITEM_OCARINA_OF_TIME && !(Interface_GetItemFromDpad(i) >= ITEM_BOTTLE_EMPTY && Interface_GetItemFromDpad(i) <= ITEM_BOTTLE_POE)  && !Interface_IsMagicBowItem(Interface_GetItemFromDpad(i)) &&
                           !(Interface_GetItemFromDpad(i) >= ITEM_WEIRD_EGG     && Interface_GetItemFromDpad(i) <= ITEM_CLAIM_CHECK)    && !(Interface_GetItemFromDpad(i) >= ITEM_PICTOBOX     && Interface_GetItemFromDpad(i) <= ITEM_SHRINE_KEY)  &&
                             Interface_GetItemFromDpad(i) != ITEM_BOTTLE_POTION_SHIELD) {
                             if (dpadStatus[i] == BTN_DISABLED)
@@ -1816,6 +1818,7 @@ typedef struct ChildQuestIcons {
 
 static u8 IsChildQuest(PlayState* play)     { return IS_CHILD_QUEST_AS_CHILD;                                                                                              }
 static u8 IsWoodenShield(PlayState* play)   { return IS_CHILD_QUEST_AS_CHILD &&  CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN);                                                }
+static u8 IsSacredShield(PlayState* play)   { return IS_CHILD_QUEST_AS_CHILD &&  CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED);                                                }
 static u8 IsMetalShield(PlayState* play)    { return IS_CHILD_QUEST_AS_CHILD &&  CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL);                                                 }
 static u8 IsHerosSword(PlayState* play)     { return IS_CHILD_QUEST_AS_CHILD &&  CHECK_UPGRADE_ITEM(UPGRADE_SWORD_HEROS);                                                  }
 static u8 IsGoddessSword(PlayState* play)   { return IS_CHILD_QUEST_AS_CHILD && !CHECK_UPGRADE_ITEM(UPGRADE_SWORD_MASTER);                                                 }
@@ -1825,19 +1828,20 @@ static u8 IsGildedSword(PlayState* play)    { return IS_CHILD_QUEST_AS_CHILD && 
 
 static ChildQuestIcons sChildQuestIcons[] = {
     { ITEM_SHIELD_DEKU,               IsWoodenShield, ITEM_SHIELD_WOODEN  },
+    { ITEM_SHIELD_MIRROR,             IsSacredShield, ITEM_SHIELD_SACRED  },
     { ITEM_SHIELD_HEROS,              IsMetalShield,  ITEM_SHIELD_METAL   },
-    { ITEM_SHIELD_MIRROR,             IsChildQuest,   LAST_ITEM_ICON + 1  },
     { ITEM_SWORD_KOKIRI,              IsHerosSword,   ITEM_SWORD_HEROS    },
-    { ITEM_SWORD_MASTER,              IsMasterSword,  LAST_ITEM_ICON + 2  },
-    { ITEM_SWORD_MASTER,              IsGoddessSword, LAST_ITEM_ICON + 3  },
-    { ITEM_SWORD_BIGGORON,            IsSilverSword,  LAST_ITEM_ICON + 4  },
-    { ITEM_SWORD_BIGGORON,            IsGildedSword,  LAST_ITEM_ICON + 5  },
-    { ITEM_HOOKSHOT,                  IsChildQuest,   LAST_ITEM_ICON + 6  },
-    { ITEM_LONGSHOT,                  IsChildQuest,   LAST_ITEM_ICON + 7  },
-    { ITEM_BOW,                       IsChildQuest,   LAST_ITEM_ICON + 8  },
-    { ITEM_BOW_FIRE,                  IsChildQuest,   LAST_ITEM_ICON + 9  },
-    { ITEM_BOW_ICE,                   IsChildQuest,   LAST_ITEM_ICON + 10 },
-    { ITEM_BOW_LIGHT,                 IsChildQuest,   LAST_ITEM_ICON + 11 },
+    { ITEM_SWORD_MASTER,              IsMasterSword,  LAST_ITEM_ICON + 1  },
+    { ITEM_SWORD_MASTER,              IsGoddessSword, LAST_ITEM_ICON + 2  },
+    { ITEM_SWORD_BIGGORON,            IsSilverSword,  LAST_ITEM_ICON + 3  },
+    { ITEM_SWORD_BIGGORON,            IsGildedSword,  LAST_ITEM_ICON + 4  },
+    { ITEM_HOOKSHOT,                  IsChildQuest,   LAST_ITEM_ICON + 5  },
+    { ITEM_LONGSHOT,                  IsChildQuest,   LAST_ITEM_ICON + 6  },
+    { ITEM_BOW,                       IsChildQuest,   LAST_ITEM_ICON + 7  },
+    { ITEM_BOW_FIRE,                  IsChildQuest,   LAST_ITEM_ICON + 8  },
+    { ITEM_BOW_ICE,                   IsChildQuest,   LAST_ITEM_ICON + 9  },
+    { ITEM_BOW_LIGHT,                 IsChildQuest,   LAST_ITEM_ICON + 10 },
+    { ITEM_BOW_SILVER,                IsChildQuest,   LAST_ITEM_ICON + 11 },
     { ITEM_STRENGTH_SILVER_GAUNTLETS, IsChildQuest,   LAST_ITEM_ICON + 12 },
     { ITEM_STRENGTH_GOLD_GAUNTLETS,   IsChildQuest,   LAST_ITEM_ICON + 13 },
     { ITEM_BROKEN_GORONS_SWORD,       IsChildQuest,   LAST_ITEM_ICON + 14 },
@@ -1865,8 +1869,13 @@ u8 Interface_GetItemFromDpad(u8 button) {
             return (gSaveContext.save.info.inventory.items[SLOT_ARROW_FIRE]  == ITEM_ARROW_FIRE)  ? ITEM_BOW_FIRE  : ITEM_NONE;
         else if (slot == SLOT_ARROW_ICE)
             return (gSaveContext.save.info.inventory.items[SLOT_ARROW_ICE]   == ITEM_ARROW_ICE)   ? ITEM_BOW_ICE   : ITEM_NONE;
-        else if (slot == SLOT_ARROW_LIGHT)
-            return( gSaveContext.save.info.inventory.items[SLOT_ARROW_LIGHT] == ITEM_ARROW_LIGHT) ? ITEM_BOW_LIGHT : ITEM_NONE;
+        else if (slot == SLOT_ARROW_LIGHT) {
+            switch (gSaveContext.save.info.inventory.items[SLOT_ARROW_LIGHT]) {
+                case ITEM_ARROW_LIGHT:  return ITEM_BOW_LIGHT;
+                case ITEM_ARROW_SILVER: return ITEM_BOW_SILVER;
+                default:                return ITEM_NONE;
+            }
+        }
     }
 
     if (slot == SLOT_TRADE_CHILD)
@@ -1875,9 +1884,9 @@ u8 Interface_GetItemFromDpad(u8 button) {
         return gSaveContext.save.info.inventory.items[slot];
     else if (slot == SLOT_SWORDS || slot == SLOT_SHIELDS || slot == SLOT_TUNICS || slot == SLOT_BOOTS)
         return ITEM_SWORDS + slot - SLOT_SWORDS;
-    else if (slot >= SLOT_TUNIC_GORON && slot <= SLOT_TUNIC_SPIRIT && CHECK_OWNED_EQUIP(EQUIP_TYPE_TUNIC, slot - SLOT_TUNIC_GORON))
+    else if (slot >= SLOT_TUNIC_GORON && slot <= SLOT_TUNIC_SPIRIT && CHECK_OWNED_EQUIP(EQUIP_TYPE_TUNIC, slot - SLOT_TUNIC_GORON + EQUIP_INV_TUNIC_GORON))
         return ITEM_TUNIC_GORON + slot - SLOT_TUNIC_GORON;
-    else if (slot >= SLOT_BOOTS_IRON && slot <= SLOT_BOOTS_PEGASUS && CHECK_OWNED_EQUIP(EQUIP_TYPE_BOOTS, slot - SLOT_BOOTS_IRON))
+    else if (slot >= SLOT_BOOTS_IRON && slot <= SLOT_BOOTS_PEGASUS && CHECK_OWNED_EQUIP(EQUIP_TYPE_BOOTS, slot - SLOT_BOOTS_IRON + EQUIP_INV_BOOTS_IRON))
         return ITEM_BOOTS_IRON + slot - SLOT_BOOTS_IRON;
     else return ITEM_NONE;
 }
@@ -2022,13 +2031,19 @@ u8 Item_Give(PlayState* play, u8 item) {
         }
         return ITEM_NONE;
     } else if ((item >= ITEM_SHIELD_DEKU) && (item <= ITEM_SHIELD_HEROS)) {
+        u8 index = item - ITEM_SHIELD_DEKU;
         if (item == ITEM_SHIELD_DEKU)
             gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_WOODEN];
         gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG(EQUIP_TYPE_SHIELD, item - ITEM_SHIELD_DEKU);
+        gSaveContext.save.info.shields[index].durability = Player_GetMaxShieldDurability(index+1);
         if (item == ITEM_SHIELD_DEKU)
             gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_WOODEN];
+        else if (item == ITEM_SHIELD_MIRROR)
+            gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_MIRROR_BROKEN];
         else if (item == ITEM_SHIELD_HEROS)
             gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_METAL];
+        if (HAS_SHIELD_DURABILITY && CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == index+1)
+            DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, item)), ITEM_ICON_SIZE, __FILE__, __LINE__);
         for (i=0; i<4; i++)
             if (DPAD_BUTTON(i) == SLOT_SHIELDS)
                 Interface_LoadItemIcon1(play, i+4);
@@ -2036,6 +2051,20 @@ u8 Item_Give(PlayState* play, u8 item) {
     } else if (item == ITEM_SHIELD_WOODEN) {
         gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_SHIELD_WOODEN];
         gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG(EQUIP_TYPE_SHIELD, 0);
+        gSaveContext.save.info.shields[EQUIP_INV_SHIELD_DEKU].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_DEKU);
+        if (HAS_SHIELD_DURABILITY && CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == PLAYER_SHIELD_DEKU)
+            DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_WOODEN)), ITEM_ICON_SIZE, __FILE__, __LINE__);
+        for (i=0; i<4; i++)
+            if (DPAD_BUTTON(i) == SLOT_SHIELDS)
+                Interface_LoadItemIcon1(play, i+4);
+        return ITEM_NONE;
+    } else if (item == ITEM_SHIELD_SACRED) {
+        gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_SHIELD_SACRED];
+        gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG(EQUIP_TYPE_SHIELD, 2);
+        gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HEROS].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_SACRED);
+        gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_MIRROR_BROKEN];
+        if (HAS_SHIELD_DURABILITY && CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == PLAYER_SHIELD_MIRROR)
+            DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_SACRED)), ITEM_ICON_SIZE, __FILE__, __LINE__);
         for (i=0; i<4; i++)
             if (DPAD_BUTTON(i) == SLOT_SHIELDS)
                 Interface_LoadItemIcon1(play, i+4);
@@ -2043,6 +2072,9 @@ u8 Item_Give(PlayState* play, u8 item) {
     } else if (item == ITEM_SHIELD_METAL) {
         gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_SHIELD_METAL];
         gSaveContext.save.info.inventory.equipment |= OWNED_EQUIP_FLAG(EQUIP_TYPE_SHIELD, 3);
+        gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HEROS].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_HEROS);
+        if (HAS_SHIELD_DURABILITY && CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == PLAYER_SHIELD_HEROS)
+            DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_HEROS)), ITEM_ICON_SIZE, __FILE__, __LINE__);
         for (i=0; i<4; i++)
             if (DPAD_BUTTON(i) == SLOT_SHIELDS)
                 Interface_LoadItemIcon1(play, i+4);
@@ -2052,7 +2084,7 @@ u8 Item_Give(PlayState* play, u8 item) {
         if (gSaveContext.save.info.shields[index].upgrade < 8)
             gSaveContext.save.info.shields[index].upgrade++;
         gSaveContext.save.info.shields[index].durability = Player_GetMaxShieldDurability(index+1);
-        if (item == ITEM_SHIELD_HEROS_UPGRADE)
+        if (item == ITEM_SHIELD_MIRROR_UPGRADE)
             gSaveContext.save.info.upgradeItems &= ~gBitFlags[UPGRADE_SHIELD_MIRROR_BROKEN];
         return ITEM_NONE;
     } else if ((item >= ITEM_TUNIC_KOKIRI) && (item <= ITEM_TUNIC_SPIRIT)) {
@@ -2387,6 +2419,13 @@ u8 Item_Give(PlayState* play, u8 item) {
         gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_LIGHT];
         if (IS_CHILD_QUEST)
             return ITEM_NONE;
+    } else if (item == ITEM_ARROW_SILVER) {
+        gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_SILVER];
+        if (IS_CHILD_QUEST)
+            return ITEM_NONE;
+    } else if (item == ITEM_ARROW_BOMB_UPGRADE) {
+        gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_BOMB];
+        return ITEM_NONE;
     } else if (item == ITEM_GOLDEN_FEATHER) {
         INV_CONTENT(item) = item;
         for (i=0; i<4; i++) {
@@ -2591,8 +2630,6 @@ u8 Item_CheckObtainability(u8 item) {
     } else if ((item >= ITEM_SHIELD_DEKU) && (item <= ITEM_SHIELD_MIRROR)) {
         if (gSaveContext.save.info.shields[item - ITEM_SHIELD_DEKU].durability < Player_GetMaxShieldDurability(item - ITEM_SHIELD_DEKU + 1)) {
             return ITEM_NONE;
-        } else if (item == ITEM_SHIELD_DEKU && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN)) {
-            return ITEM_NONE;
         } else if (CHECK_OWNED_EQUIP(EQUIP_TYPE_SHIELD, item - ITEM_SHIELD_DEKU + EQUIP_INV_SHIELD_DEKU)) {
             return item;
         } else {
@@ -2601,11 +2638,12 @@ u8 Item_CheckObtainability(u8 item) {
     } else if (item == ITEM_SHIELD_WOODEN) {
         if (gSaveContext.save.info.shields[EQUIP_INV_SHIELD_DEKU].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_DEKU) || !CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN))
             return ITEM_NONE;
-        return (CHECK_OWNED_EQUIP(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_DEKU)) ? item : ITEM_NONE;
-    } else if (item == ITEM_SHIELD_HEROS || item == ITEM_SHIELD_METAL) {
-        if (gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HEROS].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_HEROS))
+    } else if (item == ITEM_SHIELD_SACRED) {
+        if (gSaveContext.save.info.shields[EQUIP_INV_SHIELD_MIRROR].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_MIRROR) || !CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED))
             return ITEM_NONE;
-        else if ((item == ITEM_SHIELD_HEROS && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL)) || (item == ITEM_SHIELD_METAL && !CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL)))
+        return (CHECK_OWNED_EQUIP(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_DEKU)) ? item : ITEM_NONE;
+    } else if (item == ITEM_SHIELD_METAL) {
+        if (gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HEROS].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_HEROS) || !CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL))
             return ITEM_NONE;
         return (CHECK_OWNED_EQUIP(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_HEROS)) ? item : ITEM_NONE;
     } else if ((item >= ITEM_TUNIC_KOKIRI) && (item <= ITEM_TUNIC_SPIRIT)) {
@@ -3623,7 +3661,7 @@ void Interface_DrawItemButtons(PlayState* play) {
         OVERLAY_DISP = Gfx_DrawTexRectIA8_DropShadow(OVERLAY_DISP, hudTexture, 32, 32, (268 + WS_SHIFT_FULL), 182, 22, 22, (s32)(1.4277344f * (1 << 10)), (s32)(1.4277344f * (1 << 10)), START_BUTTON_RGB_R, START_BUTTON_RGB_G, START_BUTTON_RGB_B, 255);
         gDPSetPrimColor(OVERLAY_DISP++, 0, 0, 255, 255, 255, 255);
         gDPLoadTextureBlock_4b(OVERLAY_DISP++, interfaceCtx->doActionSegment + DO_ACTION_TEX_SIZE, G_IM_FMT_IA, DO_ACTION_TEX_WIDTH, DO_ACTION_TEX_HEIGHT, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-        gSPTextureRectangle(OVERLAY_DISP++, (255 + WS_SHIFT_FULL) << 2, 185 << 2, 255 + WS_SHIFT_FULL + 48 << 2, (185 + 16) << 2, G_TX_RENDERTILE, 0, 0, (1 << 10) - 1, (1 << 10) - 1);
+        gSPTextureRectangle(OVERLAY_DISP++, (255 + WS_SHIFT_FULL) << 2, 185 << 2, (255 + WS_SHIFT_FULL + 48) << 2, (185 + 16) << 2, G_TX_RENDERTILE, 0, 0, (1 << 10) - 1, (1 << 10) - 1);
     }
 
     CLOSE_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
@@ -3725,7 +3763,7 @@ void Interface_DrawItemButtons(PlayState* play) {
             gDPSetEnvColor(OVERLAY_DISP++, 0, 0, 0, 0);
             gDPSetCombineLERP(OVERLAY_DISP++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0,
                               PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0);
-			gDPSetTextureFilter(OVERLAY_DISP++, G_TF_POINT);
+            gDPSetTextureFilter(OVERLAY_DISP++, G_TF_POINT);
 
 #if !PLATFORM_IQUE
             gDPLoadTextureBlock_4b(OVERLAY_DISP++, cUpLabelTextures[gSaveContext.language], G_IM_FMT_IA, 32, 8, 0,
@@ -3742,7 +3780,7 @@ void Interface_DrawItemButtons(PlayState* play) {
                                 1 << 10);
 #endif
 
-			gDPSetTextureFilter(OVERLAY_DISP++, G_TF_BILERP);
+            gDPSetTextureFilter(OVERLAY_DISP++, G_TF_BILERP);
         }
 
         sCUpTimer--;
@@ -3857,10 +3895,10 @@ void Interface_DrawAmmoCount(PlayState* play, s16 button, s16 alpha) {
     else i = Interface_GetItemFromDpad(button-4);
 
     if ((i == ITEM_DEKU_STICK) || (i == ITEM_DEKU_NUT) || (i == ITEM_BOMB) || (i == ITEM_BOW) ||
-        ((i >= ITEM_BOW_FIRE) && (i <= ITEM_BOW_LIGHT)) || (i == ITEM_SLINGSHOT) || (i == ITEM_BOMBCHU) ||
+        (Interface_IsMagicBowItem(i)) || (i == ITEM_SLINGSHOT) || (i == ITEM_BOMBCHU) ||
         (i == ITEM_MAGIC_BEAN)) {
 
-        if ((i >= ITEM_BOW_FIRE) && (i <= ITEM_BOW_LIGHT)) {
+        if (Interface_IsMagicBowItem(i)) {
             i = ITEM_BOW;
         }
 
@@ -4339,7 +4377,7 @@ void Energy_Update(PlayState* play, Player* player) {
         gSaveContext.save.info.energy = Player_GetMaxEnergy();
 
     if (R_IS_DASHING || (player->stateFlags3 & PLAYER_STATE3_ZORA_SWIMMING)) { // Don't regen energy while dashing or zora swimming
-        f32 interval = R_IS_DASHING ? (CHECK_UPGRADE_ITEM(UPGRADE_AMULET_OF_ENERGY) ? 0.1f : 0.15f) : (CHECK_UPGRADE_ITEM(UPGRADE_AMULET_OF_ENERGY) ? 0.3f : 0.0f);
+        f32 interval = R_IS_DASHING ? 0.1f : 0.3f;
         if (++sDashEnergyTimer >= SECONDS(interval)) {
             sDashEnergyTimer = 0;
             gSaveContext.save.info.energy = CLAMP(gSaveContext.save.info.energy - 1, 0, 255);
@@ -4365,7 +4403,7 @@ void Durability_DrawMeter(PlayState* play) {
     if (HUD_DISPLAY >= 3 && !IS_PAUSED(&play->pauseCtx))
         return;
 
-    if (!SHIELD_DURABILITY || shield == PLAYER_SHIELD_NONE || IS_PAUSED(&play->pauseCtx)) {
+    if (!HAS_SHIELD_DURABILITY || shield == PLAYER_SHIELD_NONE || IS_PAUSED(&play->pauseCtx)) {
         drawShieldDurability = false;
         return;
     } else if (HUD_DISPLAY >= 1 && !IS_PAUSED(&play->pauseCtx))
@@ -4423,9 +4461,9 @@ void Durability_DrawMeter(PlayState* play) {
 #include "z_parameter_clock.c"
 
 void Interface_Draw(PlayState* play) {
-    static s16 magicArrowEffectsR[] = { 255, 100, 255 };
-    static s16 magicArrowEffectsG[] = { 0, 100, 255 };
-    static s16 magicArrowEffectsB[] = { 0, 255, 100 };
+    static s16 magicArrowEffectsR[] = { 255, 100, 255, 190 };
+    static s16 magicArrowEffectsG[] = { 0, 100, 255, 195 };
+    static s16 magicArrowEffectsB[] = { 0, 255, 100, 205 };
     static s16 timerDigitLeftPos[] = { 16, 25, 34, 42, 51, 60, 68, 77 };
     static s16 sDigitWidths[] = { 9, 9, 8, 9, 9, 8, 9, 9 };
     // unused, most likely colors
@@ -4479,7 +4517,7 @@ void Interface_Draw(PlayState* play) {
         func_8008A994(interfaceCtx);
         Health_DrawMeter(play);
 
-        if (!IS_PAUSED(&play->pauseCtx) && R_ENABLE_MIRROR == 0 && (SHOW_RAM || (SHOW_FPS && !PLATFORM_IQUE)))
+        if (!IS_PAUSED(&play->pauseCtx) && (SHOW_RAM || (SHOW_FPS && !PLATFORM_IQUE)))
             Interface_PrintHeapUsage(play);
 
         Gfx_SetupDL_39Overlay(play->state.gfxCtx);
@@ -4509,9 +4547,11 @@ void Interface_Draw(PlayState* play) {
             case SCENE_PURPLE_ICE_CAVERN:
             case SCENE_ANCIENT_HOLLOW:
             case SCENE_WOODFALL_TEMPLE:
+            case SCENE_STONE_TOWER_TEMPLE:
+            case SCENE_STONE_TOWER_TEMPLE_INV:
                 if (gSaveContext.save.info.inventory.dungeonKeys[gSaveContext.mapIndex] >= 0) {
                     u16 posX, posY;
-                    if (SHIELD_DURABILITY && !IS_PAUSED(&play->pauseCtx) && GET_PLAYER(play)->currentShield > PLAYER_SHIELD_NONE) {
+                    if (HAS_SHIELD_DURABILITY && !IS_PAUSED(&play->pauseCtx) && GET_PLAYER(play)->currentShield > PLAYER_SHIELD_NONE) {
                         posX = 46 + rupeeDigitsCount[curWallet] * 8;
                         posY = 206;
                     } else {
@@ -4806,8 +4846,12 @@ void Interface_Draw(PlayState* play) {
             } else {
                 // Magic Arrow Equip Effect
                 svar1 = pauseCtx->equipTargetItem - 0xBF;
+
                 gDPSetPrimColor(OVERLAY_DISP++, 0, 0, magicArrowEffectsR[svar1], magicArrowEffectsG[svar1],
                                 magicArrowEffectsB[svar1], pauseCtx->equipAnimAlpha);
+
+                if (pauseCtx->equipTargetItem == 0xC2)
+                    svar1--;
 
                 if ((pauseCtx->equipAnimAlpha > 0) && (pauseCtx->equipAnimAlpha < 255)) {
                     svar1 = (pauseCtx->equipAnimAlpha / 8) / 2;
@@ -5535,7 +5579,7 @@ void Interface_Update(PlayState* play) {
                 case SCENE_FORSAKEN_KINGDOM:
                 case SCENE_GLOOMY_GRAVEYARD:
                 case SCENE_STONE_TOWER:
-                case SCENE_STONE_TOWER_INVERTED:
+                case SCENE_STONE_TOWER_INV:
                     if (interfaceCtx->minimapAlpha < 170) {
                         interfaceCtx->minimapAlpha = risingAlpha;
                     } else {
