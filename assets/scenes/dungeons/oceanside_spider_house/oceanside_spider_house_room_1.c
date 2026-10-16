@@ -64,9 +64,9 @@ ActorEntry oceanside_spider_house_room_1ActorEntry_000058[] = {
     { ACTOR_OBJ_SPIDERTENT, {   55,  215, -1721 }, { 0x327D, 0xDE93,   0 }, 0x1101 },
     { ACTOR_OBJ_SPIDERTENT, { -27,   -88, -1732 }, { 0x360B, 0xEE38,   0 }, 0x1300 },
     { ACTOR_OBJ_SPIDERTENT, { -235,  -96, -1063 }, { 0x38E3, 0x760B,   0 }, 0x1400 },
-    { ACTOR_EN_HIT_TAG,     {   74,  272, -1373 }, {      0, 0xC000,   0 }, 0xFE00 },
-    { ACTOR_EN_HIT_TAG,     { -269,  291, -1507 }, {      0, 0x4000,   0 }, 0xFE00 },
-    { ACTOR_EN_HIT_TAG,     {   74,   -7, -1507 }, {      0, 0xC000,   0 }, 0xFE00 },
+    { ACTOR_EN_HIT_TAG,     {   74,  272, -1373 }, {      0, 0xC000,   0 }, 0x7E00 },
+    { ACTOR_EN_HIT_TAG,     { -269,  291, -1507 }, {      0, 0x4000,   0 }, 0x7E00 },
+    { ACTOR_EN_HIT_TAG,     {   74,   -7, -1507 }, {      0, 0xC000,   0 }, 0x7E00 },
 };
 
 RoomShapeCullable oceanside_spider_house_room_1RoomShapeCullable_000250 = { 

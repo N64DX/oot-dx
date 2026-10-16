@@ -73,22 +73,6 @@ static BgSpot18ShutterInfo sBgSpot18ShutterInfo[] = {
         1.0f,
         gGoronCityDoorDL,
     }, {
-        SCENE_PATH_TO_GORON_VILLAGE,
-        BG_SPOT18_SHUTTER_UP,
-        INFTABLE_FORSAKEN_KINGDOM_DOOR_OPENED,
-        1.5f,
-        1.0f,
-        1.0f,
-        gGoronCityDoorDL,
-    }, {
-        SCENE_GORON_VILLAGE,
-        BG_SPOT18_SHUTTER_UP,
-        INFTABLE_GORON_SHRINE_DOOR_OPENED,
-        10.0f,
-        10.0f,
-        7.75f,
-        gGoronShrineDoorDL,
-    }, {
         SCENE_GORON_SHRINE,
         BG_SPOT18_SHUTTER_DOWN,
         INFTABLE_GORON_MINES_DOOR_OPENED,
@@ -130,10 +114,9 @@ void BgSpot18Shutter_Init(Actor* thisx, PlayState* play) {
     s32 param = PARAMS_GET_U(this->dyna.actor.params, 8, 1);
     CollisionHeader* colHeader = NULL;
 
-    for (this->index=0; this->index<ARRAY_COUNT(sBgSpot18ShutterInfo); this->index++) {
+    for (this->index=0; this->index<ARRAY_COUNT(sBgSpot18ShutterInfo); this->index++)
         if (play->sceneId == sBgSpot18ShutterInfo[this->index].sceneId)
             break;
-    }
 
     DynaPolyActor_Init(&this->dyna, 0);
     Actor_ProcessInitChain(&this->dyna.actor, sInitChain);

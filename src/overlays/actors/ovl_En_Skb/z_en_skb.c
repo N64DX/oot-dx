@@ -6,6 +6,7 @@
 
 #include "z_en_skb.h"
 #include "overlays/actors/ovl_En_Encount1/z_en_encount1.h"
+#include "overlays/actors/ovl_En_Encount4/z_en_encount4.h"
 
 #include "libc64/qrand.h"
 #include "array_count.h"
@@ -59,6 +60,7 @@ void EnSkb_Stunned(EnSkb* this, PlayState* play);
 void EnSkb_TakeDamage(EnSkb* this, PlayState* play);
 void EnSkb_SetupDeath(EnSkb* this, PlayState* play);
 void EnSkb_Death(EnSkb* this, PlayState* play);
+void EnSkb_CheckKeetaDefeated(EnSkb* this, PlayState* play);
 
 static ColliderJntSphElementInit sJntSphElementsInit[] = {
     {
@@ -189,8 +191,15 @@ void EnSkb_Init(Actor* thisx, PlayState* play) {
                    this->morphTable, 20);
     this->actor.naviEnemyId = NAVI_ENEMY_STALCHILD;
 
-    if (sEnSkbAlreadySpawned)
+    if (this->actor.params == ENSKB_PARAM_KEETA) {
+        this->actor.params = ENSKB_PARAM_0;
+        this->spawnedByKeeta = true;
+    }
+
+    if ((this->actor.params & (1 << 12)) && sEnSkbAlreadySpawned) {
         Actor_Kill(thisx);
+        return;
+    }
 
     if (this->actor.params & (1 << 12)) {
         this->actor.params &= ~(1 << 12);
@@ -221,10 +230,22 @@ void EnSkb_Init(Actor* thisx, PlayState* play) {
 void EnSkb_Destroy(Actor* thisx, PlayState* play) {
     EnSkb* this = (EnSkb*)thisx;
 
-    if (this->actor.parent != NULL) {
-        EnEncount1* spawner = (EnEncount1*)this->actor.parent;
+    if (this->actor.parent != NULL && this->actor.parent->update != NULL) {
+        if (this->actor.parent->id == ACTOR_EN_ENCOUNT4) {
+            EnEncount4* encount = (EnEncount4*)this->actor.parent;
 
-        if (spawner->actor.update != NULL) {
+            if (encount->unk_14C > 0)
+                encount->unk_14C--;
+
+            if (this->actor.colChkInfo.health == 0)
+                encount->unk_14E++;
+            else {
+                encount->unk_14C = 0;
+                encount->unk_14E = encount->unk_14C;
+            }
+        } else {
+            EnEncount1* spawner = (EnEncount1*)this->actor.parent;
+
             if (spawner->curNumSpawn > 0) {
                 spawner->curNumSpawn--;
             }
@@ -234,7 +255,7 @@ void EnSkb_Destroy(Actor* thisx, PlayState* play) {
 }
 
 void EnSkb_DecideNextAction(EnSkb* this, PlayState* play) {
-    if (!this->isHidden && (IS_DAY || Player_GetMask(play) == PLAYER_MASK_SKULL)) {
+    if (!this->isHidden && !this->spawnedByKeeta && (IS_DAY || Player_GetMask(play) == PLAYER_MASK_SKULL)) {
         EnSkb_SetupDespawn(this);
     } else if (Actor_IsFacingPlayer(&this->actor, 0x11C7) &&
                (this->actor.xzDistToPlayer < (60.0f + (this->actor.params * 6.0f)))) {
@@ -364,7 +385,7 @@ void EnSkb_WalkForward(EnSkb* this, PlayState* play) {
             Actor_PlaySfx(&this->actor, NA_SE_EN_STALKID_WALK);
         }
     }
-    if (Math_Vec3f_DistXZ(&this->actor.home.pos, &player->actor.world.pos) > 800.0f || (!this->isHidden && (IS_DAY || Player_GetMask(play) == PLAYER_MASK_SKULL))) {
+    if (Math_Vec3f_DistXZ(&this->actor.home.pos, &player->actor.world.pos) > 800.0f || (!this->isHidden && !this->spawnedByKeeta && (IS_DAY || Player_GetMask(play) == PLAYER_MASK_SKULL))) {
         EnSkb_SetupDespawn(this);
     } else if (Actor_IsFacingPlayer(&this->actor, 0x11C7) &&
                (this->actor.xzDistToPlayer < (60.0f + (this->actor.params * 6.0f)))) {
@@ -577,6 +598,13 @@ void EnSkb_CheckDamage(EnSkb* this, PlayState* play) {
     }
 }
 
+void EnSkb_CheckKeetaDefeated(EnSkb* this, PlayState* play) {
+    if (this->spawnedByKeeta && GET_EVENTCHKINF(EVENTCHKINF_CAPTAIN_KEETA_2) && this->actionFunc != EnSkb_RiseFromGround && this->actionFunc != EnSkb_Death) {
+        this->actor.colChkInfo.health = 0;
+        EnSkb_SetupDeath(this, play);
+    }
+}
+
 void EnSkb_Update(Actor* thisx, PlayState* play) {
     EnSkb* this = (EnSkb*)thisx;
     s32 pad;
@@ -590,6 +618,7 @@ void EnSkb_Update(Actor* thisx, PlayState* play) {
                             UPDBGCHECKINFO_FLAG_0 | UPDBGCHECKINFO_FLAG_2 | UPDBGCHECKINFO_FLAG_3 |
                                 UPDBGCHECKINFO_FLAG_4);
     this->actionFunc(this, play);
+    EnSkb_CheckKeetaDefeated(this, play);
     this->actor.focus.pos = this->actor.world.pos;
     this->actor.focus.pos.y += (3000.0f * this->actor.scale.y);
     if (this->setColliderAT) {

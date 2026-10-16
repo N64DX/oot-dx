@@ -12,7 +12,7 @@ SceneCmd goron_village_room_1[] = {
     SCENE_CMD_SKYBOX_DISABLES(false, true),
     SCENE_CMD_TIME_SETTINGS(255, 255, 10),
     SCENE_CMD_ROOM_SHAPE(&goron_village_room_1RoomShapeCullable_0000A0),
-    SCENE_CMD_OBJECT_LIST(12, goron_village_room_1ObjectList_00004C),
+    SCENE_CMD_OBJECT_LIST(13, goron_village_room_1ObjectList_00004C),
     SCENE_CMD_ACTOR_LIST(6, goron_village_room_1ActorEntry_00005C),
     SCENE_CMD_END(),
 };
@@ -29,6 +29,7 @@ s16 goron_village_room_1ObjectList_00004C[] = {
     OBJECT_KIBAKO2,
     OBJECT_KA,
     OBJECT_MAMENOKI,
+    OBJECT_ICE_OBJECTS,
     OBJECT_FR,
 };
 

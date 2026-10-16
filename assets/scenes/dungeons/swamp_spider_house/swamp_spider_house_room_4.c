@@ -45,14 +45,14 @@ ActorEntry swamp_spider_house_room_4ActorEntry_000068[] = {
     { ACTOR_BG_YDAN_SP,         { 600, -100, -1250 }, { 0,      0, 0 }, 0x17C4 }, // Switch: 17
     { ACTOR_OBJ_SYOKUDAI,       { 575,  180, -1460 }, { 0,      0, 0 }, 0x243F },
     { ACTOR_EN_DEKUNUTS,        { 730,    0, -1330 }, { 0, 0xC000, 0 }, 0x00A5 },
-    { ACTOR_OBJ_TSUBO,          { 451,  180, -1232 }, { 0,      0, 0 }, 0x000D },
-    { ACTOR_OBJ_TSUBO,          { 451,  180, -1290 }, { 0,      0, 0 }, 0x000D },
-    { ACTOR_OBJ_TSUBO,          { 514,    0,  -599 }, { 0,      0, 0 }, 0x0003 },
-    { ACTOR_OBJ_TSUBO,          { 454,    0,  -539 }, { 0,      0, 0 }, 0x0003 },
-    { ACTOR_OBJ_TSUBO,          { 483,    0,  -569 }, { 0,      0, 0 }, 0x0000 },
-    { ACTOR_OBJ_TSUBO,          { 514,    0,  -539 }, { 0,      0, 0 }, 0x0001 },
-    { ACTOR_OBJ_TSUBO,          { 544,    0,  -569 }, { 0,      0, 0 }, 0x0000 },
-    { ACTOR_OBJ_TSUBO,          { 575,    0,  -538 }, { 0,      0, 0 }, 0x0003 },
+    { ACTOR_OBJ_TSUBO,          { 451,  180, -1232 }, { 0,      0, 0 }, 0x600D }, // Collect: 30, Deku Stick
+    { ACTOR_OBJ_TSUBO,          { 451,  180, -1290 }, { 0,      0, 0 }, 0x620D }, // Collect: 31, Deku Stick
+    { ACTOR_OBJ_TSUBO,          { 514,    0,  -599 }, { 0,      0, 0 }, 0x6403 }, // Collect: 32, Recovery Heart
+    { ACTOR_OBJ_TSUBO,          { 454,    0,  -539 }, { 0,      0, 0 }, 0x6603 }, // Collect: 33, Recovery Heart
+    { ACTOR_OBJ_TSUBO,          { 483,    0,  -569 }, { 0,      0, 0 }, 0x6800 }, // Collect: 34, Green Rupee
+    { ACTOR_OBJ_TSUBO,          { 514,    0,  -539 }, { 0,      0, 0 }, 0x6A01 }, // Collect: 35, Blue Rupee
+    { ACTOR_OBJ_TSUBO,          { 544,    0,  -569 }, { 0,      0, 0 }, 0x6C00 }, // Collect: 36, Green Rupee
+    { ACTOR_OBJ_TSUBO,          { 575,    0,  -538 }, { 0,      0, 0 }, 0x6E03 }, // Collect: 37, Recovery Heart
     { ACTOR_EN_INVISIBLE_RUPPE, { 704,  108, -1083 }, { 0,      0, 0 }, 0x0094 },
     { ACTOR_EN_INVISIBLE_RUPPE, { 703,  108,  -975 }, { 0,      0, 0 }, 0x0098 },
     { ACTOR_EN_INVISIBLE_RUPPE, { 703,  108,  -868 }, { 0,      0, 0 }, 0x009C },

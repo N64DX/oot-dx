@@ -437,6 +437,42 @@ MSG(),
 MSG()
 )
 
+DEFINE_MESSAGE(0x0111, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "Look!\n"
+"I think you can use the " COLOR(RED) "Hookshot" COLOR(LIGHTBLUE) "\n"
+"on that chest?" COLOR(DEFAULT)
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x0112, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "I thought this room was pretty\n"
+"dark...but now I get it." COLOR(DEFAULT)
+BOX_BREAK
+
+UNSKIPPABLE "This should be easy enough\n"
+"now to solve, don't you agree?"
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x0113, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "...Is this a mirror?\n"
+"This thing looks different from\n"
+"your everyday mirror." COLOR(DEFAULT)
+),
+MSG(),
+MSG()
+)
+
 DEFINE_MESSAGE(0x0114, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
 MSG(
 UNSKIPPABLE SHIFT(36) COLOR(LIGHTBLUE) "わぁーっ！　見て　見て！\n"
@@ -517,6 +553,16 @@ COLOR(LIGHTBLUE) "jusqu'au deuxième étage!" COLOR(DEFAULT)
 )
 )
 
+DEFINE_MESSAGE(0x0117, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "Are these all piled on top of\n"
+"one another?" COLOR(DEFAULT)
+),
+MSG(),
+MSG()
+)
+
 DEFINE_MESSAGE(0x0119, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
 MSG(
 UNSKIPPABLE SHIFT(60) COLOR(LIGHTBLUE) "曲がり角では\n"
@@ -551,6 +597,63 @@ BOX_BREAK
 COLOR(DEFAULT) UNSKIPPABLE COLOR(LIGHTBLUE) "Utilise la " COLOR(DEFAULT) "Visée [Z] " COLOR(LIGHTBLUE) "pour bien axer\n"
 "ton angle de vue. Pratique, non?" COLOR(DEFAULT)
 )
+)
+
+DEFINE_MESSAGE(0x011A, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "What a weird door... What do\n"
+"you think is behind it\n?"
+"But I don't think you be able to\n"
+"open it." COLOR(DEFAULT)
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x011B, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "So this door has been sealed for\n"
+"the past seven years huh...n"
+"I wonder if there's a open to open it.n"
+"But I don't think you can right now." COLOR(DEFAULT)
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x011C, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "Maybe the Goron Elder knows how\n"
+"to open this door?\n"
+"I wonder what\'s behind it..." COLOR(DEFAULT)
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x011D, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "I wonder if that fully upgraded\n"
+"Master Sword of yours can finally\n"
+"unseal that door..." COLOR(DEFAULT)
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x011E, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "So it finally opened huh... Is it\n"
+"truly as dangerous beyond there\n"
+"as the Goron Elder claims it to be?" COLOR(DEFAULT)
+),
+MSG(),
+MSG()
 )
 
 DEFINE_MESSAGE(0x011F, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,

@@ -42,6 +42,10 @@ void Map_SavePlayerInitialInfo(PlayState* play) {
     sPlayerInitialDirection = (s16)((0x7FFF - player->actor.shape.rot.y) / 0x400);
 }
 
+u8 Map_GetMapDataIndex(PlayState* play) {
+    return (play->sceneId == SCENE_STONE_TOWER_TEMPLE_INV || play->sceneId == SCENE_STONE_TOWER_TEMPLE_BOSS) ? gMapDataCount - 1 : gSaveContext.mapIndex;
+}
+
 void Map_SetPaletteData(PlayState* play, s16 room) {
     s32 mapIndex = gSaveContext.mapIndex;
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
@@ -64,6 +68,7 @@ void Map_SetPaletteData(PlayState* play, s16 room) {
 
 void Map_SetFloorPalettesData(PlayState* play, s16 floor) {
     s32 mapIndex = gSaveContext.mapIndex;
+    s32 mapDataIndex = Map_GetMapDataIndex(play);
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
     s16 room;
     s16 i;
@@ -102,11 +107,11 @@ void Map_SetFloorPalettesData(PlayState* play, s16 floor) {
         case SCENE_WOODFALL_TEMPLE:
         case SCENE_WOODFALL_TEMPLE_BOSS:
         case SCENE_PURPLE_ICE_CAVERN:
-        //case SCENE_STONE_TOWER_TEMPLE:
-        //case SCENE_STONE_TOWER_TEMPLE_INVERTED:
-        //case SCENE_STONE_TOWER_TEMPLE_BOSS:
+        case SCENE_STONE_TOWER_TEMPLE:
+        case SCENE_STONE_TOWER_TEMPLE_INV:
+        case SCENE_STONE_TOWER_TEMPLE_BOSS:
             for (i = 0; i < gMapData->maxPaletteCount[mapIndex]; i++) {
-                room = gMapData->paletteRoom[mapIndex][floor][i];
+                room = gMapData->paletteRoom[mapDataIndex][floor][i];
                 if ((room != 0xFF) && (gSaveContext.save.info.sceneFlags[mapIndex].rooms & gBitFlags[room])) {
                     Map_SetPaletteData(play, room);
                 }
@@ -161,7 +166,7 @@ void Map_InitData(PlayState* play, s16 room) {
         case SCENE_FORSAKEN_KINGDOM:
         case SCENE_GLOOMY_GRAVEYARD:
         case SCENE_STONE_TOWER:
-        case SCENE_STONE_TOWER_INVERTED:
+        case SCENE_STONE_TOWER_INV:
             extendedMapIndex = mapIndex;
             if (play->sceneId == SCENE_GRAVEYARD) {
                 if (CHECK_QUEST_ITEM(QUEST_SONG_NOCTURNE)) {
@@ -185,7 +190,7 @@ void Map_InitData(PlayState* play, s16 room) {
             } else if (play->sceneId == SCENE_GORON_SHRINE) {
                 if (room == 1)
                     Map_GetExtendedMapSizeAndOffset(0x19, 456, 304, _map_grand2_staticSegmentRomStart);
-            } else if (play->sceneId == SCENE_STONE_TOWER_INVERTED) {
+            } else if (play->sceneId == SCENE_STONE_TOWER_INV) {
                 Map_GetExtendedMapSizeAndOffset(0x1A, 976, 760, _map_grand2_staticSegmentRomStart);
             }
             PRINTF_COLOR_BLUE();
@@ -220,9 +225,9 @@ void Map_InitData(PlayState* play, s16 room) {
         case SCENE_WOODFALL_TEMPLE:
         case SCENE_WOODFALL_TEMPLE_BOSS:
         case SCENE_PURPLE_ICE_CAVERN:
-        //case SCENE_STONE_TOWER_TEMPLE:
-        //case SCENE_STONE_TOWER_TEMPLE_INVERTED:
-        //case SCENE_STONE_TOWER_TEMPLE_BOSS:
+        case SCENE_STONE_TOWER_TEMPLE:
+        case SCENE_STONE_TOWER_TEMPLE_INV:
+        case SCENE_STONE_TOWER_TEMPLE_BOSS:
             PRINTF_COLOR_YELLOW();
             PRINTF(T("デクの樹ダンジョンＭＡＰ テクスチャＤＭＡ(%x) scene_id_offset=%d  VREG(30)=%d\n",
                      "Deku Tree Dungeon MAP Texture DMA(%x) scene_id_offset=%d  VREG(30)=%d\n"),
@@ -284,9 +289,7 @@ void Map_InitRoomData(PlayState* play, s16 room) {
             case SCENE_WOODFALL_TEMPLE:
             case SCENE_WOODFALL_TEMPLE_BOSS:
             case SCENE_PURPLE_ICE_CAVERN:
-            //case SCENE_STONE_TOWER_TEMPLE:
-            //case SCENE_STONE_TOWER_TEMPLE_INVERTED:
-            //case SCENE_STONE_TOWER_TEMPLE_BOSS:
+            case SCENE_STONE_TOWER_TEMPLE:
                 gSaveContext.save.info.sceneFlags[mapIndex].rooms |= gBitFlags[room];
                 PRINTF("ＲＯＯＭ＿ＩＮＦ＝%d\n", gSaveContext.save.info.sceneFlags[mapIndex].rooms);
                 interfaceCtx->mapRoomNum = room;
@@ -295,6 +298,14 @@ void Map_InitRoomData(PlayState* play, s16 room) {
                 PRINTF_COLOR_YELLOW();
                 PRINTF(T("部屋部屋＝%d\n", "Room Room = %d\n"), room);
                 PRINTF_RST();
+                Map_InitData(play, room);
+                break;
+            case SCENE_STONE_TOWER_TEMPLE_INV:
+            case SCENE_STONE_TOWER_TEMPLE_BOSS:
+                gSaveContext.save.info.sceneFlags[mapIndex].rooms |= gBitFlags[room];
+                interfaceCtx->mapRoomNum = room;
+                interfaceCtx->unk_25A = gMapDataCount - 1;
+                Map_SetPaletteData(play, room);
                 Map_InitData(play, room);
                 break;
         }
@@ -387,8 +398,8 @@ void Map_Init(PlayState* play) {
             R_OW_MINIMAP_X = gMapData->owMinimapPosX[mapIndex];
             R_OW_MINIMAP_Y = gMapData->owMinimapPosY[mapIndex];
             break;
-        case SCENE_STONE_TOWER_INVERTED:
-            mapIndex = 0x1A + SCENE_FORBIDDEN_WOODS - SCENE_PATH_TO_WOODFALL;
+        case SCENE_STONE_TOWER_INV:
+            mapIndex = 0x1A + SCENE_ANCIENT_HOLLOW - SCENE_PATH_TO_WOODFALL;
             R_MAP_INDEX = gSaveContext.mapIndex = mapIndex;
             R_COMPASS_SCALE_X = gMapData->owCompassInfo[mapIndex][0];
             R_COMPASS_SCALE_Y = gMapData->owCompassInfo[mapIndex][1];
@@ -430,9 +441,9 @@ void Map_Init(PlayState* play) {
         case SCENE_WOODFALL_TEMPLE:
         case SCENE_WOODFALL_TEMPLE_BOSS:
         case SCENE_PURPLE_ICE_CAVERN:
-        //case SCENE_STONE_TOWER_TEMPLE:
-        //case SCENE_STONE_TOWER_TEMPLE_INVERTED:
-        //case SCENE_STONE_TOWER_TEMPLE_BOSS:
+        case SCENE_STONE_TOWER_TEMPLE:
+        case SCENE_STONE_TOWER_TEMPLE_INV:
+        case SCENE_STONE_TOWER_TEMPLE_BOSS:
             mapIndex = (play->sceneId >= SCENE_DEKU_TREE_BOSS && play->sceneId <= SCENE_GANONS_TOWER_COLLAPSE_EXTERIOR) ? play->sceneId - SCENE_DEKU_TREE_BOSS : Play_GetOriginalSceneId(play->sceneId);
             R_MAP_INDEX = gSaveContext.mapIndex = mapIndex;
             if ((play->sceneId <= SCENE_ICE_CAVERN) || (play->sceneId >= SCENE_DEKU_TREE_BOSS)) {
@@ -477,7 +488,7 @@ void Minimap_DrawCompassIcons(PlayState* play) {
         } else if (play->sceneId >= SCENE_DEKU_TREE && play->sceneId <= SCENE_ICE_CAVERN) { // Dungeons
             mapStartPosX = R_DGN_MINIMAP_X + WS_SHIFT_HALF + (gMapData->dungeonXOffset[R_MAP_INDEX][play->interfaceCtx.mapRoomNum]/2);
             mapWidth = MAP_I_TEX_WIDTH;
-        } else if (play->sceneId >= SCENE_ANCIENT_HOLLOW && play->sceneId < SCENE_STONE_TOWER_TEMPLE) { // Extended dungeons
+        } else if ((play->sceneId >= SCENE_ANCIENT_HOLLOW && play->sceneId <= SCENE_STONE_TOWER_TEMPLE) || play->sceneId == SCENE_STONE_TOWER_TEMPLE_INV) { // Extended dungeons
             mapStartPosX = R_DGN_MINIMAP_X + WS_SHIFT_HALF + (gMapData->dungeonXOffset[R_MAP_INDEX][play->interfaceCtx.mapRoomNum]/2);
             mapWidth = MAP_I_TEX_WIDTH;
         }
@@ -544,9 +555,8 @@ void Minimap_Draw(PlayState* play) {
             case SCENE_ANCIENT_HOLLOW:
             case SCENE_GORON_MINES:
             case SCENE_WOODFALL_TEMPLE:
-            //case SCENE_STONE_TOWER_TEMPLE:
-            //case SCENE_STONE_TOWER_TEMPLE_INVERTED:
-            //case SCENE_STONE_TOWER_TEMPLE_BOSS:
+           case SCENE_STONE_TOWER_TEMPLE:
+            case SCENE_STONE_TOWER_TEMPLE_INV:
                 if (!R_MINIMAP_DISABLED) {
                     Gfx_SetupDL_39Overlay(play->state.gfxCtx);
                     gDPSetTextureFilter(OVERLAY_DISP++, G_TF_POINT);
@@ -578,8 +588,8 @@ void Minimap_Draw(PlayState* play) {
                         Gfx_SetupDL_39Overlay(play->state.gfxCtx);
                         MapMark_Draw(play);
                     }
-                    
-					gDPSetTextureFilter(OVERLAY_DISP++, G_TF_AVERAGE);
+
+                    gDPSetTextureFilter(OVERLAY_DISP++, G_TF_AVERAGE);
                 }
 
                 if (CHECK_BTN_ALL(play->state.input[0].rel.button, BTN_L) && !Play_InCsMode(play) && !pressed_r && minimap_timer < (60 / R_UPDATE_RATE) && sNoclipTimer == 0 && !BombArrow_IsActive(play)) {
@@ -627,7 +637,7 @@ void Minimap_Draw(PlayState* play) {
             case SCENE_FORSAKEN_KINGDOM:
             case SCENE_GLOOMY_GRAVEYARD:
             case SCENE_STONE_TOWER:
-            case SCENE_STONE_TOWER_INVERTED:
+            case SCENE_STONE_TOWER_INV:
                 if (!R_MINIMAP_DISABLED) {
                     s8 xOffset = gMapData->overworldXOffset[extendedMapIndex] / 2;
                     
@@ -728,6 +738,7 @@ void Map_Update(PlayState* play) {
     static s16 sLastRoomNum = 99;
     Player* player = GET_PLAYER(play);
     s32 mapIndex = gSaveContext.mapIndex;
+    s32 mapDataIndex = Map_GetMapDataIndex(play);
     InterfaceContext* interfaceCtx = &play->interfaceCtx;
     s16 floor;
     s16 i;
@@ -762,8 +773,8 @@ void Map_Update(PlayState* play) {
             case SCENE_GORON_MINES:
             case SCENE_WOODFALL_TEMPLE:
             case SCENE_PURPLE_ICE_CAVERN:
-            //case SCENE_STONE_TOWER_TEMPLE:
-            //case SCENE_STONE_TOWER_TEMPLE_INVERTED:
+            case SCENE_STONE_TOWER_TEMPLE:
+            case SCENE_STONE_TOWER_TEMPLE_INV:
                 interfaceCtx->mapPalette[30] = 0;
                 if (CHECK_DUNGEON_ITEM(DUNGEON_MAP, mapIndex)) {
                     interfaceCtx->mapPalette[31] = 1;
@@ -772,15 +783,15 @@ void Map_Update(PlayState* play) {
                 }
 
                 for (floor = 0; floor < 8; floor++) {
-                    if (player->actor.world.pos.y > gMapData->floorCoordY[mapIndex][floor]) {
+                    if (player->actor.world.pos.y > gMapData->floorCoordY[mapDataIndex][floor]) {
                         break;
                     }
                 }
 
                 gSaveContext.save.info.sceneFlags[mapIndex].floors |= gBitFlags[floor];
                 VREG(30) = floor;
-                if (R_MAP_TEX_INDEX != (R_MAP_TEX_INDEX_BASE + Map_GetFloorTextIndexOffset(mapIndex, floor))) {
-                    R_MAP_TEX_INDEX = R_MAP_TEX_INDEX_BASE + Map_GetFloorTextIndexOffset(mapIndex, floor);
+                if (R_MAP_TEX_INDEX != (R_MAP_TEX_INDEX_BASE + Map_GetFloorTextIndexOffset(mapDataIndex, floor))) {
+                    R_MAP_TEX_INDEX = R_MAP_TEX_INDEX_BASE + Map_GetFloorTextIndexOffset(mapDataIndex, floor);
                 }
 
                 if (interfaceCtx->mapRoomNum != sLastRoomNum) {
@@ -818,9 +829,9 @@ void Map_Update(PlayState* play) {
                                   gMapData->floorTexIndexOffset[play->sceneId - SCENE_DEKU_TREE_BOSS][VREG(30)];
                 break;
             case SCENE_WOODFALL_TEMPLE_BOSS:
-            //case SCENE_STONE_TOWER_TEMPLE_BOSS:
-                VREG(30) = gMapData->bossFloor[Play_GetOriginalSceneId(play->sceneId)];
-                R_MAP_TEX_INDEX = R_MAP_TEX_INDEX_BASE + gMapData->floorTexIndexOffset[Play_GetOriginalSceneId(play->sceneId)][VREG(30)];
+            case SCENE_STONE_TOWER_TEMPLE_BOSS:
+                VREG(30) = gMapData->bossFloor[mapDataIndex];
+                R_MAP_TEX_INDEX = R_MAP_TEX_INDEX_BASE + gMapData->floorTexIndexOffset[mapDataIndex][VREG(30)];
                 break;
         }
     }

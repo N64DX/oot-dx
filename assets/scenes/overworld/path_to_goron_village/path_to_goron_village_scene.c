@@ -12,6 +12,7 @@
 #include "save.h"
 
 SceneCmd path_to_goron_village_scene[] = {
+    SCENE_CMD_ALTERNATE_HEADER_LIST(path_to_goron_village_sceneAlternateHeaders),
     SCENE_CMD_SOUND_SETTINGS(1, NATURE_ID_GENERAL_NIGHT, NA_BGM_TERMINA_FIELD),
     SCENE_CMD_ROOM_LIST(1, path_to_goron_village_sceneRoomList0x0000B8),
     SCENE_CMD_MISC_SETTINGS(SCENE_CAM_TYPE_DEFAULT, WORLD_MAP_AREA_SPRING_LAKE),
@@ -24,6 +25,12 @@ SceneCmd path_to_goron_village_scene[] = {
     SCENE_CMD_EXIT_LIST(path_to_goron_village_sceneExitList_0000C8),
     SCENE_CMD_ENV_LIGHT_SETTINGS(20, path_to_goron_village_sceneLightSettings0x0000D0),
     SCENE_CMD_END(),
+};
+
+SceneCmd* path_to_goron_village_sceneAlternateHeaders[] = {
+    NULL,
+    NULL,
+    NULL,
 };
 
 ActorEntry path_to_goron_village_sceneStartPositionList0x000088[] = {

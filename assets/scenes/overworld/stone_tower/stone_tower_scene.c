@@ -54,7 +54,7 @@ Spawn stone_tower_sceneEntranceList0x0000D0[] = {
 
 u16 stone_tower_sceneExitList_0000D8[] = {
     ENTR_FORSAKEN_KINGDOM_3,
-    ENTR_STONE_TOWER_2,
+    ENTR_STONE_TOWER_TEMPLE_0,
 };
 
 EnvLightSettings stone_tower_sceneLightSettings0x0000DC[] = {

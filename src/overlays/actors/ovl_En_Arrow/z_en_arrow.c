@@ -97,10 +97,14 @@ static EffectBlureInit2 blureLight = {
     0, 4, 0, { 0, 255, 200, 255 },   { 0, 255, 255, 255 }, { 0, 255, 200, 0 }, { 0, 255, 255, 0 }, 16,
     0, 1, 0, { 255, 255, 170, 255 }, { 255, 255, 0, 0 },
 };
+static EffectBlureInit2 blureSilver = {
+    0, 4, 0, { 245, 248, 255, 255 }, { 245, 248, 255, 255 }, { 190, 195, 205, 0 }, { 190, 195, 205, 0 }, 16,
+    0, 1, 0, { 250, 252, 255, 255 }, { 150, 154, 162, 0 },
+};
 
 static u32 dmgFlags[] = {
     DMG_ARROW_FIRE,  DMG_ARROW_NORMAL, DMG_ARROW_NORMAL, DMG_ARROW_FIRE, DMG_ARROW_ICE,
-    DMG_ARROW_LIGHT, DMG_ARROW_UNK3,   DMG_ARROW_BOMB,   DMG_ARROW_UNK2, DMG_SLINGSHOT, DMG_ARROW_ICE,
+    DMG_ARROW_LIGHT, DMG_ARROW_LIGHT,  DMG_ARROW_BOMB,   DMG_ARROW_UNK2, DMG_SLINGSHOT, DMG_ARROW_ICE,
 };
 
 void EnArrow_SetupAction(EnArrow* this, EnArrowActionFunc actionFunc) {
@@ -143,6 +147,10 @@ void EnArrow_Init(Actor* thisx, PlayState* play) {
         } else if (this->actor.params == ARROW_LIGHT) {
 
             Effect_Add(play, &this->effectIndex, EFFECT_BLURE2, 0, 0, &blureLight);
+
+        } else if (this->actor.params == ARROW_SILVER) {
+
+            Effect_Add(play, &this->effectIndex, EFFECT_BLURE2, 0, 0, &blureSilver);
         }
 
         Collider_InitQuad(play, &this->collider);
@@ -170,7 +178,7 @@ void EnArrow_Destroy(Actor* thisx, PlayState* play) {
 
     EnArrow_TryDetonate(thisx, play);
 
-    if (this->actor.params <= ARROW_LIGHT) {
+    if (this->actor.params <= ARROW_SILVER) {
         Effect_Delete(play, this->effectIndex);
     }
 
@@ -481,7 +489,7 @@ void EnArrow_Update(Actor* thisx, PlayState* play) {
 
     if (this->actor.params >= 0x100) {
         this->actor.params = this->actor.params >> 8;
-        if (this->actor.params >= ARROW_NORMAL && this->actor.params <= ARROW_LIGHT) {
+        if (this->actor.params >= ARROW_NORMAL && this->actor.params <= ARROW_SILVER) {
             Effect_Delete(play, this->effectIndex);
             if (this->actor.params == ARROW_NORMAL)
                 Effect_Add(play, &this->effectIndex, EFFECT_BLURE2, 0, 0, &blureNormal);
@@ -489,7 +497,9 @@ void EnArrow_Update(Actor* thisx, PlayState* play) {
                 Effect_Add(play, &this->effectIndex, EFFECT_BLURE2, 0, 0, &blureFire);
             else if (this->actor.params == ARROW_ICE) 
                 Effect_Add(play, &this->effectIndex, EFFECT_BLURE2, 0, 0, &blureIce);
-            else Effect_Add(play, &this->effectIndex, EFFECT_BLURE2, 0, 0, &blureLight);
+            else if (this->actor.params == ARROW_LIGHT) 
+                Effect_Add(play, &this->effectIndex, EFFECT_BLURE2, 0, 0, &blureLight);
+            else Effect_Add(play, &this->effectIndex, EFFECT_BLURE2, 0, 0, &blureSilver);
 
             if (this->actor.params == ARROW_NORMAL) {
                 this->collider.elem.atElemFlags &= ~ATELEM_SFX_MASK;
@@ -513,11 +523,11 @@ void EnArrow_Update(Actor* thisx, PlayState* play) {
 
     if ((this->actor.params >= ARROW_FIRE) && (this->actor.params <= ARROW_0E)) {
         s16 elementalActorIds[] = { ACTOR_ARROW_FIRE, ACTOR_ARROW_ICE,  ACTOR_ARROW_LIGHT,
-                                    ACTOR_ARROW_FIRE, ACTOR_ARROW_FIRE, ACTOR_ARROW_FIRE };
+                                    ACTOR_ARROW_LIGHT, ACTOR_ARROW_FIRE, ACTOR_ARROW_FIRE };
 
         if (this->actor.child == NULL) {
             Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, elementalActorIds[this->actor.params - 3],
-                               this->actor.world.pos.x, this->actor.world.pos.y, this->actor.world.pos.z, 0, 0, 0, 0);
+                               this->actor.world.pos.x, this->actor.world.pos.y, this->actor.world.pos.z, 0, 0, 0, this->actor.params);
         }
     } else if (this->actor.params == ARROW_NORMAL_LIT) {
         static Vec3f velocity = { 0.0f, 0.5f, 0.0f };
@@ -553,7 +563,7 @@ void func_809B4800(EnArrow* this, PlayState* play) {
         Matrix_MultVec3f(&sPosBOffset, &posB);
 
         if (this->actor.params <= ARROW_SEED || this->actor.params == ARROW_NORMAL_LIT_ICE) {
-            addBlureVertex = this->actor.params <= ARROW_LIGHT;
+            addBlureVertex = this->actor.params <= ARROW_SILVER;
 
             if (this->hitActor == NULL) {
                 addBlureVertex &= Player_UpdateWeaponInfo(play, &this->collider, &this->weaponInfo, &posA, &posB);

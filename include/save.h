@@ -131,20 +131,21 @@ typedef struct Checksum {
     /* 0x00 */ u16 value;
 } Checksum; // size = 0x02
 
-typedef struct ExtraSavedSceneFlag {
-    u32 quest : 2;
-    u32 exit  : 1;
-    u32 unk   : 29;
-} ExtraSavedSceneFlag; // size = 0x4
-
 typedef struct SavedSceneFlags {
     /* 0x00 */ u32 chest;
     /* 0x04 */ u32 swch;
     /* 0x08 */ u32 clear;
     /* 0x0C */ u32 collect;
-    /* 0x10 */ ExtraSavedSceneFlag extra;
+    /* 0x10 */ u32 swch2;
     /* 0x14 */ u32 rooms;
-    /* 0x18 */ u32 floors;
+    /* 0x18 */ union {
+        u32 bits;
+        struct {
+            u32 quest  : 2;
+            u32 exit   : 1;
+            u32 floors : 29;
+        };
+    };
 } SavedSceneFlags; // size = 0x1C
 
 typedef struct HorseData {
@@ -577,6 +578,7 @@ typedef enum LinkAge {
 #define QUEST_MAX           BOSS_RUSH
 #define QUEST_MODE          gSaveContext.save.info.questMode
 
+#define HAS_SHIELD_DURABILITY   ((SHIELD_DURABILITY || IS_CHILD_QUEST))
 #define USE_TITLE_CARDS(play)   (((TITLE_CARDS    || play->sceneId > SCENE_OUTSIDE_GANONS_CASTLE || (R_QUEST_MODE >= CHILD_QUEST && R_QUEST_MODE <= CHILD_URA_QUEST)) && !PLATFORM_IQUE))
 #define USE_PAUSE_INFO          ((USE_MM_PAUSE_INFO || IS_CHILD_QUEST))
 
@@ -885,6 +887,8 @@ typedef enum LinkAge {
 #define EVENTCHKINF_AA 0xAA
 #define EVENTCHKINF_AC 0xAC
 #define EVENTCHKINF_AD 0xAD
+#define EVENTCHKINF_CAPTAIN_KEETA_1 0xAE
+#define EVENTCHKINF_CAPTAIN_KEETA_2 0xAF
 #define EVENTCHKINF_B0 0xB0
 #define EVENTCHKINF_B1 0xB1
 #define EVENTCHKINF_B2 0xB2
@@ -1264,6 +1268,7 @@ typedef enum IngoRaceState {
 
 // Is the running man race active
 #define EVENTINF_MARATHON_ACTIVE 0x10
+#define EVENTINF_INTRO_CS_WATCHED_GOMESS 0x11
 
 // EVENTINF 0x20-0x24
 #define EVENTINF_INDEX_HAGGLING_TOWNSFOLK 0x2
