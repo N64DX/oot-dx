@@ -437,6 +437,42 @@ MSG(),
 MSG()
 )
 
+DEFINE_MESSAGE(0x0111, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "Look!\n"
+"I think you can use the " COLOR(RED) "Hookshot" COLOR(LIGHTBLUE) "\n"
+"on that chest?" COLOR(DEFAULT)
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x0112, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "I thought this room was pretty\n"
+"dark...but now I get it." COLOR(DEFAULT)
+BOX_BREAK
+
+UNSKIPPABLE "This should be easy enough\n"
+"now to solve, don't you agree?"
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x0113, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "...Is this a mirror?\n"
+"This thing looks different from\n"
+"your everyday mirror." COLOR(DEFAULT)
+),
+MSG(),
+MSG()
+)
+
 DEFINE_MESSAGE(0x0114, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
 MSG(
 UNSKIPPABLE SHIFT(36) COLOR(LIGHTBLUE) "わぁーっ！　見て　見て！\n"
@@ -515,6 +551,16 @@ UNSKIPPABLE COLOR(LIGHTBLUE) "Une fois enfoncé, cet interrupteur\n"
 "fait monter cette " COLOR(DEFAULT) "plate-forme \n"
 COLOR(LIGHTBLUE) "jusqu'au deuxième étage!" COLOR(DEFAULT)
 )
+)
+
+DEFINE_MESSAGE(0x0117, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+UNSKIPPABLE COLOR(LIGHTBLUE) "Are these all piled on top of\n"
+"one another?" COLOR(DEFAULT)
+),
+MSG(),
+MSG()
 )
 
 DEFINE_MESSAGE(0x0119, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,

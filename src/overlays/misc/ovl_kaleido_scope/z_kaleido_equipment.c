@@ -882,6 +882,8 @@ void KaleidoScope_DrawEquipment(PlayState* play) {
                 } else if (i == EQUIP_TYPE_SHIELD) {
                     if (KaleidoScope_GetEquipBit(EQUIP_TYPE_SHIELD, k) == EQUIP_INV_SHIELD_DEKU && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN))
                         icon = gItemIconShieldWoodenTex;
+                    else if (KaleidoScope_GetEquipBit(EQUIP_TYPE_SHIELD, k) == EQUIP_INV_SHIELD_MIRROR && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED))
+                        icon = gItemIconShieldSacredTex;
                     else if (KaleidoScope_GetEquipBit(EQUIP_TYPE_SHIELD, k) == EQUIP_INV_SHIELD_HEROS && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL))
                         icon = gItemIconShieldMetalTex;
                 }

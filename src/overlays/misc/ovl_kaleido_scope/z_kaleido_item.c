@@ -128,9 +128,9 @@ void KaleidoScope_SetItemCursorPos(PauseContext* pauseCtx) {
 }
 
 void KaleidoScope_DrawItemSelect(PlayState* play) {
-    static s16 magicArrowEffectsR[] = { 255, 100, 255 };
-    static s16 magicArrowEffectsG[] = { 0, 100, 255 };
-    static s16 magicArrowEffectsB[] = { 0, 255, 100 };
+    static s16 magicArrowEffectsR[] = { 255, 100, 255, 190 };
+    static s16 magicArrowEffectsG[] = { 0, 100, 255, 195 };
+    static s16 magicArrowEffectsB[] = { 0, 255, 100, 205 };
     Input* input = &play->state.input[0];
     PauseContext* pauseCtx = &play->pauseCtx;
     u16 i;
@@ -421,7 +421,7 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
                             }
 
                             currItem = gSaveContext.save.info.equips.buttonItems[pauseCtx->equipTargetCBtn + 1];
-                            if ((cursorItem == currItem || (cursorItem == ITEM_ARROW_FIRE && currItem == ITEM_BOW_FIRE) || (cursorItem == ITEM_ARROW_ICE && currItem == ITEM_BOW_ICE) || (cursorItem == ITEM_ARROW_LIGHT && currItem == ITEM_BOW_LIGHT)) && UNEQUIP_ITEMS) {
+                            if ((cursorItem == currItem || (cursorItem == ITEM_ARROW_FIRE && currItem == ITEM_BOW_FIRE) || (cursorItem == ITEM_ARROW_ICE && currItem == ITEM_BOW_ICE) || (cursorItem == ITEM_ARROW_LIGHT && currItem == ITEM_BOW_LIGHT) || (cursorItem == ITEM_ARROW_SILVER && currItem == ITEM_BOW_SILVER)) && UNEQUIP_ITEMS) {
                                 gSaveContext.save.info.equips.buttonItems[pauseCtx->equipTargetCBtn + 1] = gSaveContext.save.info.equips.cButtonSlots[pauseCtx->equipTargetCBtn] = ITEM_NONE;
                                 Audio_PlaySfxGeneral(NA_SE_SY_CANCEL, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale, &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
                             } else {
@@ -434,13 +434,15 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
                                 sEquipAnimTimer = 0;
                                 sEquipState = 3;
                                 sEquipMoveTimer = 10;
-                                if (pauseCtx->equipTargetItem == ITEM_ARROW_FIRE || pauseCtx->equipTargetItem == ITEM_ARROW_ICE || pauseCtx->equipTargetItem == ITEM_ARROW_LIGHT) {
+                                if (pauseCtx->equipTargetItem == ITEM_ARROW_FIRE || pauseCtx->equipTargetItem == ITEM_ARROW_ICE || pauseCtx->equipTargetItem == ITEM_ARROW_LIGHT || pauseCtx->equipTargetItem == ITEM_ARROW_SILVER) {
                                     index = 0;
                                     if (pauseCtx->equipTargetItem == ITEM_ARROW_ICE)
                                         index = 1;
-                                    if (pauseCtx->equipTargetItem == ITEM_ARROW_LIGHT)
+                                    if (pauseCtx->equipTargetItem == ITEM_ARROW_LIGHT || pauseCtx->equipTargetItem == ITEM_ARROW_SILVER)
                                         index = 2;
                                     SFX_PLAY_CENTERED(NA_SE_SY_SET_FIRE_ARROW + index);
+                                    if (pauseCtx->equipTargetItem == ITEM_ARROW_SILVER)
+                                        index = 3;
                                     pauseCtx->equipTargetItem = 0xBF + index;
                                     sEquipState = 0;
                                     pauseCtx->equipAnimAlpha = 0;
@@ -591,7 +593,7 @@ void KaleidoScope_DrawItemSelect(PlayState* play) {
             KaleidoScope_DrawAmmoCount(pauseCtx, play->state.gfxCtx, gSaveContext.save.info.inventory.items[i]);
         }
     }
-    if (gSaveContext.save.info.inventory.items[SLOT_BOW] >= ITEM_BOW_FIRE && gSaveContext.save.info.inventory.items[SLOT_BOW] <= ITEM_BOW_LIGHT)
+    if (Interface_IsMagicBowItem(gSaveContext.save.info.inventory.items[SLOT_BOW]))
         KaleidoScope_DrawAmmoCount(pauseCtx, play->state.gfxCtx, ITEM_BOW);
 
     CLOSE_DISPS(play->state.gfxCtx, "../z_kaleido_item.c", 516);
@@ -621,7 +623,9 @@ void KaleidoScope_UpdateItemEquip(PlayState* play) {
         D_8082A488--;
 
         if (D_8082A488 == 0) {
-            pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
+            if (pauseCtx->equipTargetItem == 0xC2)
+                pauseCtx->equipTargetItem = ITEM_BOW_SILVER;
+            else pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
             pauseCtx->equipTargetSlot = SLOT_BOW;
             sEquipMoveTimer = 6;
             WREG(90) = 320;
@@ -695,11 +699,11 @@ void KaleidoScope_UpdateItemEquip(PlayState* play) {
 
                 if (pauseCtx->equipTargetSlot == gSaveContext.save.info.equips.cButtonSlots[1]) {
                     if (gSaveContext.save.info.equips.buttonItems[1] != ITEM_NONE) {
-                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC1) &&
-                            ((gSaveContext.save.info.equips.buttonItems[1] == ITEM_BOW) ||
-                             ((gSaveContext.save.info.equips.buttonItems[1] >= ITEM_BOW_FIRE) &&
-                              (gSaveContext.save.info.equips.buttonItems[1] <= ITEM_BOW_LIGHT)))) {
-                            pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
+                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC2) &&
+                            ((gSaveContext.save.info.equips.buttonItems[1] == ITEM_BOW) || Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[1]))) {
+                            if (pauseCtx->equipTargetItem == 0xC2)
+                                pauseCtx->equipTargetItem = ITEM_BOW_SILVER;
+                            else pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
                             pauseCtx->equipTargetSlot = SLOT_BOW;
                         } else {
                             gSaveContext.save.info.equips.buttonItems[2] = gSaveContext.save.info.equips.buttonItems[1];
@@ -713,11 +717,11 @@ void KaleidoScope_UpdateItemEquip(PlayState* play) {
                     }
                 } else if (pauseCtx->equipTargetSlot == gSaveContext.save.info.equips.cButtonSlots[2]) {
                     if (gSaveContext.save.info.equips.buttonItems[1] != ITEM_NONE) {
-                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC1) &&
-                            ((gSaveContext.save.info.equips.buttonItems[1] == ITEM_BOW) ||
-                             ((gSaveContext.save.info.equips.buttonItems[1] >= ITEM_BOW_FIRE) &&
-                              (gSaveContext.save.info.equips.buttonItems[1] <= ITEM_BOW_LIGHT)))) {
-                            pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
+                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC2) &&
+                            ((gSaveContext.save.info.equips.buttonItems[1] == ITEM_BOW) || Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[1]))) {
+                            if (pauseCtx->equipTargetItem == 0xC2)
+                                pauseCtx->equipTargetItem = ITEM_BOW_SILVER;
+                            else pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
                             pauseCtx->equipTargetSlot = SLOT_BOW;
                         } else {
                             gSaveContext.save.info.equips.buttonItems[3] = gSaveContext.save.info.equips.buttonItems[1];
@@ -731,21 +735,19 @@ void KaleidoScope_UpdateItemEquip(PlayState* play) {
                     }
                 }
 
-                if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC1)) {
-                    if ((gSaveContext.save.info.equips.buttonItems[1] == ITEM_BOW) ||
-                        ((gSaveContext.save.info.equips.buttonItems[1] >= ITEM_BOW_FIRE) &&
-                         (gSaveContext.save.info.equips.buttonItems[1] <= ITEM_BOW_LIGHT))) {
-                        pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
+                if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC2)) {
+                    if ((gSaveContext.save.info.equips.buttonItems[1] == ITEM_BOW) || Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[1])) {
+                        if (pauseCtx->equipTargetItem == 0xC2)
+                            pauseCtx->equipTargetItem = ITEM_BOW_SILVER;
+                        else pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
                         pauseCtx->equipTargetSlot = SLOT_BOW;
                     }
                 } else if (pauseCtx->equipTargetItem == ITEM_BOW) {
-                    if ((gSaveContext.save.info.equips.buttonItems[2] >= ITEM_BOW_FIRE) &&
-                        (gSaveContext.save.info.equips.buttonItems[2] <= ITEM_BOW_LIGHT)) {
+                    if (Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[2])) {
                         gSaveContext.save.info.equips.buttonItems[2] = gSaveContext.save.info.equips.buttonItems[1];
                         gSaveContext.save.info.equips.cButtonSlots[1] = gSaveContext.save.info.equips.cButtonSlots[0];
                         Interface_LoadItemIcon2(play, 2);
-                    } else if ((gSaveContext.save.info.equips.buttonItems[3] >= ITEM_BOW_FIRE) &&
-                               (gSaveContext.save.info.equips.buttonItems[3] <= ITEM_BOW_LIGHT)) {
+                    } else if (Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[3])) {
                         gSaveContext.save.info.equips.buttonItems[3] = gSaveContext.save.info.equips.buttonItems[1];
                         gSaveContext.save.info.equips.cButtonSlots[2] = gSaveContext.save.info.equips.cButtonSlots[0];
                         Interface_LoadItemIcon2(play, 3);
@@ -772,11 +774,11 @@ void KaleidoScope_UpdateItemEquip(PlayState* play) {
 
                 if (pauseCtx->equipTargetSlot == gSaveContext.save.info.equips.cButtonSlots[0]) {
                     if (gSaveContext.save.info.equips.buttonItems[2] != ITEM_NONE) {
-                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC1) &&
-                            ((gSaveContext.save.info.equips.buttonItems[2] == ITEM_BOW) ||
-                             ((gSaveContext.save.info.equips.buttonItems[2] >= ITEM_BOW_FIRE) &&
-                              (gSaveContext.save.info.equips.buttonItems[2] <= ITEM_BOW_LIGHT)))) {
-                            pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
+                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC2) &&
+                            ((gSaveContext.save.info.equips.buttonItems[2] == ITEM_BOW) || Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[2]))) {
+                            if (pauseCtx->equipTargetItem == 0xC2)
+                                pauseCtx->equipTargetItem = ITEM_BOW_SILVER;
+                            else pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
                             pauseCtx->equipTargetSlot = SLOT_BOW;
                         } else {
                             gSaveContext.save.info.equips.buttonItems[1] = gSaveContext.save.info.equips.buttonItems[2];
@@ -790,11 +792,11 @@ void KaleidoScope_UpdateItemEquip(PlayState* play) {
                     }
                 } else if (pauseCtx->equipTargetSlot == gSaveContext.save.info.equips.cButtonSlots[2]) {
                     if (gSaveContext.save.info.equips.buttonItems[2] != ITEM_NONE) {
-                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC1) &&
-                            ((gSaveContext.save.info.equips.buttonItems[2] == ITEM_BOW) ||
-                             ((gSaveContext.save.info.equips.buttonItems[2] >= ITEM_BOW_FIRE) &&
-                              (gSaveContext.save.info.equips.buttonItems[2] <= ITEM_BOW_LIGHT)))) {
-                            pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
+                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC2) &&
+                            ((gSaveContext.save.info.equips.buttonItems[2] == ITEM_BOW) || Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[2]))) {
+                            if (pauseCtx->equipTargetItem == 0xC2)
+                                pauseCtx->equipTargetItem = ITEM_BOW_SILVER;
+                            else pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
                             pauseCtx->equipTargetSlot = SLOT_BOW;
                         } else {
                             gSaveContext.save.info.equips.buttonItems[3] = gSaveContext.save.info.equips.buttonItems[2];
@@ -808,20 +810,18 @@ void KaleidoScope_UpdateItemEquip(PlayState* play) {
                     }
                 }
 
-                if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC1)) {
-                    if ((gSaveContext.save.info.equips.buttonItems[2] == ITEM_BOW) ||
-                        ((gSaveContext.save.info.equips.buttonItems[2] >= ITEM_BOW_FIRE) &&
-                         (gSaveContext.save.info.equips.buttonItems[2] <= ITEM_BOW_LIGHT))) {
-                        pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
+                if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC2)) {
+                    if ((gSaveContext.save.info.equips.buttonItems[2] == ITEM_BOW) || Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[2])) {
+                        if (pauseCtx->equipTargetItem == 0xC2)
+                            pauseCtx->equipTargetItem = ITEM_BOW_SILVER;
+                        else pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
                         pauseCtx->equipTargetSlot = SLOT_BOW;
                     }
                 } else if (pauseCtx->equipTargetItem == ITEM_BOW) {
-                    if ((gSaveContext.save.info.equips.buttonItems[1] >= ITEM_BOW_FIRE) &&
-                        (gSaveContext.save.info.equips.buttonItems[1] <= ITEM_BOW_LIGHT)) {
+                    if (Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[1])) {
                         gSaveContext.save.info.equips.buttonItems[1] = gSaveContext.save.info.equips.buttonItems[2];
                         Interface_LoadItemIcon2(play, 1);
-                    } else if ((gSaveContext.save.info.equips.buttonItems[3] >= ITEM_BOW_FIRE) &&
-                               (gSaveContext.save.info.equips.buttonItems[3] <= ITEM_BOW_LIGHT)) {
+                    } else if (Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[3])) {
                         gSaveContext.save.info.equips.buttonItems[3] = gSaveContext.save.info.equips.buttonItems[2];
                         Interface_LoadItemIcon2(play, 3);
                     }
@@ -847,11 +847,11 @@ void KaleidoScope_UpdateItemEquip(PlayState* play) {
 
                 if (pauseCtx->equipTargetSlot == gSaveContext.save.info.equips.cButtonSlots[0]) {
                     if (gSaveContext.save.info.equips.buttonItems[3] != ITEM_NONE) {
-                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC1) &&
-                            ((gSaveContext.save.info.equips.buttonItems[3] == ITEM_BOW) ||
-                             ((gSaveContext.save.info.equips.buttonItems[3] >= ITEM_BOW_FIRE) &&
-                              (gSaveContext.save.info.equips.buttonItems[3] <= ITEM_BOW_LIGHT)))) {
-                            pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
+                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC2) &&
+                            ((gSaveContext.save.info.equips.buttonItems[3] == ITEM_BOW) || Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[3]))) {
+                            if (pauseCtx->equipTargetItem == 0xC2)
+                                pauseCtx->equipTargetItem = ITEM_BOW_SILVER;
+                            else pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
                             pauseCtx->equipTargetSlot = SLOT_BOW;
                         } else {
                             gSaveContext.save.info.equips.buttonItems[1] = gSaveContext.save.info.equips.buttonItems[3];
@@ -865,11 +865,11 @@ void KaleidoScope_UpdateItemEquip(PlayState* play) {
                     }
                 } else if (pauseCtx->equipTargetSlot == gSaveContext.save.info.equips.cButtonSlots[1]) {
                     if (gSaveContext.save.info.equips.buttonItems[3] != ITEM_NONE) {
-                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC1) &&
-                            ((gSaveContext.save.info.equips.buttonItems[3] == ITEM_BOW) ||
-                             ((gSaveContext.save.info.equips.buttonItems[3] >= ITEM_BOW_FIRE) &&
-                              (gSaveContext.save.info.equips.buttonItems[3] <= ITEM_BOW_LIGHT)))) {
-                            pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
+                        if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC2) &&
+                            ((gSaveContext.save.info.equips.buttonItems[3] == ITEM_BOW) || Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[3]))) {
+                            if (pauseCtx->equipTargetItem == 0xC2)
+                                pauseCtx->equipTargetItem = ITEM_BOW_SILVER;
+                            else pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
                             pauseCtx->equipTargetSlot = SLOT_BOW;
                         } else {
                             gSaveContext.save.info.equips.buttonItems[2] = gSaveContext.save.info.equips.buttonItems[3];
@@ -883,20 +883,18 @@ void KaleidoScope_UpdateItemEquip(PlayState* play) {
                     }
                 }
 
-                if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC1)) {
-                    if ((gSaveContext.save.info.equips.buttonItems[3] == ITEM_BOW) ||
-                        ((gSaveContext.save.info.equips.buttonItems[3] >= ITEM_BOW_FIRE) &&
-                         (gSaveContext.save.info.equips.buttonItems[3] <= ITEM_BOW_LIGHT))) {
-                        pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
+                if ((pauseCtx->equipTargetItem >= 0xBF) && (pauseCtx->equipTargetItem <= 0xC2)) {
+                    if ((gSaveContext.save.info.equips.buttonItems[3] == ITEM_BOW) || Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[3])) {
+                        if (pauseCtx->equipTargetItem == 0xC2)
+                            pauseCtx->equipTargetItem = ITEM_BOW_SILVER;
+                        else pauseCtx->equipTargetItem -= 0xBF - ITEM_BOW_FIRE;
                         pauseCtx->equipTargetSlot = SLOT_BOW;
                     }
                 } else if (pauseCtx->equipTargetItem == ITEM_BOW) {
-                    if ((gSaveContext.save.info.equips.buttonItems[1] >= ITEM_BOW_FIRE) &&
-                        (gSaveContext.save.info.equips.buttonItems[1] <= ITEM_BOW_LIGHT)) {
+                    if (Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[1])) {
                         gSaveContext.save.info.equips.buttonItems[1] = gSaveContext.save.info.equips.buttonItems[3];
                         Interface_LoadItemIcon2(play, 1);
-                    } else if ((gSaveContext.save.info.equips.buttonItems[2] >= ITEM_BOW_FIRE) &&
-                               (gSaveContext.save.info.equips.buttonItems[2] <= ITEM_BOW_LIGHT)) {
+                    } else if (Interface_IsMagicBowItem(gSaveContext.save.info.equips.buttonItems[2])) {
                         gSaveContext.save.info.equips.buttonItems[2] = gSaveContext.save.info.equips.buttonItems[3];
                         Interface_LoadItemIcon2(play, 2);
                     }
@@ -982,6 +980,9 @@ u8 KaleidoScope_GetNextBow() {
         case ITEM_BOW_ICE:
             if (CHECK_UPGRADE_ITEM(UPGRADE_ARROW_LIGHT))
                 return ITEM_BOW_LIGHT;
+        case ITEM_BOW_LIGHT:
+            if (CHECK_UPGRADE_ITEM(UPGRADE_ARROW_SILVER))
+                return ITEM_BOW_SILVER;
         default:
             return ITEM_BOW;
     }

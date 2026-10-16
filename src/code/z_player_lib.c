@@ -216,8 +216,8 @@ u8 sActionModelGroups[PLAYER_IA_MAX] = {
     PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_FIRE
     PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_ICE
     PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_LIGHT
-    PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_0C
-    PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_0D
+    PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_SILVER
+    PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_BOMB
     PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_0E
     PLAYER_MODELGROUP_SLINGSHOT,        // PLAYER_IA_SLINGSHOT
     PLAYER_MODELGROUP_HOOKSHOT,         // PLAYER_IA_HOOKSHOT
@@ -366,10 +366,14 @@ Gfx* sPlayerRightHandShieldDLs[PLAYER_SHIELD_MAX * MAX_LINK_MODELS] = {
     gLinkAdultRightHandClosedNearDL,
     gLinkChildHoldingHerosShieldDL,
     gLinkYoungHoldingHerosShieldDL,
-    // PLAYER_SHIELD_METAL
+    // PLAYER_SHIELD_WOODEN
     gLinkAdultRightHandClosedNearDL,
     gLinkChildHoldingWoodenShieldDL,
     gLinkYoungHoldingWoodenShieldDL,
+    // PLAYER_SHIELD_SACRED
+    gLinkAdultRightHandHoldingMirrorShieldNearDL,
+    gLinkChildHoldingSacredShieldDL,
+    gLinkYoungHoldingSacredShieldDL,
     // PLAYER_SHIELD_METAL
     gLinkAdultRightHandClosedNearDL,
     gLinkChildHoldingMetalShieldDL,
@@ -454,8 +458,8 @@ Gfx* gPlayerLeftHandClosedDLs[MAX_LINK_MODELS] = {
 };
 
 Gfx* gPlayerShields[][PLAYER_SHIELD_MAX-1] = {
-    { gLinkChildDekuShieldWithMatrixDL, gLinkChildHylianShieldAndSheathNearDL, gLinkChildMirrorShieldWithMatrixDL, gLinkChildHerosShieldWithMatrixDL, gLinkChildWoodenShieldWithMatrixDL, gLinkChildMetalShieldWithMatrixDL },
-    { gLinkYoungDekuShieldWithMatrixDL, gLinkYoungHylianShieldAndSheathNearDL, gLinkYoungMirrorShieldWithMatrixDL, gLinkYoungHerosShieldWithMatrixDL, gLinkYoungWoodenShieldWithMatrixDL, gLinkYoungMetalShieldWithMatrixDL },
+    { gLinkChildDekuShieldWithMatrixDL, gLinkChildHylianShieldAndSheathNearDL, gLinkChildMirrorShieldWithMatrixDL, gLinkChildHerosShieldWithMatrixDL, gLinkChildWoodenShieldWithMatrixDL, gLinkChildSacredShieldWithMatrixDL, gLinkChildMetalShieldWithMatrixDL },
+    { gLinkYoungDekuShieldWithMatrixDL, gLinkYoungHylianShieldAndSheathNearDL, gLinkYoungMirrorShieldWithMatrixDL, gLinkYoungHerosShieldWithMatrixDL, gLinkYoungWoodenShieldWithMatrixDL, gLinkYoungSacredShieldWithMatrixDL, gLinkYoungMetalShieldWithMatrixDL },
 };
 
 Gfx* gPlayerSheathedSwords[][6] = {
@@ -929,10 +933,22 @@ s32 Player_HasMirrorShieldEquipped(PlayState* play) {
     return (this->currentShield == PLAYER_SHIELD_MIRROR);
 }
 
+u8 Player_HasSacredShieldEquipped(PlayState* play) {
+    Player* this = GET_PLAYER(play);
+    
+    return !(!CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED) && Play_IsForsakenKingdomScene(play)) && this->currentShield == PLAYER_SHIELD_MIRROR;
+}
+
 int Player_HasMirrorShieldSetToDraw(PlayState* play) {
     Player* this = GET_PLAYER(play);
 
     return (this->rightHandType == PLAYER_MODELTYPE_RH_SHIELD) && (this->currentShield == PLAYER_SHIELD_MIRROR);
+}
+
+u8 Player_HasLightArrow() {
+    if (IS_CHILD_QUEST)
+        return (CHECK_UPGRADE_ITEM(UPGRADE_ARROW_LIGHT) || CHECK_UPGRADE_ITEM(UPGRADE_ARROW_SILVER)) ? true : false;
+    return (INV_CONTENT(ITEM_ARROW_LIGHT) == ITEM_ARROW_LIGHT || INV_CONTENT(ITEM_ARROW_SILVER) == ITEM_ARROW_SILVER) ? true : false;
 }
 
 s32 Player_ActionToMagicSpell(Player* this, s32 itemAction) {
@@ -1199,10 +1215,12 @@ Color_RGB8 sGauntletColors[] = {
 u8 Player_GetShieldSkin(void) {
     if (LINK_IS_ADULT)
         return 0;
-    else if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_DEKU && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN))
+    else if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_DEKU   && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN))
         return 4;
-    else if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_HEROS && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL))
-        return 2;
+    else if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_MIRROR && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED))
+        return 3;
+    else if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_HEROS  && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL))
+        return 3;
     return 0;
 }
 
@@ -2142,7 +2160,7 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, Ve
                                                    (this->heldItemAction == PLAYER_IA_HOOKSHOT) ? 38600.0f : 77600.0f);
                     }
                 }
-            } else if (this->heldItemAction == PLAYER_IA_BOW_FIRE || this->heldItemAction == PLAYER_IA_BOW_ICE || this->heldItemAction == PLAYER_IA_BOW_LIGHT || this->heldItemAction == PLAYER_IA_BOW) {
+            } else if (this->heldItemAction == PLAYER_IA_BOW_FIRE || this->heldItemAction == PLAYER_IA_BOW_ICE || this->heldItemAction == PLAYER_IA_BOW_LIGHT || this->heldItemAction == PLAYER_IA_BOW_SILVER || this->heldItemAction == PLAYER_IA_BOW) {
                 if (heldActor != NULL && BOW_AIMING_RETICLE) {
                     u8 skip = false;
                     MtxF sp44;

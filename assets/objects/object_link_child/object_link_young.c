@@ -2030,12 +2030,20 @@ static u64 gSwordMetalTex[] = {
 #include "assets/objects/object_link_child/swords/razor_sword_metal.i8.inc.c"
 };
 
-static u64 gLinkYoungBowTex[] = {
+static u64 gBowTex[] = {
 #include "assets/objects/object_link_child/bow/heros_bow.ci8.inc.c"
 };
 
-static u64 gLinkYoungBowDesignTex[] = {
+static u64 gBowDesignTex[] = {
 #include "assets/objects/object_link_child/bow/heros_bow_design.ci8.inc.c"
+};
+
+static u64 gShieldHandleTLUT[] = {
+#include "assets/objects/object_link_child/shields/heros_shield_handle_tlut.rgba16.inc.c"
+};
+
+static u64 gShieldHandleTex[] = {
+#include "assets/objects/object_link_child/shields/heros_shield_handle.ci8.inc.c"
 };
 
 
@@ -3163,38 +3171,132 @@ Gfx gLinkYoungMasterSwordSheathDL[] = {
 
 
 
+// Mirror Shield
+
+static Vtx gMirrorShieldVtx[] = {
+#include "assets/objects/object_link_child/shields/gMirrorShieldVtx.inc.c"
+};
+
+static u64 gMirrorShieldLowerDesignTex[] = {
+#include "assets/objects/object_link_boy/gLinkAdultMirrorShieldLowerDesignTex.ia16.inc.c"
+};
+
+static u64 gMirrorShieldUpperDesignTex[] = {
+#include "assets/objects/object_link_boy/gLinkAdultMirrorShieldUpperDesignTex.ia8.inc.c"
+};
+
+static Mtx gMirrorShieldMtx = { 
+    -1         , 0          , 65535      , 0          , 
+    0          , 65536      , 36175872   , -3276799   , 
+    2684689    , 0          , 149880872  , 0          , 
+    0          , 0          , 0          , 0          , 
+};
+
+static Mtx gMirrorShieldScaleMtx = gdSPDefMtx(
+   0.65,    0,    0,    0,
+      0, 0.65,    0,  114,
+      0,    0, 0.65,  -30,
+      0,    0,    0,    1
+);
+
+Gfx gLinkYoungMirrorShieldDL[] = {
+    gsSPMatrix(&gMirrorShieldScaleMtx, G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW),
+    gsDPPipeSync(),
+    gsDPSetTextureLUT(G_TT_NONE),
+    gsSPTexture(0x07D0, 0x09C4, 0, G_TX_RENDERTILE, G_ON),
+    gsDPLoadTextureBlock(gHilite1Tex, G_IM_FMT_RGBA, G_IM_SIZ_16b, gHilite1Tex_WIDTH, gHilite1Tex_HEIGHT, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_MIRROR | G_TX_WRAP, 4, 4, G_TX_NOLOD, 15),
+    gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, 1, COMBINED, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED),
+    gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
+    gsSPSetGeometryMode(G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
+    gsSPDisplayList(0x0C000000),
+    gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
+    gsSPVertex(gMirrorShieldVtx, 3, 0),
+    gsSP1Triangle(0, 1, 2, 0),
+    gsSPVertex(&gMirrorShieldVtx[3], 7, 0),
+    gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+    gsSP2Triangles(0, 4, 3, 0, 4, 0, 5, 0),
+    gsSP1Triangle(5, 0, 6, 0),
+    gsDPPipeSync(),
+    gsSPTexture(0x05DC, 0x07D0, 0, G_TX_RENDERTILE, G_ON),
+    gsDPSetPrimColor(0, 0, 215, 0, 0, 255),
+    gsSPVertex(&gMirrorShieldVtx[10], 18, 0),
+    gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+    gsSP2Triangles(3, 2, 4, 0, 5, 6, 7, 0),
+    gsSP2Triangles(8, 1, 9, 0, 8, 9, 10, 0),
+    gsSP2Triangles(8, 10, 11, 0, 12, 13, 6, 0),
+    gsSP2Triangles(14, 3, 4, 0, 14, 4, 15, 0),
+    gsSP2Triangles(0, 16, 1, 0, 17, 7, 6, 0),
+    gsSP2Triangles(11, 10, 14, 0, 14, 15, 11, 0),
+    gsSP2Triangles(16, 9, 1, 0, 17, 6, 13, 0),
+    gsDPPipeSync(),
+    gsDPSetTextureLUT(G_TT_RGBA16),
+    gsDPLoadTextureBlock(gShieldHandleTex, G_IM_FMT_CI, G_IM_SIZ_8b, 8, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_MIRROR | G_TX_WRAP, 3, 4, G_TX_NOLOD, 1),
+    gsDPLoadTLUT_pal256(gShieldHandleTLUT),
+    gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
+    gsSPVertex(&gMirrorShieldVtx[28], 3, 0),
+    gsSP1Triangle(0, 1, 2, 0),
+    gsSPVertex(&gMirrorShieldVtx[31], 11, 0),
+    gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
+    gsSP2Triangles(3, 6, 4, 0, 7, 8, 9, 0),
+    gsSP1Triangle(9, 10, 7, 0),
+    gsDPPipeSync(),
+    gsDPSetTextureLUT(G_TT_NONE),
+    gsSPTexture(0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON),
+    gsDPLoadTextureBlock(gMirrorShieldLowerDesignTex, G_IM_FMT_IA, G_IM_SIZ_16b, 32, 64, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_CLAMP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, TEXEL0, COMBINED, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED),
+    gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_DECAL2),
+    gsSPClearGeometryMode(G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
+    gsSPSetGeometryMode(G_FOG | G_LIGHTING),
+    gsSPDisplayList(0x0C000000),
+    gsDPSetPrimColor(0, 0, 205, 225, 255, 255),
+    gsSPVertex(&gMirrorShieldVtx[42], 4, 0),
+    gsSP2Triangles(0, 1, 2, 0, 1, 0, 3, 0),
+    gsDPPipeSync(),
+    gsDPLoadTextureBlock(gMirrorShieldUpperDesignTex, G_IM_FMT_IA, G_IM_SIZ_8b, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_WRAP, 6, 5, G_TX_NOLOD, G_TX_NOLOD),
+    gsSPVertex(&gMirrorShieldVtx[46], 6, 0),
+    gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
+    gsSP2Triangles(4, 0, 5, 0, 2, 5, 0, 0),
+    gsSPPopMatrix(G_MTX_MODELVIEW),
+    gsSPEndDisplayList(),
+};
+
+Gfx gLinkYoungHoldingMirrorShieldDL[] = {
+    gsSPMatrix(&gMirrorShieldMtx, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW),
+	gsSPDisplayList(gLinkYoungRightHandClosedNearDL),
+    gsSPBranchList(gLinkYoungMirrorShieldDL),
+    gsSPPopMatrix(G_MTX_MODELVIEW),
+};
+
+Gfx gLinkYoungMirrorShieldWithMatrixDL[] = {
+    gsSPBranchList(gLinkYoungMirrorShieldDL),
+};
+
+
+
 // Hero's Shield
 
 static Vtx gHerosShieldVtx[] = {
-#include "assets/objects/object_link_child/shields/heros_shield.vtx.inc"
+#include "assets/objects/object_link_child/shields/gHerosShieldVtx.inc.c"
 };
 
-static u64 gLinkYoungHerosShieldFrontTLUT[] = {
+static u64 gHerosShieldFrontTLUT[] = {
 #include "assets/objects/object_link_child/shields/heros_shield_front_tlut.rgba16.inc.c"
 };
 
-static u64 gLinkYoungHerosShieldBackTLUT[] = {
+static u64 gHerosShieldBackTLUT[] = {
 #include "assets/objects/object_link_child/shields/heros_shield_back_tlut.rgba16.inc.c"
 };
 
-static u64 gLinkYoungHerosShieldFrontUpperTex[] = {
+static u64 gHerosShieldFrontUpperTex[] = {
 #include "assets/objects/object_link_child/shields/heros_shield_front_upper.ci8.inc.c"
 };
 
-static u64 gLinkYoungHerosShieldFrontLowerTex[] = {
+static u64 gHerosShieldFrontLowerTex[] = {
 #include "assets/objects/object_link_child/shields/heros_shield_front_lower.ci8.inc.c"
 };
 
-static u64 gLinkYoungHerosShieldBackTex[] = {
+static u64 gHerosShieldBackTex[] = {
 #include "assets/objects/object_link_child/shields/heros_shield_back.ci8.inc.c"
-};
-
-static u64 gLinkYoungShieldHandleTLUT[] = {
-#include "assets/objects/object_link_child/shields/heros_shield_handle_tlut.rgba16.inc.c"
-};
-
-static u64 gLinkYoungShieldHandleTex[] = {
-#include "assets/objects/object_link_child/shields/heros_shield_handle.ci8.inc.c"
 };
 
 static Mtx gHerosShieldMtx = { 
@@ -3211,8 +3313,8 @@ Gfx gLinkYoungHerosShieldDL[] = {
     gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
     gsDPPipeSync(),
     gsDPSetTextureLUT(G_TT_RGBA16),
-    gsDPLoadTLUT_pal256(gLinkYoungShieldHandleTLUT),
-    gsDPLoadTextureBlock(gLinkYoungShieldHandleTex, G_IM_FMT_CI, G_IM_SIZ_8b, 8, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 3, 4, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTLUT_pal256(gShieldHandleTLUT),
+    gsDPLoadTextureBlock(gShieldHandleTex, G_IM_FMT_CI, G_IM_SIZ_8b, 8, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 3, 4, G_TX_NOLOD, G_TX_NOLOD),
     gsDPSetPrimColor(0, 0x80, 255, 255, 255, 255),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
     gsSPVertex(&gHerosShieldVtx, 12, 0),
@@ -3220,8 +3322,8 @@ Gfx gLinkYoungHerosShieldDL[] = {
     gsSP2Triangles(4, 5, 6, 0, 6, 5, 7, 0),
     gsSP2Triangles(8, 9, 10, 0, 8, 10, 11, 0),
     gsDPPipeSync(),
-    gsDPLoadTLUT_pal256(gLinkYoungHerosShieldBackTLUT),
-    gsDPLoadTextureBlock(gLinkYoungHerosShieldBackTex, G_IM_FMT_CI, G_IM_SIZ_8b, 16, 32, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 4, 5, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTLUT_pal256(gHerosShieldBackTLUT),
+    gsDPLoadTextureBlock(gHerosShieldBackTex, G_IM_FMT_CI, G_IM_SIZ_8b, 16, 32, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 4, 5, G_TX_NOLOD, G_TX_NOLOD),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
     gsSPVertex(&gHerosShieldVtx[12], 9, 0),
     gsSP2Triangles(0, 1, 2, 0, 1, 3, 2, 0),
@@ -3229,15 +3331,15 @@ Gfx gLinkYoungHerosShieldDL[] = {
     gsSP2Triangles(5, 6, 7, 0, 2, 6, 5, 0),
     gsSP2Triangles(2, 8, 6, 0, 2, 3, 8, 0),
     gsDPPipeSync(),
-    gsDPLoadTLUT_pal256(gLinkYoungHerosShieldFrontTLUT),
-    gsDPLoadTextureBlock(gLinkYoungHerosShieldFrontLowerTex, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 6, 5, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTLUT_pal256(gHerosShieldFrontTLUT),
+    gsDPLoadTextureBlock(gHerosShieldFrontLowerTex, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 6, 5, G_TX_NOLOD, G_TX_NOLOD),
     gsSPVertex(&gHerosShieldVtx[21], 8, 0),
     gsSP2Triangles(0, 1, 2, 0, 0, 3, 4, 0),
     gsSP2Triangles(2, 1, 5, 0, 6, 2, 5, 0),
     gsSP2Triangles(7, 6, 5, 0, 0, 2, 3, 0),
     gsDPPipeSync(),
-    gsDPLoadTLUT_pal256(gLinkYoungHerosShieldFrontTLUT),
-    gsDPLoadTextureBlock(gLinkYoungHerosShieldFrontUpperTex, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 6, 5, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTLUT_pal256(gHerosShieldFrontTLUT),
+    gsDPLoadTextureBlock(gHerosShieldFrontUpperTex, G_IM_FMT_CI, G_IM_SIZ_8b, 64, 32, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 6, 5, G_TX_NOLOD, G_TX_NOLOD),
     gsSPVertex(&gHerosShieldVtx[29], 11, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 4, 0, 0),
     gsSP2Triangles(5, 1, 6, 0, 7, 6, 8, 0),
@@ -3256,13 +3358,14 @@ Gfx gLinkYoungHoldingHerosShieldDL[] = {
 Gfx gLinkYoungHerosShieldWithMatrixDL[] = {
     gsSPMatrix(&gHerosShieldMtx, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW),
     gsSPBranchList(gLinkYoungHerosShieldDL),
+    gsSPPopMatrix(G_MTX_MODELVIEW),
 };
 
 
 
 // Wooden Shield
 
-static u64 gLinkYoungWoodenShieldFrontTex[] = {
+static u64 gWoodenShieldFrontTex[] = {
 #include "assets/objects/object_link_child/shields/wooden_shield_front.rgba16.inc.c"
 };
 
@@ -3270,10 +3373,10 @@ Gfx gLinkYoungWoodenShieldDL[] = {
     gsDPPipeSync(),
     gsDPSetTextureLUT(G_TT_NONE),
     gsSPTexture(0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON),
-    gsDPLoadTextureBlock(gLinkYoungWoodenShieldFrontTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTextureBlock(gWoodenShieldFrontTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
     gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, TEXEL0, COMBINED, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED),
     gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
-    gsSPClearGeometryMode(G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
+    gsSPClearGeometryMode(G_CULL_BOTH | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
     gsSPSetGeometryMode(G_LIGHTING),
     gsSPDisplayList(0x0C000000),
     gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
@@ -3313,7 +3416,7 @@ Gfx gLinkYoungHoldingWoodenShieldDL[] = {
     gsSP2Triangles(5, 4, 6, 0, 4, 0, 2, 0),
     gsSP2Triangles(2, 6, 4, 0, 1, 0, 7, 0),
     gsDPPipeSync(),
-    gsDPLoadTextureBlock(gLinkYoungWoodenShieldFrontTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTextureBlock(gWoodenShieldFrontTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
     gsSPVertex(&deku_shield_vtx[8], 32, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
     gsSP2Triangles(6, 7, 8, 0, 3, 5, 9, 0),
@@ -3333,115 +3436,42 @@ Gfx gLinkYoungHoldingWoodenShieldDL[] = {
 Gfx gLinkYoungWoodenShieldWithMatrixDL[] = {
     gsSPMatrix(&gLinkYoungDekuShieldMtx, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW),
     gsSPBranchList(gLinkYoungWoodenShieldDL),
+    gsSPPopMatrix(G_MTX_MODELVIEW),
 };
 
 
 
-// Metal Shield
-
-static Vtx gMetalShieldVtx[] = {
-#include "assets/objects/object_link_child/shields/metal_shield.vtx.inc"
-};
-
-static u64 gLinkYoungMetalShieldFrontLeftTLUT[] = {
-#include "assets/objects/object_link_child/shields/metal_shield_front_left.tlut.rgba16.inc.c"
-};
-
-static u64 gLinkYoungMetalShieldFrontRightTLUT[] = {
-#include "assets/objects/object_link_child/shields/metal_shield_front_right.tlut.rgba16.inc.c"
-};
-
-static u64 gLinkYoungMetalShieldFrontLeftTex[] = {
-#include "assets/objects/object_link_child/shields/metal_shield_front_left.ci8.inc.c"
-};
-
-static u64 gLinkYoungMetalShieldFrontRightTex[] = {
-#include "assets/objects/object_link_child/shields/metal_shield_front_right.ci8.inc.c"
-};
-
-Gfx gLinkYoungMetalShieldDL[] = {
-    gsDPPipeSync(),
-    gsDPSetTextureLUT(G_TT_RGBA16),
-    gsSPTexture(0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON),
-    gsDPLoadTextureBlock(gLinkYoungMetalShieldFrontLeftTex, G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_WRAP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
-    gsDPLoadTLUT_pal256(gLinkYoungMetalShieldFrontLeftTLUT),
-    gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, 1, COMBINED, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED),
-    gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
-    gsSPClearGeometryMode(G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
-    gsSPSetGeometryMode(G_CULL_BACK | G_FOG | G_LIGHTING | G_CLIPPING),
-    gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
-    gsSPVertex(gMetalShieldVtx, 7, 0),
-    gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),
-    gsSP2Triangles(4, 5, 6, 0, 2, 6, 0, 0),
-    gsSP2Triangles(4, 2, 1, 0, 2, 4, 6, 0),
-    gsDPPipeSync(),
-    gsDPSetTextureLUT(G_TT_RGBA16),
-    gsDPLoadTextureBlock_4b(gLinkYoungShieldHandleTex, G_IM_FMT_CI, 8, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 3, 4, G_TX_NOLOD, G_TX_NOLOD),
-    gsDPLoadTLUT_pal16(0, gLinkYoungShieldHandleTLUT),
-    gsSPVertex(&gMetalShieldVtx[7], 7, 0),
-    gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
-    gsSP2Triangles(3, 5, 2, 0, 3, 2, 1, 0),
-    gsSP2Triangles(1, 4, 3, 0, 1, 0, 6, 0),
-    gsDPPipeSync(),
-    gsDPSetTextureLUT(G_TT_RGBA16),
-    gsDPLoadTextureBlock(gLinkYoungHerosShieldBackTex, G_IM_FMT_CI, G_IM_SIZ_8b, 16, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD),
-    gsDPLoadTLUT_pal256(gLinkYoungHerosShieldBackTLUT),
-    gsSPVertex(&gMetalShieldVtx[14], 6, 0),
-    gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
-    gsSP2Triangles(4, 2, 5, 0, 4, 3, 2, 0),
-    gsDPPipeSync(),
-    gsDPSetTextureLUT(G_TT_RGBA16),
-    gsDPLoadTextureBlock(gLinkYoungMetalShieldFrontRightTex, G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_WRAP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
-    gsDPLoadTLUT_pal256(gLinkYoungMetalShieldFrontRightTLUT),
-    gsSPVertex(&gMetalShieldVtx[20], 7, 0),
-    gsSP2Triangles(0, 1, 2, 0, 2, 3, 0, 0),
-    gsSP2Triangles(0, 4, 1, 0, 2, 1, 5, 0),
-    gsSP2Triangles(6, 4, 3, 0, 4, 0, 3, 0),
-    gsSPEndDisplayList(),
-};
-
-Gfx gLinkYoungHoldingMetalShieldDL[] = {
-	gsSPDisplayList(gLinkYoungRightHandClosedNearDL),
-    gsSPBranchList(gLinkYoungMetalShieldDL),
-};
-
-Gfx gLinkYoungMetalShieldWithMatrixDL[] = {
-    gsSPMatrix(&gHerosShieldMtx, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW),
-    gsSPBranchList(gLinkYoungMetalShieldDL),
-};
+// Sacred Shield
 
 
-
-// Mirror Shield
-
-static Vtx gMirrorShieldVtx[] = {
-#include "assets/objects/object_link_child/shields/mirror_shield.vtx.inc"
+static Vtx gSacredShieldVtx[] = {
+#include "assets/objects/object_link_child/shields/gSacredShieldVtx.inc.c"
 };
 
 static u64 object_link_young_Tex_01C800[] = {
-#include "assets/objects/object_link_child/shields/mirror_shield_tex_01C800.rgba16.inc.c"
+#include "assets/objects/object_link_child/shields/sacred_shield_tex_01C800.rgba16.inc.c"
 };
 
 static u64 object_link_young_Tex_01CB00[] = {
-#include "assets/objects/object_link_child/shields/mirror_shield_tex_01CB00.i8.inc.c"
+#include "assets/objects/object_link_child/shields/sacred_shield_tex_01CB00.i8.inc.c"
 };
 
 static u64 object_link_young_Tex_01D300[] = {
-#include "assets/objects/object_link_child/shields/mirror_shield_tex_01D300.i8.inc.c"
+#include "assets/objects/object_link_child/shields/sacred_shield_tex_01D300.i8.inc.c"
 };
 
 static u64 object_link_young_Tex_01D440[] = {
-#include "assets/objects/object_link_child/shields/mirror_shield_tex_01D440.i8.inc.c"
+#include "assets/objects/object_link_child/shields/sacred_shield_tex_01D440.i8.inc.c"
 };
 
-static Mtx gMirrorShieldMtx = { 
+static Mtx gSacredShieldMtx = { 
     -1         , 0          , 65535      , 0          , 
     0          , 65536      , 36175872   , -3276799   , 
     2684689    , 0          , 149880872  , 0          , 
     0          , 0          , 0          , 0          , 
 };
 
-Gfx gLinkYoungMirrorShieldDL[] = {
+Gfx gLinkYoungSacredShieldDL[] = {
     gsSPTexture(0x0FA0, 0x0384, 0, G_TX_RENDERTILE, G_ON),
     gsDPPipeSync(),
     gsDPSetCombineLERP(SHADE, 0, PRIMITIVE, TEXEL0, TEXEL0, 0, PRIMITIVE, 0, COMBINED, 0, SHADE, 0, 0, 0, 0, COMBINED),
@@ -3450,7 +3480,7 @@ Gfx gLinkYoungMirrorShieldDL[] = {
     gsDPSetTextureLUT(G_TT_NONE),
     gsDPLoadTextureBlock(object_link_young_Tex_01D340, G_IM_FMT_I, G_IM_SIZ_8b, 16, 16, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_MIRROR | G_TX_WRAP, 4, 4, 2, G_TX_NOLOD),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH),
-    gsSPVertex(&gMirrorShieldVtx, 11, 0),
+    gsSPVertex(&gSacredShieldVtx, 11, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 2, 4, 0),
     gsSP2Triangles(1, 5, 2, 0, 0, 2, 6, 0),
     gsSP2Triangles(2, 7, 6, 0, 3, 7, 2, 0),
@@ -3466,7 +3496,7 @@ Gfx gLinkYoungMirrorShieldDL[] = {
     gsDPSetTextureLUT(G_TT_NONE),
     gsDPLoadTextureBlock(object_link_young_Tex_01D440, G_IM_FMT_I, G_IM_SIZ_8b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_MIRROR | G_TX_WRAP, 5, 5, 2, 15),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH),
-    gsSPVertex(&gMirrorShieldVtx[11], 13, 0),
+    gsSPVertex(&gSacredShieldVtx[11], 13, 0),
     gsSP2Triangles(0, 1, 2, 0, 1, 3, 2, 0),
     gsSP2Triangles(4, 1, 0, 0, 4, 5, 1, 0),
     gsSP2Triangles(6, 5, 4, 0, 6, 7, 5, 0),
@@ -3482,7 +3512,7 @@ Gfx gLinkYoungMirrorShieldDL[] = {
     gsDPSetTextureLUT(G_TT_NONE),
     gsDPLoadTextureBlock(object_link_young_Tex_01D440, G_IM_FMT_I, G_IM_SIZ_8b, 32, 32, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_MIRROR | G_TX_WRAP, 5, 5, 2, 15),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH),
-    gsSPVertex(&gMirrorShieldVtx[24], 13, 0),
+    gsSPVertex(&gSacredShieldVtx[24], 13, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 0, 2, 0),
     gsSP2Triangles(4, 0, 3, 0, 4, 5, 0, 0),
     gsSP2Triangles(6, 5, 7, 0, 8, 6, 7, 0),
@@ -3498,7 +3528,7 @@ Gfx gLinkYoungMirrorShieldDL[] = {
     gsDPSetTextureLUT(G_TT_NONE),
     gsDPLoadTextureBlock(object_link_young_Tex_01D300, G_IM_FMT_I, G_IM_SIZ_8b, 8, 8, 0, G_TX_MIRROR | G_TX_WRAP, G_TX_MIRROR | G_TX_WRAP, 3, 3, 3, G_TX_NOLOD),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_SHADING_SMOOTH),
-    gsSPVertex(&gMirrorShieldVtx[37], 12, 0),
+    gsSPVertex(&gSacredShieldVtx[37], 12, 0),
     gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
     gsSP2Triangles(4, 5, 6, 0, 3, 7, 8, 0),
     gsSP2Triangles(3, 8, 1, 0, 5, 9, 6, 0),
@@ -3513,7 +3543,7 @@ Gfx gLinkYoungMirrorShieldDL[] = {
     gsDPLoadTextureBlock(object_link_young_Tex_01C800, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 8, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 3, G_TX_NOLOD, G_TX_NOLOD),
     gsDPSetPrimColor(0, 0x80, 255, 255, 255, 255),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
-    gsSPVertex(&gMirrorShieldVtx[49], 16, 0),
+    gsSPVertex(&gSacredShieldVtx[49], 16, 0),
     gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
     gsSP2Triangles(3, 4, 5, 0, 0, 3, 5, 0),
     gsSP2Triangles(6, 7, 5, 0, 4, 6, 5, 0),
@@ -3527,9 +3557,9 @@ Gfx gLinkYoungMirrorShieldDL[] = {
     
     gsDPPipeSync(),
     gsDPSetTextureLUT(G_TT_RGBA16),
-    gsDPLoadTLUT_pal256(gLinkYoungShieldHandleTLUT),
-    gsDPLoadTextureBlock(gLinkYoungShieldHandleTex, G_IM_FMT_CI, G_IM_SIZ_8b, 8, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 3, 4, G_TX_NOLOD, G_TX_NOLOD),
-    gsSPVertex(&gMirrorShieldVtx[65], 8, 0),
+    gsDPLoadTLUT_pal256(gShieldHandleTLUT),
+    gsDPLoadTextureBlock(gShieldHandleTex, G_IM_FMT_CI, G_IM_SIZ_8b, 8, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 3, 4, G_TX_NOLOD, G_TX_NOLOD),
+    gsSPVertex(&gSacredShieldVtx[65], 8, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 0, 2, 0),
     gsSP2Triangles(2, 4, 3, 0, 2, 1, 5, 0),
     gsSP2Triangles(3, 6, 7, 0, 3, 4, 6, 0),
@@ -3543,7 +3573,7 @@ Gfx gLinkYoungMirrorShieldDL[] = {
     gsDPSetTextureLUT(G_TT_NONE),
     gsDPLoadTextureBlock(object_link_young_Tex_01CB00, G_IM_FMT_I, G_IM_SIZ_8b, 32, 64, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
-    gsSPVertex(&gMirrorShieldVtx[73], 11, 0),
+    gsSPVertex(&gSacredShieldVtx[73], 11, 0),
     gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
     gsSP2Triangles(4, 0, 2, 0, 4, 5, 0, 0),
     gsSP2Triangles(0, 6, 3, 0, 7, 6, 0, 0),
@@ -3553,14 +3583,91 @@ Gfx gLinkYoungMirrorShieldDL[] = {
     gsSPEndDisplayList(),
 };
 
-Gfx gLinkYoungHoldingMirrorShieldDL[] = {
+Gfx gLinkYoungHoldingSacredShieldDL[] = {
 	gsSPDisplayList(gLinkYoungRightHandClosedNearDL),
-    gsSPBranchList(gLinkYoungMirrorShieldDL),
+    gsSPBranchList(gLinkYoungSacredShieldDL),
 };
 
-Gfx gLinkYoungMirrorShieldWithMatrixDL[] = {
-    gsSPMatrix(&gMirrorShieldMtx, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW),
-    gsSPBranchList(gLinkYoungMirrorShieldDL),
+Gfx gLinkYoungSacredShieldWithMatrixDL[] = {
+    gsSPMatrix(&gSacredShieldMtx, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW),
+    gsSPBranchList(gLinkYoungSacredShieldDL),
+    gsSPPopMatrix(G_MTX_MODELVIEW),
+};
+
+
+
+// Metal Shield
+
+static Vtx gMetalShieldVtx[] = {
+#include "assets/objects/object_link_child/shields/gMetalShieldVtx.inc.c"
+};
+
+static u64 gMetalShieldFrontLeftTLUT[] = {
+#include "assets/objects/object_link_child/shields/metal_shield_front_left.tlut.rgba16.inc.c"
+};
+
+static u64 gMetalShieldFrontRightTLUT[] = {
+#include "assets/objects/object_link_child/shields/metal_shield_front_right.tlut.rgba16.inc.c"
+};
+
+static u64 gMetalShieldFrontLeftTex[] = {
+#include "assets/objects/object_link_child/shields/metal_shield_front_left.ci8.inc.c"
+};
+
+static u64 gMetalShieldFrontRightTex[] = {
+#include "assets/objects/object_link_child/shields/metal_shield_front_right.ci8.inc.c"
+};
+
+Gfx gLinkYoungMetalShieldDL[] = {
+    gsDPPipeSync(),
+    gsDPSetTextureLUT(G_TT_RGBA16),
+    gsSPTexture(0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON),
+    gsDPLoadTextureBlock(gMetalShieldFrontLeftTex, G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_WRAP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTLUT_pal256(gMetalShieldFrontLeftTLUT),
+    gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, 1, COMBINED, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED),
+    gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
+    gsSPClearGeometryMode(G_CULL_BOTH | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
+    gsSPSetGeometryMode(G_FOG | G_LIGHTING | G_CLIPPING),
+    gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
+    gsSPVertex(gMetalShieldVtx, 7, 0),
+    gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),
+    gsSP2Triangles(4, 5, 6, 0, 2, 6, 0, 0),
+    gsSP2Triangles(4, 2, 1, 0, 2, 4, 6, 0),
+    gsDPPipeSync(),
+    gsDPSetTextureLUT(G_TT_RGBA16),
+    gsDPLoadTextureBlock_4b(gShieldHandleTex, G_IM_FMT_CI, 8, 16, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 3, 4, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTLUT_pal16(0, gShieldHandleTLUT),
+    gsSPVertex(&gMetalShieldVtx[7], 7, 0),
+    gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
+    gsSP2Triangles(3, 5, 2, 0, 3, 2, 1, 0),
+    gsSP2Triangles(1, 4, 3, 0, 1, 0, 6, 0),
+    gsDPPipeSync(),
+    gsDPSetTextureLUT(G_TT_RGBA16),
+    gsDPLoadTextureBlock(gHerosShieldBackTex, G_IM_FMT_CI, G_IM_SIZ_8b, 16, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 4, 5, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTLUT_pal256(gHerosShieldBackTLUT),
+    gsSPVertex(&gMetalShieldVtx[14], 6, 0),
+    gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+    gsSP2Triangles(4, 2, 5, 0, 4, 3, 2, 0),
+    gsDPPipeSync(),
+    gsDPSetTextureLUT(G_TT_RGBA16),
+    gsDPLoadTextureBlock(gMetalShieldFrontRightTex, G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_WRAP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTLUT_pal256(gMetalShieldFrontRightTLUT),
+    gsSPVertex(&gMetalShieldVtx[20], 7, 0),
+    gsSP2Triangles(0, 1, 2, 0, 2, 3, 0, 0),
+    gsSP2Triangles(0, 4, 1, 0, 2, 1, 5, 0),
+    gsSP2Triangles(6, 4, 3, 0, 4, 0, 3, 0),
+    gsSPEndDisplayList(),
+};
+
+Gfx gLinkYoungHoldingMetalShieldDL[] = {
+	gsSPDisplayList(gLinkYoungRightHandClosedNearDL),
+    gsSPBranchList(gLinkYoungMetalShieldDL),
+};
+
+Gfx gLinkYoungMetalShieldWithMatrixDL[] = {
+    gsSPMatrix(&gHerosShieldMtx, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_MODELVIEW),
+    gsSPBranchList(gLinkYoungMetalShieldDL),
+    gsSPPopMatrix(G_MTX_MODELVIEW),
 };
 
 
@@ -3705,7 +3812,7 @@ Gfx gLinkYoungRightHandHoldingHookshot[] = {
     
     gsDPPipeSync(),
     gsDPLoadTLUT_pal256(gSwordBowHookshotHandTLUT),
-    gsDPLoadTextureBlock(gLinkYoungBowTex, G_IM_FMT_CI, G_IM_SIZ_8b, 16, 16, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 4, 4, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTextureBlock(gBowTex, G_IM_FMT_CI, G_IM_SIZ_8b, 16, 16, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 4, 4, G_TX_NOLOD, G_TX_NOLOD),
     gsSPVertex(&gHookshotFarVtx[62], 18, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),
     gsSP2Triangles(4, 5, 3, 0, 6, 0, 2, 0),
@@ -3717,7 +3824,7 @@ Gfx gLinkYoungRightHandHoldingHookshot[] = {
     
     gsDPPipeSync(),
     gsDPLoadTLUT_pal256(gSwordBowHookshotHandTLUT),
-    gsDPLoadTextureBlock(gLinkYoungBowDesignTex, G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTextureBlock(gBowDesignTex, G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
     gsSPVertex(&gHookshotFarVtx[80], 32, 0),
     gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
     gsSP2Triangles(4, 5, 6, 0, 6, 5, 7, 0),
@@ -3879,7 +3986,7 @@ Gfx gLinkYoungRightHandHoldingBowNearDL[] = {
     gsDPPipeSync(),
     gsDPSetTextureLUT(G_TT_RGBA16),
     gsDPLoadTLUT_pal256(gSwordBowHookshotHandTLUT),
-    gsDPLoadTextureBlock(gLinkYoungBowTex, G_IM_FMT_CI, G_IM_SIZ_8b, 16, 16, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 4, 4, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTextureBlock(gBowTex, G_IM_FMT_CI, G_IM_SIZ_8b, 16, 16, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 4, 4, G_TX_NOLOD, G_TX_NOLOD),
     gsDPSetPrimColor(0, 0x80, 255, 255, 255, 255),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
     gsSPVertex(&gHerosBowVtx, 32, 0),
@@ -3911,7 +4018,7 @@ Gfx gLinkYoungRightHandHoldingBowNearDL[] = {
 	
     gsDPPipeSync(),
     gsDPLoadTLUT_pal256(gSwordBowHookshotHandTLUT),
-    gsDPLoadTextureBlock(gLinkYoungBowDesignTex, G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTextureBlock(gBowDesignTex, G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
     gsSPVertex(&gHerosBowVtx[55], 32, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
     gsSP2Triangles(6, 7, 8, 0, 8, 3, 9, 0),
@@ -3952,7 +4059,7 @@ Gfx gLinkYoungRightHandHoldingBowFirstPersonDL[] = {
     gsDPPipeSync(),
     gsDPSetTextureLUT(G_TT_RGBA16),
     gsDPLoadTLUT_pal256(gSwordBowHookshotHandTLUT),
-    gsDPLoadTextureBlock(gLinkYoungBowTex, G_IM_FMT_CI, G_IM_SIZ_8b, 16, 16, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 4, 4, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTextureBlock(gBowTex, G_IM_FMT_CI, G_IM_SIZ_8b, 16, 16, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 4, 4, G_TX_NOLOD, G_TX_NOLOD),
     gsDPSetPrimColor(0, 0x80, 255, 255, 255, 255),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
     gsSPVertex(gHerosBowFirstPersonVtx, 32, 0),
@@ -3980,7 +4087,7 @@ Gfx gLinkYoungRightHandHoldingBowFirstPersonDL[] = {
 	
     gsDPPipeSync(),
     gsDPLoadTLUT_pal256(gSwordBowHookshotHandTLUT),
-    gsDPLoadTextureBlock(gLinkYoungBowDesignTex, G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
+    gsDPLoadTextureBlock(gBowDesignTex, G_IM_FMT_CI, G_IM_SIZ_8b, 32, 64, 0, G_TX_MIRROR | G_TX_CLAMP, G_TX_MIRROR | G_TX_CLAMP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
     gsSPVertex(&gHerosBowFirstPersonVtx[45], 32, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
     gsSP2Triangles(6, 7, 3, 0, 8, 9, 10, 0),

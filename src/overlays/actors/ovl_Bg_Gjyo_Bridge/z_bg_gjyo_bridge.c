@@ -81,13 +81,10 @@ void BgGjyoBridge_TriggerCutscene(BgGjyoBridge* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
 
     u8 hasMedallions, hasLightArrow;
-    if (IS_CHILD_QUEST) {
+    if (IS_CHILD_QUEST)
         hasMedallions = CHECK_QUEST_ITEM(QUEST_MEDALLION_FOREST) && CHECK_QUEST_ITEM(QUEST_MEDALLION_FIRE) && CHECK_QUEST_ITEM(QUEST_MEDALLION_WATER) && CHECK_QUEST_ITEM(QUEST_MEDALLION_SHADOW) && CHECK_QUEST_ITEM(QUEST_MEDALLION_SPIRIT) && CHECK_QUEST_ITEM(QUEST_MEDALLION_LIGHT) && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SWORD, EQUIP_INV_SWORD_MASTER);
-        hasLightArrow = CHECK_UPGRADE_ITEM(UPGRADE_ARROW_LIGHT) != 0;
-    } else {
-        hasMedallions = CHECK_QUEST_ITEM(QUEST_MEDALLION_SHADOW) && CHECK_QUEST_ITEM(QUEST_MEDALLION_SPIRIT);
-        hasLightArrow = INV_CONTENT(ITEM_ARROW_LIGHT) == ITEM_ARROW_LIGHT;
-    }
+    else hasMedallions = CHECK_QUEST_ITEM(QUEST_MEDALLION_SHADOW) && CHECK_QUEST_ITEM(QUEST_MEDALLION_SPIRIT);
+    hasLightArrow = Player_HasLightArrow();
 
     if (hasMedallions && hasLightArrow &&
         (player->actor.world.pos.x > -70.0f) &&

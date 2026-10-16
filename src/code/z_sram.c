@@ -712,8 +712,10 @@ void Sram_OpenSave(SramContext* sramCtx) {
         gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_FIRE];
     if (INV_CONTENT(ITEM_ARROW_FIRE) == ITEM_ARROW_ICE)
        gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_ICE];
-    if (INV_CONTENT(ITEM_ARROW_FIRE) == ITEM_ARROW_LIGHT)
+    if (INV_CONTENT(ITEM_ARROW_LIGHT) == ITEM_ARROW_LIGHT)
         gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_LIGHT];
+    if (INV_CONTENT(ITEM_ARROW_SILVER) == ITEM_ARROW_SILVER)
+        gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_SILVER];
 
     for (i=0; i<4; i++)
         if (CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, i) && (gSaveContext.save.info.shields[i].durability == 0 || gSaveContext.save.info.shields[i].durability>= Player_GetMaxShieldDurability(i+1)) && ( (i == 3 && !CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_MIRROR_BROKEN)) || i != 3) )

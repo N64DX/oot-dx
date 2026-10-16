@@ -15,6 +15,7 @@
 #include "overlays/actors/ovl_En_Fish/z_en_fish.h"
 #include "overlays/actors/ovl_En_Horse/z_en_horse.h"
 #include "overlays/actors/ovl_En_Insect/z_en_insect.h"
+#include "overlays/actors/ovl_En_Arrow/z_en_arrow.h"
 #include "overlays/actors/ovl_Item_Somaria_Cube/z_item_somaria_cube.h"
 #include "overlays/effects/ovl_Effect_Ss_Fhg_Flash/z_eff_ss_fhg_flash.h"
 
@@ -187,6 +188,7 @@ s32 func_8083501C(Player* this, PlayState* play);
 s32 func_808351D4(Player* this, PlayState* play);
 s32 func_808353D8(Player* this, PlayState* play);
 s32 func_80835588(Player* this, PlayState* play);
+void func_80835688(Player* this, PlayState* play);
 s32 Player_UpperAction_CarryActor(Player* this, PlayState* play);
 s32 func_80835800(Player* this, PlayState* play);
 s32 func_80835884(Player* this, PlayState* play);
@@ -280,6 +282,7 @@ void func_808529D0(PlayState* play, Player* this, CsCmdActorCue* cue);
 void func_80852C50(PlayState* play, Player* this, CsCmdActorCue* cue);
 void PlayerCs_InitDekuWalk(PlayState* play, Player* this, CsCmdActorCue* cue);
 void PlayerCs_DekuWalk(PlayState* play, Player* this, CsCmdActorCue* cue);
+void PlayerCs_InitWait2WaitR(PlayState* play, Player* this, CsCmdActorCue* cue);
 int Player_IsDroppingFish(PlayState* play);
 s32 Player_StartFishing(PlayState* play);
 s32 func_80852F38(PlayState* play, Player* this);
@@ -851,6 +854,7 @@ static GetItemEntry sGetItemTable[] = {
     GET_ITEM(ITEM_GOLDEN_FEATHER,            OBJECT_GI_FEATHER,     GID_GOLDEN_FEATHER,       GETITEM_CQ_TEXT(GI_GOLDEN_FEATHER),        0x80, CHEST_ANIM_LONG),  // GI_GOLDEN_FEATHER
     GET_ITEM(ITEM_SWORD_FAIRYS,              OBJECT_GI_SWORD_4_MM,  GID_SWORD_FAIRYS,         GETITEM_CQ_TEXT(GI_SWORD_FAIRYS),          0x80, CHEST_ANIM_LONG),  // GI_SWORD_FAIRYS
     GET_ITEM(ITEM_SHIELD_WOODEN,             OBJECT_GI_SHIELD_1,    GID_SHIELD_WOODEN,        GETITEM_CQ_TEXT(GI_SHIELD_WOODEN),         0xA0, CHEST_ANIM_SHORT), // GI_SHIELD_WOODEN
+    GET_ITEM(ITEM_SHIELD_SACRED,             OBJECT_GI_SHIELD_3_MM, GID_SHIELD_SACRED,        GETITEM_CQ_TEXT(GI_SHIELD_SACRED),         0x80, CHEST_ANIM_LONG),  // GI_SHIELD_SACRED
     GET_ITEM(ITEM_SHIELD_HEROS,              OBJECT_GI_SHIELD_2_MM, GID_SHIELD_HEROS,         GETITEM_CQ_TEXT(GI_SHIELD_HEROS),          0xA0, CHEST_ANIM_SHORT), // GI_SHIELD_HEROS
     GET_ITEM(ITEM_SHIELD_METAL,              OBJECT_GI_SHIELD_2_MM, GID_SHIELD_METAL,         GETITEM_CQ_TEXT(GI_SHIELD_METAL),          0xA0, CHEST_ANIM_SHORT), // GI_SHIELD_METAL
 	GET_ITEM(ITEM_SWORD_HEROS,               OBJECT_GI_SWORD_1_MM,  GID_SWORD_HEROS,          GETITEM_CQ_TEXT(GI_SWORD_HEROS),           0x80, CHEST_ANIM_LONG),  // GI_SWORD_HEROS
@@ -863,6 +867,8 @@ static GetItemEntry sGetItemTable[] = {
     GET_ITEM(ITEM_BOTTLE_POTION_SHIELD,      OBJECT_GI_LIQUID,      GID_BOTTLE_POTION_SHIELD, GETITEM_CQ_TEXT(GI_BOTTLE_POTION_SHIELD),  0x80, CHEST_ANIM_LONG),  // GI_BOTTLE_POTION_SHIELD
 	GET_ITEM(ITEM_BOOTS_PEGASUS,             OBJECT_GI_BOOTS_2,     GID_BOOTS_PEGASUS,        GETITEM_CQ_TEXT(GI_BOOTS_PEGASUS),         0x80, CHEST_ANIM_LONG),  // GI_BOOTS_PEGASUS
 	GET_ITEM(ITEM_PERFECT_BLOCK,             OBJECT_GI_TITLE_DEED,  GID_LAND_TITLE_DEED,      GETITEM_CQ_TEXT(GI_PERFECT_BLOCK),         0x80, CHEST_ANIM_LONG),  // GI_PERFECT_BLOCK
+    GET_ITEM(ITEM_ARROW_BOMB_UPGRADE,        OBJECT_GI_BOMBPOUCH,   GID_BOMB_BAG_40,          GETITEM_CQ_TEXT(GI_ARROW_BOMB_UPGRADE),    0x80, CHEST_ANIM_LONG),  // GI_ARROW_BOMB_UPGRADE
+    GET_ITEM(ITEM_ARROW_SILVER,              OBJECT_GI_ARROW,       GID_ARROW_SILVER,         GETITEM_CQ_TEXT(GI_ARROW_SILVER),          0x80, CHEST_ANIM_LONG),  // GI_ARROW_SILVER
 	GET_ITEM(ITEM_BULLET_BAG_60,             OBJECT_GI_DEKUPOUCH,   GID_BULLET_BAG_50,        GETITEM_CQ_TEXT(GI_BULLET_BAG_60),         0x80, CHEST_ANIM_LONG),  // GI_BULLET_BAG_60
 	GET_ITEM(ITEM_QUIVER_60,                 OBJECT_GI_ARROWCASE,   GID_QUIVER_50,            GETITEM_CQ_TEXT(GI_QUIVER_60),             0x80, CHEST_ANIM_LONG),  // GI_QUIVER_60
 	GET_ITEM(ITEM_BOMB_BAG_50,               OBJECT_GI_BOMBPOUCH,   GID_BOMB_BAG_40,          GETITEM_CQ_TEXT(GI_BOMB_BAG_50),           0x80, CHEST_ANIM_LONG),  // GI_BOMB_BAG_50
@@ -872,7 +878,7 @@ static GetItemEntry sGetItemTable[] = {
 	GET_ITEM(ITEM_BOTTOMLESS_WALLET,         OBJECT_GI_PURSE,       GID_WALLET_GIANT,         GETITEM_CQ_TEXT(GI_WALLET_BOTTOMLESS),     0x80, CHEST_ANIM_LONG),  // GI_WALLET_BOTTOMLESS
 	GET_ITEM(ITEM_SHIELD_DEKU_UPGRADE,       OBJECT_GI_SHIELD_1,    GID_SHIELD_DEKU,          GETITEM_CQ_TEXT(GI_SHIELD_DEKU_UPGRADE),   0x80, CHEST_ANIM_LONG),  // GI_SHIELD_DEKU_UPGRADE
 	GET_ITEM(ITEM_SHIELD_HYLIAN_UPGRADE,     OBJECT_GI_SHIELD_2,    GID_SHIELD_HYLIAN,        GETITEM_CQ_TEXT(GI_SHIELD_HYLIAN_UPGRADE), 0x80, CHEST_ANIM_LONG),  // GI_SHIELD_HYLIAN_UPGRADE
-	GET_ITEM(ITEM_SHIELD_MIRROR_UPGRADE,     OBJECT_GI_SHIELD_3_MM, GID_SHIELD_MIRROR_MM,     GETITEM_CQ_TEXT(GI_SHIELD_MIRROR_UPGRADE), 0x80, CHEST_ANIM_LONG),  // GI_SHIELD_MIRROR_UPGRADE
+	GET_ITEM(ITEM_SHIELD_MIRROR_UPGRADE,     OBJECT_GI_SHIELD_3,    GID_SHIELD_MIRROR,        GETITEM_CQ_TEXT(GI_SHIELD_MIRROR_UPGRADE), 0x80, CHEST_ANIM_LONG),  // GI_SHIELD_MIRROR_UPGRADE
 	GET_ITEM(ITEM_SHIELD_HEROS_UPGRADE,      OBJECT_GI_SHIELD_2_MM, GID_SHIELD_HEROS,         GETITEM_CQ_TEXT(GI_SHIELD_HEROS_UPGRADE),  0x80, CHEST_ANIM_LONG),  // GI_SHIELD_HEROS_UPGRADE
     GET_ITEM(ITEM_SWORD_BIGGORON,            OBJECT_GI_SWORD_3_MM,  GID_SWORD_SILVER,         GETITEM_CQ_TEXT(GI_SWORD_SILVER),          0x80, CHEST_ANIM_LONG),  // GI_SWORD_SILVER
     GET_ITEM(ITEM_SWORD_BIGGORON,            OBJECT_GI_SWORD_3_MM,  GID_SWORD_GILDED,         GETITEM_CQ_TEXT(GI_SWORD_GILDED),          0x80, CHEST_ANIM_LONG),  // GI_SWORD_GILDED
@@ -880,7 +886,6 @@ static GetItemEntry sGetItemTable[] = {
 	GET_ITEM(ITEM_BOW,                       OBJECT_GI_HEROS_BOW,   GID_HEROS_BOW,            GETITEM_CQ_TEXT(GI_HEROS_BOW),             0x80, CHEST_ANIM_LONG),  // GI_HEROS_BOW
 	GET_ITEM(ITEM_STRENGTH_SILVER_GAUNTLETS, OBJECT_GI_BRACELET,    GID_POWER_BRACELET,       GETITEM_CQ_TEXT(GI_POWER_BRACELET),        0x80, CHEST_ANIM_LONG),  // GI_POWER_BRACELET
 	GET_ITEM(ITEM_STRENGTH_GOLD_GAUNTLETS,   OBJECT_GI_BRACELET,    GID_POWER_BRACELET,       GETITEM_CQ_TEXT(GI_POWER_BRACELETS),       0x80, CHEST_ANIM_LONG),  // GI_POWER_BRACELETS
-    GET_ITEM(ITEM_SHIELD_MIRROR,             OBJECT_GI_SHIELD_3_MM, GID_SHIELD_MIRROR_MM,     GETITEM_CQ_TEXT(GI_SHIELD_MIRROR_MM),      0x80, CHEST_ANIM_LONG),  // GI_SHIELD_MIRROR_MM
 	GET_ITEM(ITEM_HOOKSHOT,                  OBJECT_GI_HOOKSHOT_MM, GID_HOOKSHOT_MM,          0x36,                                      0x80, CHEST_ANIM_LONG),  // GI_HOOKSHOT_MM
 	GET_ITEM(ITEM_LONGSHOT,                  OBJECT_GI_HOOKSHOT_MM, GID_LONGSHOT_MM,          0x4F,                                      0x80, CHEST_ANIM_LONG),  // GI_LONGSHOT_MM
 };
@@ -1490,6 +1495,8 @@ static s8 sItemActions[] = {
     PLAYER_IA_CANE_OF_BYRNA,       // ITEM_CANE_OF_BYRNA
     PLAYER_IA_CANE_OF_SOMARIA,     // ITEM_CANE_OF_SOMARIA
     PLAYER_IA_BOTTLE_POTION_SHIELD, // ITEM_BOTTLE_POTION_SHIELD
+    PLAYER_IA_BOW_SILVER,          // ITEM_ARROW_SILVER
+    PLAYER_IA_BOW_SILVER,          // ITEM_BOW_SILVER
     PLAYER_IA_NONE,                // ITEM_SHIELD_WOODEN
     PLAYER_IA_NONE,                // ITEM_SHIELD_METAL
     PLAYER_IA_NONE,                // ITEM_GIANTS_KNIFE
@@ -1516,8 +1523,8 @@ static s32 (*sItemActionUpdateFuncs[])(Player* this, PlayState* play) = {
     func_8083501C,                 // PLAYER_IA_BOW_FIRE
     func_8083501C,                 // PLAYER_IA_BOW_ICE
     func_8083501C,                 // PLAYER_IA_BOW_LIGHT
-    func_8083501C,                 // PLAYER_IA_BOW_0C
-    func_8083501C,                 // PLAYER_IA_BOW_0D
+    func_8083501C,                 // PLAYER_IA_BOW_SILVER
+    func_8083501C,                 // PLAYER_IA_BOW_BOMB
     func_8083501C,                 // PLAYER_IA_BOW_0E
     func_8083501C,                 // PLAYER_IA_SLINGSHOT
     func_8083501C,                 // PLAYER_IA_HOOKSHOT
@@ -1593,8 +1600,8 @@ static void (*sItemActionInitFuncs[])(PlayState* play, Player* this) = {
     Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_FIRE
     Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_ICE
     Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_LIGHT
-    Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_0C
-    Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_0D
+    Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_SILVER
+    Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_BOMB
     Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_0E
     Player_InitBowOrSlingshotIA, // PLAYER_IA_SLINGSHOT
     Player_InitHookshotIA,       // PLAYER_IA_HOOKSHOT
@@ -1835,7 +1842,7 @@ static u8 sMagicSpellCosts[] = { 12, 24, 24, 12, 24, 12 };
 
 static u16 D_80854398[] = { NA_SE_IT_BOW_DRAW, NA_SE_IT_SLING_DRAW, NA_SE_IT_HOOKSHOT_READY };
 
-static u8 sMagicArrowCosts[] = { 4, 4, 8 };
+static u8 sMagicArrowCosts[] = { 4, 4, 8, 16 };
 
 static LinkAnimationHeader* D_808543A4[] = {
     &gPlayerAnim_link_anchor_waitR2defense,
@@ -2997,18 +3004,20 @@ typedef struct {
 
 static u8 ArrowIsObtained(const ItemID item) {
     switch (item) {
-        case ITEM_ARROW_FIRE:  return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_FIRE)  ? true : false;
-        case ITEM_ARROW_ICE:   return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_ICE)   ? true : false;
-        case ITEM_ARROW_LIGHT: return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_LIGHT) ? true : false;
-        default:               return true;
+        case ITEM_ARROW_FIRE:   return  CHECK_UPGRADE_ITEM(UPGRADE_ARROW_FIRE)   ? true : false;
+        case ITEM_ARROW_ICE:    return  CHECK_UPGRADE_ITEM(UPGRADE_ARROW_ICE)    ? true : false;
+        case ITEM_ARROW_LIGHT:  return  CHECK_UPGRADE_ITEM(UPGRADE_ARROW_LIGHT)  ? true : false;
+        case ITEM_ARROW_SILVER: return  CHECK_UPGRADE_ITEM(UPGRADE_ARROW_SILVER) ? true : false;
+        default:                return true;
     }
 }
 
 static const ArrowInfo gArrows[] = {
-    { ITEM_BOW,         SLOT_BOW,         ITEM_BOW,       PLAYER_IA_BOW,       0x2, },
-    { ITEM_ARROW_FIRE,  SLOT_ARROW_FIRE,  ITEM_BOW_FIRE,  PLAYER_IA_BOW_FIRE,  0x3, },
-    { ITEM_ARROW_ICE,   SLOT_ARROW_ICE,   ITEM_BOW_ICE,   PLAYER_IA_BOW_ICE,   0x4, },
-    { ITEM_ARROW_LIGHT, SLOT_ARROW_LIGHT, ITEM_BOW_LIGHT, PLAYER_IA_BOW_LIGHT, 0x5, },
+    { ITEM_BOW,          SLOT_BOW,          ITEM_BOW,        PLAYER_IA_BOW,        ARROW_NORMAL },
+    { ITEM_ARROW_FIRE,   SLOT_ARROW_FIRE,   ITEM_BOW_FIRE,   PLAYER_IA_BOW_FIRE,   ARROW_FIRE   },
+    { ITEM_ARROW_ICE,    SLOT_ARROW_ICE,    ITEM_BOW_ICE,    PLAYER_IA_BOW_ICE,    ARROW_ICE    },
+    { ITEM_ARROW_LIGHT,  SLOT_ARROW_LIGHT,  ITEM_BOW_LIGHT,  PLAYER_IA_BOW_LIGHT,  ARROW_LIGHT  },
+    { ITEM_ARROW_SILVER, SLOT_ARROW_SILVER, ITEM_BOW_SILVER, PLAYER_IA_BOW_SILVER, ARROW_SILVER },
 };
 
 static const ArrowInfo* GetInfo(u16 variable) {
@@ -3021,15 +3030,16 @@ static const ArrowInfo* GetInfo(u16 variable) {
 
 static u8 GetMagicCostByInfo(const ArrowInfo *info) {
     switch (info->item) {
-        case ITEM_ARROW_FIRE:  return MAGIC_COST(sMagicArrowCosts[0]);
-        case ITEM_ARROW_ICE:   return MAGIC_COST(sMagicArrowCosts[1]);
-        case ITEM_ARROW_LIGHT: return MAGIC_COST(sMagicArrowCosts[2]);
-        default:               return 0;
+        case ITEM_ARROW_FIRE:   return MAGIC_COST(sMagicArrowCosts[0]);
+        case ITEM_ARROW_ICE:    return MAGIC_COST(sMagicArrowCosts[1]);
+        case ITEM_ARROW_LIGHT:  return MAGIC_COST(sMagicArrowCosts[2]);
+        case ITEM_ARROW_SILVER: return MAGIC_COST(sMagicArrowCosts[3]);
+        default:                return 0;
     }
 }
 
 static const ArrowInfo* GetNextInfo(u16 variable) {
-    static const u8 cycleOrder[] = { 2, 3, 4, 5 };
+    static const u8 cycleOrder[] = { 2, 3, 4, 5, 6 };
     const ArrowInfo* curInfo     = GetInfo(variable);
     const u8 magicCost           = GetMagicCostByInfo(curInfo);
     u8 i, startIdx = 0;
@@ -3113,14 +3123,14 @@ static void ArrowCycleHandle(Player* player, PlayState* play) {
     if (player->heldItemButton < 4)
         item = gSaveContext.save.info.equips.buttonItems[player->heldItemButton];
     else item = Interface_GetItemFromDpad(player->heldItemButton-4);
-    if ( (arrow->params < 2 || arrow->params > 5) || (item != ITEM_BOW && item != ITEM_BOW_FIRE && item != ITEM_BOW_ICE && item != ITEM_BOW_LIGHT) || (gSaveContext.hudVisibilityMode != HUD_VISIBILITY_ALL && gSaveContext.save.info.equips.buttonItems[0] == ITEM_BOW) )
+    if ( (arrow->params < ARROW_NORMAL || arrow->params > ARROW_SILVER) || (item != ITEM_BOW && !Interface_IsMagicBowItem(item)) || (gSaveContext.hudVisibilityMode != HUD_VISIBILITY_ALL && gSaveContext.save.info.equips.buttonItems[0] == ITEM_BOW) )
         return;
 
     curInfo  = GetInfo(arrow->params);
     nextInfo = GetNextInfo(arrow->params);
 
     if (curInfo == NULL || nextInfo == NULL || curInfo->var == nextInfo->var) {
-        if (curInfo->var == 2 && item != ITEM_BOW && gSaveContext.save.info.inventory.items[SLOT_BOW] == ITEM_BOW)
+        if (curInfo->var == ARROW_NORMAL && item != ITEM_BOW && gSaveContext.save.info.inventory.items[SLOT_BOW] == ITEM_BOW)
             UpdateButton(player, play, &gArrows[0]);
         Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
         return;
@@ -3244,8 +3254,39 @@ void Player_ProcessItemButtons(Player* this, PlayState* play) {
             u8 energyCost = (item == ITEM_ROCS_FEATHER ? 15 : 10) - (CHECK_UPGRADE_ITEM(UPGRADE_AMULET_OF_ENERGY) ? 5 : 0);
             if (((this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) || item == ITEM_GOLDEN_FEATHER) && gSaveContext.save.info.energy >= energyCost) {
                 Vec3f effectsPos = this->actor.home.pos;
+                f32 jumpVel = 7.15f;
+                u8 leafParams;
+
+                if (item == ITEM_GOLDEN_FEATHER && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && this->actor.floorBgId != BGCHECK_SCENE) {
+                    DynaPolyActor* dyna = DynaPoly_GetActor(&play->colCtx, this->actor.floorBgId);
+                    if (dyna != NULL && dyna->actor.id == ACTOR_OBJ_ETCETERA) {
+                        if (((dyna->actor.params & 0xFF80) >> 7) >= 2) { // Gold Deku Flower
+                            jumpVel    = 16.0f;
+                            leafParams = 1;
+                        } else { // Pink Deku Flower
+                            jumpVel    = 13.0f;
+                            leafParams = 0;
+                        }
+
+                        if (!(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && this->heldActor == NULL) {
+                            Actor* leaf = Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_ITEM_LEAF, this->actor.world.pos.x, this->actor.world.pos.y, this->actor.world.pos.z, 0, this->actor.shape.rot.y, 0, leafParams);
+                            if (leaf != NULL) {
+                                if (this->heldItemAction != PLAYER_IA_NONE) {
+                                    this->nextModelGroup = Player_ActionToModelGroup(this, PLAYER_IA_NONE);
+                                    Player_InitItemAction(play, this, PLAYER_IA_NONE);
+                                    this->heldItemId = ITEM_NONE_FE;
+                                }
+                                this->interactRangeActor = this->heldActor = leaf;
+                                this->getItemId = GI_NONE;
+                                this->unk_3BC.y = 0;
+                                this->stateFlags1 |= PLAYER_STATE1_CARRYING_ACTOR;
+                                func_80835688(this, play);
+                            }
+                        }
+                    }
+                }
                 this->featherUseCount++;
-                func_80838940(this, &gPlayerAnim_link_normal_newroll_jump_20f, 7.15f, play, NA_SE_VO_LI_SWORD_N);
+                func_80838940(this, &gPlayerAnim_link_normal_newroll_jump_20f, jumpVel, play, NA_SE_VO_LI_SWORD_N);
                 this->av2.actionVar2 = 1;
                 this->speedXZ = 5.0f;
                 this->actor.world.rot.y = this->yaw = this->actor.shape.rot.y;
@@ -3258,6 +3299,9 @@ void Player_ProcessItemButtons(Player* this, PlayState* play) {
             }
         } else if ((item == ITEM_CANE_OF_BYRNA || item == ITEM_CANE_OF_SOMARIA) && (R_IS_DASHING || gSaveContext.save.info.energy < 15)) {
             Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
+        } else if (Player_ItemToItemAction(item) >= PLAYER_IA_SWORD_MASTER && Player_ItemToItemAction(item) <= PLAYER_IA_SWORD_FAIRYS && this->jinxTimer != 0 && this->currentTunic != PLAYER_TUNIC_SPIRIT) {
+            if (Message_GetState(&play->msgCtx) == TEXT_STATE_NONE)
+                Message_StartTextbox(play, 0x9404, NULL);
         } else {
             this->heldItemButton = i;
             Player_UseItem(play, this, item);
@@ -3377,7 +3421,7 @@ s32 func_8083442C(Player* this, PlayState* play) {
                 magicArrowType = arrowType - ARROW_FIRE;
 
                 if (this->unk_860 >= 0) {
-                    if ((magicArrowType >= 0) && (magicArrowType <= 2) &&
+                    if ((magicArrowType >= 0) && (magicArrowType <= 3) &&
                         !Magic_RequestChange(play, sMagicArrowCosts[magicArrowType], MAGIC_CONSUME_NOW)) {
                         arrowType = ARROW_NORMAL;
                     }
@@ -3902,9 +3946,17 @@ s32 Player_UpperAction_CarryActor(Player* this, PlayState* play) {
         }
 #endif
 
-        if ((heldActor->id == ACTOR_EN_NIW) && (this->actor.velocity.y <= 0.0f)) {
-            this->actor.minVelocityY = -2.0f;
-            this->actor.gravity = -0.5f;
+        if ((heldActor->id == ACTOR_EN_NIW || heldActor->id == ACTOR_ITEM_LEAF) && (this->actor.velocity.y <= 0.0f)) {
+            if (heldActor->id == ACTOR_ITEM_LEAF && heldActor->params == 1) {
+                this->actor.minVelocityY = -1.0f;
+                this->actor.gravity = -0.1f;
+            } else if (heldActor->id == ACTOR_ITEM_LEAF && heldActor->params == 0) {
+                this->actor.minVelocityY = -1.5f;
+                this->actor.gravity = -0.25f;
+            } else {
+                this->actor.minVelocityY = -2.0f;
+                this->actor.gravity = -0.5f;
+            }
             this->fallStartHeight = this->actor.world.pos.y;
         }
 
@@ -5309,9 +5361,9 @@ f32 Player_SetDamageTakenMultiplierPerScene(u16 sceneId) {
         case SCENE_ROYAL_VAULT:
         case SCENE_GLOOMY_GRAVEYARD:
         case SCENE_STONE_TOWER:
-        case SCENE_STONE_TOWER_INVERTED:
+        case SCENE_STONE_TOWER_INV:
         case SCENE_STONE_TOWER_TEMPLE:
-        case SCENE_STONE_TOWER_TEMPLE_INVERTED:
+        case SCENE_STONE_TOWER_TEMPLE_INV:
             return 3.0f;
 
         case SCENE_INSIDE_GANONS_CASTLE:
@@ -5772,10 +5824,6 @@ s32 func_808382DC(Player* this, PlayState* play) {
                     this->floorTypeTimer = 0;
                     this->actor.colChkInfo.damage = 4;
                     func_80837C0C(play, this, PLAYER_HIT_RESPONSE_NONE, 4.0f, 5.0f, this->actor.shape.rot.y, 20);
-                } else if (this->floorTypeTimer >= SECONDS(5) && this->currentTunic != PLAYER_TUNIC_SPIRIT && play->roomCtx.curRoom.environmentType == ROOM_ENV_CURSED) {
-                    this->floorTypeTimer = 0;
-                    this->actor.colChkInfo.damage = 8;
-                    func_80837C0C(play, this, PLAYER_HIT_RESPONSE_NONE, 4.0f, 5.0f, this->actor.shape.rot.y, 20);
                 } else if (Player_GetEnvironmentalHazard(play) < PLAYER_ENV_HAZARD_SWIMMING)
                     this->swimmingInPoisonWater = false;
 
@@ -6065,9 +6113,9 @@ void Player_HandleDungeonRushExits(PlayState* play) {
                 break;
 
             case ENTR_SPIRIT_TEMPLE_2:
-                if (CUR_UPG_VALUE(UPG_STRENGTH) >= PLAYER_STR_SILVER_G && !Player_GetSceneFlags(play)->extra.exit) {
+                if (CUR_UPG_VALUE(UPG_STRENGTH) >= PLAYER_STR_SILVER_G && !Player_GetSceneFlags(play)->exit) {
                     play->nextEntranceIndex = ENTR_SPIRIT_TEMPLE_DR;
-                    Player_GetSceneFlags(play)->extra.exit = 1;
+                    Player_GetSceneFlags(play)->exit = 1;
                 }
                 break;
 
@@ -6096,7 +6144,7 @@ void Player_HandleDungeonRushExits(PlayState* play) {
         }
     }
 
-    if (R_QUEST_MODE == DUNGEON_CHILD_RUSH && Player_GetSceneFlags(play)->extra.quest < 1) {
+    if (R_QUEST_MODE == DUNGEON_CHILD_RUSH && Player_GetSceneFlags(play)->quest < 1) {
         u8 resetItem = ITEM_NONE;
         u8 resetSlot = SLOT_NONE;
         u8 i;
@@ -6124,7 +6172,7 @@ void Player_HandleDungeonRushExits(PlayState* play) {
             case ENTR_GANONS_TOWER_0: {
                 SavedSceneFlags* flags = Player_GetSceneFlags(play);
                 flags->chest = flags->swch = flags->clear = flags->collect = flags->rooms = flags->floors = play->actorCtx.flags.chest = play->actorCtx.flags.swch = play->actorCtx.flags.clear = play->actorCtx.flags.collect = 0;
-                flags->extra.quest++;
+                flags->quest++;
                 play->nextEntranceIndex = sDungeonEntrances[play->sceneId];
                 gSaveContext.save.info.inventory.dungeonItems[play->sceneId] = gSaveContext.save.info.inventory.dungeonKeys[play->sceneId] = 0;
                 break;
@@ -8649,7 +8697,7 @@ s32 Player_CanThrowCarriedActor(Player* this, Actor* actor) {
 }
 
 s32 Player_ActionHandler_9(Player* this, PlayState* play) {
-    if ((this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && (this->heldActor != NULL) &&
+    if ((this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && (this->heldActor != NULL) && this->heldActor->id != ACTOR_ITEM_LEAF &&
         CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT | BTN_DUP | BTN_DRIGHT | BTN_DDOWN | BTN_DLEFT)) {
         if (!func_80835644(play, this, this->heldActor)) {
             if (!Player_CanThrowCarriedActor(this, this->heldActor)) {
@@ -10929,6 +10977,9 @@ void Player_Action_8084411C(Player* this, PlayState* play) {
             if (!func_80835644(play, this, heldActor) && (heldActor->id == ACTOR_EN_NIW) &&
                 CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT | BTN_DUP | BTN_DRIGHT | BTN_DDOWN | BTN_DLEFT)) {
                 func_8084409C(play, this, this->speedXZ + 2.0f, this->actor.velocity.y + 2.0f);
+            } else if (!func_80835644(play, this, heldActor) && heldActor->id == ACTOR_ITEM_LEAF && CHECK_BTN_ALL(sControlInput->press.button, BTN_A)) {
+                Actor_Kill(heldActor);
+                func_80834644(play, this);
             }
         }
 
@@ -10942,6 +10993,10 @@ void Player_Action_8084411C(Player* this, PlayState* play) {
         }
 
         if (!(this->stateFlags2 & PLAYER_STATE2_19)) {
+            if (this->heldActor != NULL && this->heldActor->id == ACTOR_ITEM_LEAF && speedTarget > 0.0f && this->focusActor == NULL && !(this->stateFlags1 & PLAYER_STATE1_PARALLEL)) {
+                Math_ScaledStepToS(&this->yaw, yawTarget, 0x600);
+                Math_ScaledStepToS(&this->actor.shape.rot.y, this->yaw, 0x600);
+            }
             func_8083DFE0(this, &speedTarget, &yawTarget);
         }
 
@@ -12316,7 +12371,7 @@ void Player_Init(Actor* thisx, PlayState* play2) {
         gSaveContext.save.info.infTable[INFTABLE_INDEX_1AX] |= gBitFlags[INFTABLE_1AE_SHIFT];
     } else if (play->sceneId == SCENE_WOODFALL_TEMPLE) {
         gSaveContext.save.info.infTable[INFTABLE_INDEX_1AX] |= gBitFlags[INFTABLE_1AA_SHIFT];
-    } else if (play->sceneId == SCENE_STONE_TOWER_TEMPLE || play->sceneId == SCENE_STONE_TOWER_TEMPLE_INVERTED) {
+    } else if (play->sceneId == SCENE_STONE_TOWER_TEMPLE || play->sceneId == SCENE_STONE_TOWER_TEMPLE_INV) {
         gSaveContext.save.info.infTable[INFTABLE_INDEX_1AX] |= gBitFlags[INFTABLE_1AF_SHIFT];
     }
 
@@ -12487,6 +12542,8 @@ void Player_UpdateInterface(PlayState* play, Player* this) {
                         } else {
                             doAction = DO_ACTION_THROW;
                         }
+                    } else if (heldActor->id == ACTOR_ITEM_LEAF) {
+                        doAction = DO_ACTION_PUTAWAY;
                     }
                 } else if (!(this->stateFlags1 & PLAYER_STATE1_27) && func_8083A0D4(this) &&
                            (this->getItemId < GI_MAX)) {
@@ -13367,6 +13424,10 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
         this->invincibilityTimer--;
     }
 
+    if (play->roomCtx.curRoom.environmentType == ROOM_ENV_CURSED && this->currentTunic != PLAYER_TUNIC_SPIRIT && this->jinxTimer < SECONDS(3))
+        this->jinxTimer = SECONDS(3);
+    else DECR(this->jinxTimer);
+
     if (this->unk_890 != 0) {
         this->unk_890--;
     }
@@ -13501,15 +13562,80 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
 
             Actor_UpdateVelocityXZGravity(&this->actor);
 
-            if ((this->pushedSpeed != 0.0f) && !Player_InCsMode(play) &&
+            if ((this->pushedSpeed != 0.0f || this->windSpeed != 0.0f || play->envCtx.windSpeed >= 50.0f) && !Player_InCsMode(play) &&
                 !(this->stateFlags1 & (PLAYER_STATE1_13 | PLAYER_STATE1_14 | PLAYER_STATE1_21)) &&
                 (Player_Action_80845668 != this->actionFunc) && (Player_Action_808507F4 != this->actionFunc)) {
+                f32 temp_fv1_2;
+
                 this->actor.velocity.x += this->pushedSpeed * Math_SinS(this->pushedYaw);
                 this->actor.velocity.z += this->pushedSpeed * Math_CosS(this->pushedYaw);
+
+                temp_fv1_2 = 10.0f - this->actor.velocity.y;
+                if (temp_fv1_2 > 0.0f && play->sceneId > SCENE_OUTSIDE_GANONS_CASTLE) {
+                    f32 sp58 = 1.0f;
+                    f32 sp54 = this->windSpeed * sp58;
+                    f32 sp50 = Math_SinS(this->windAngleX) * sp54;
+                    f32 sp4C = Math_CosS(this->windAngleX) * sp54;
+                    f32 sp48 = Math_SinS(this->windAngleY) * sp4C;
+                    f32 sp44 = Math_CosS(this->windAngleY) * sp4C;
+
+                    if (sp50 > 0.0f && !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && !(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && this->heldActor == NULL) {
+                        Actor* leaf = Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_ITEM_LEAF, this->actor.world.pos.x, this->actor.world.pos.y, this->actor.world.pos.z, 0, this->actor.shape.rot.y, 0, 0);
+
+                        if (leaf != NULL) {
+                            if (this->heldItemAction != PLAYER_IA_NONE) {
+                                Player_InitItemAction(play, this, PLAYER_IA_NONE);
+                                this->heldItemId = ITEM_NONE_FE;
+                            }
+                            this->interactRangeActor = this->heldActor = leaf;
+                            this->getItemId = GI_NONE;
+                            this->unk_3BC.y = 0;
+                            this->stateFlags1 |= PLAYER_STATE1_CARRYING_ACTOR;
+                            func_80835688(this, play);
+                        }
+                    }
+
+                    if (play->envCtx.windSpeed >= 50.0f) {
+                        f32 temp_fa0 = play->envCtx.windDirection.x;
+                        f32 temp_fa1 = play->envCtx.windDirection.y;
+                        f32 temp_ft4 = play->envCtx.windDirection.z;
+                        f32 temp_fv0_2 = sqrtf(SQ(temp_fa0) + SQ(temp_fa1) + SQ(temp_ft4));
+
+                        if (temp_fv0_2 != 0.0f) {
+                            temp_fv0_2 = ((play->envCtx.windSpeed - 50.0f) * 0.1f * sp58) / temp_fv0_2;
+                            sp48 -= temp_fa0 * temp_fv0_2;
+                            sp50 -= temp_fa1 * temp_fv0_2;
+                            sp44 -= temp_ft4 * temp_fv0_2;
+                        }
+                    }
+
+                    if (temp_fv1_2 < sp50) {
+                        temp_fv1_2 /= sp50;
+                        sp48 *= temp_fv1_2;
+                        sp50 *= temp_fv1_2;
+                        sp44 *= temp_fv1_2;
+                    }
+
+                    if (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+                        f32 windPushSpeed = (sp44 * Math_CosS(this->yaw)) + (Math_SinS(this->yaw) * sp48);
+                        if (fabsf(windPushSpeed) > 4.0f)
+                            func_8084269C(play, this);
+                        func_800F4138(&this->actor.projectedPos, Player_ApplyFloorSfxOffset(this, NA_SE_PL_SLIP_LEVEL - SFX_FLAG), fabsf(windPushSpeed));
+                    }
+
+                    this->actor.velocity.x += sp48;
+                    this->actor.velocity.z += sp44;
+                    this->actor.velocity.y += sp50;
+                }
             }
 
             Actor_UpdatePos(&this->actor);
             Player_ProcessSceneCollision(play, this);
+            
+             if (this->heldActor != NULL && this->heldActor->id == ACTOR_ITEM_LEAF && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
+                Actor_Kill(this->heldActor);
+                func_80834644(play, this);
+            }
         } else {
             sFloorType = FLOOR_TYPE_0;
             this->floorProperty = FLOOR_PROPERTY_0;
@@ -13695,6 +13821,7 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
         this->doorType = PLAYER_DOORTYPE_NONE;
         this->knockbackType = PLAYER_KNOCKBACK_NONE;
         this->autoLockOnActor = NULL;
+        Math_StepToF(&this->windSpeed, 0.0f, 0.5f);
 
         phi_f12 =
             ((this->bodyPartsPos[PLAYER_BODYPART_L_FOOT].y + this->bodyPartsPos[PLAYER_BODYPART_R_FOOT].y) * 0.5f) +
@@ -13940,6 +14067,9 @@ void Player_Draw(Actor* thisx, PlayState* play2) {
             this->damageFlickerAnimCounter += CLAMP(50 - this->invincibilityTimer, 8, 40);
             POLY_OPA_DISP = Gfx_SetFog2(POLY_OPA_DISP, 255, 0, 0, 0, 0,
                                         4000 - (s32)(Math_CosS(this->damageFlickerAnimCounter * 256) * 2000.0f));
+        } else if (this->jinxTimer > 0 && this->currentTunic != PLAYER_TUNIC_SPIRIT) {
+            this->damageFlickerAnimCounter += 10;
+            POLY_OPA_DISP = Gfx_SetFog2(POLY_OPA_DISP, 0, 0, 255, 0, 0, 4000 - (s32)(Math_CosS(this->damageFlickerAnimCounter * 256) * 2000.0f));
         }
 
         func_8002EBCC(&this->actor, play, 0);
@@ -13998,7 +14128,7 @@ void Player_Draw(Actor* thisx, PlayState* play2) {
             Player_DrawGameplay(play, this, lod, gCullFrontDList, overrideLimbDraw);
         }
 
-        if (this->invincibilityTimer > 0) {
+        if (this->invincibilityTimer > 0 || (this->jinxTimer > 0 && this->currentTunic != PLAYER_TUNIC_SPIRIT)) {
             POLY_OPA_DISP = Play_SetFog(play, POLY_OPA_DISP);
         }
 
@@ -15870,6 +16000,8 @@ void Player_Action_8084EAC0(Player* this, PlayState* play) {
                     if (this->currentShield > PLAYER_SHIELD_NONE)
                         gSaveContext.save.info.shields[this->currentShield-1].durability = CLAMP_MAX(gSaveContext.save.info.shields[this->currentShield-1].durability + Player_MaxShieldDurabilityValues[this->currentShield-1][1], Player_GetMaxShieldDurability(this->currentShield));
                 }
+
+                this->jinxTimer = 0;
             }
 
             Player_AnimPlayLoopAdjusted(play, this, &gPlayerAnim_link_bottle_drink_demo_wait);
@@ -16963,6 +17095,8 @@ static struct_80854B18 D_80854B18[PLAYER_CSACTION_MAX] = {
     { 3, &gPlayerAnim_link_demo_kenmiru2_modori },       // PLAYER_CSACTION_102
     { -1, &PlayerCs_InitDekuWalk },                      // PLAYER_CSACTION_103
     { 3, &gPlayerAnim_alink_fukitobu },                  // PLAYER_CSACTION_104
+    { 3, &gPlayerAnim_alink_kyoro },                     // PLAYER_CSACTION_ALINK_KYORO
+    { -1, PlayerCs_InitWait2WaitR },                     // PLAYER_CSACTION_WAIT2WAITR
 };
 
 static struct_80854B18 D_80854E50[PLAYER_CSACTION_MAX] = {
@@ -17075,6 +17209,8 @@ static struct_80854B18 D_80854E50[PLAYER_CSACTION_MAX] = {
     { 12, &gPlayerAnim_demo_link_nwait },          // PLAYER_CSACTION_102
     { -1, PlayerCs_DekuWalk },                     // PLAYER_CSACTION_103
     { 12, &gPlayerAnim_alink_fukitobu },           // PLAYER_CSACTION_104
+    { 12, &gPlayerAnim_alink_kyoro_loop },         // PLAYER_CSACTION_ALINK_KYORO
+    { -1, func_8085190C },                         // PLAYER_CSACTION_WAIT2WAITR
 };
 
 void Player_AnimChangeOnceMorphZeroRootYawSpeed(PlayState* play, Player* this, LinkAnimationHeader* anim) {
@@ -17366,6 +17502,12 @@ void PlayerCs_DekuWalk(PlayState* play, Player* this, CsCmdActorCue* cue) {
 
     if (this->av2.actionVar2 == 24)
         Player_SetCsAction(play, NULL, 9);
+}
+
+void PlayerCs_InitWait2WaitR(PlayState* play, Player* this, CsCmdActorCue* cue) {
+    Player_SetupAction(play, this, Player_Action_80840450, 1);
+    Player_AnimChangeOnceMorph(play, this, GET_PLAYER_ANIM(PLAYER_ANIMGROUP_wait2waitR, this->modelAnimType));
+    this->av2.actionVar2 = 1;
 }
 
 void func_808518DC(PlayState* play, Player* this, CsCmdActorCue* cue) {

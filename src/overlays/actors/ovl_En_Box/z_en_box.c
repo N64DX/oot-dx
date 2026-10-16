@@ -96,11 +96,28 @@ void EnBox_SetupAction(EnBox* this, EnBoxActionFunc actionFunc) {
     this->actionFunc = actionFunc;
 }
 
+static s16 EnBox_GetBaseRotZ(EnBox* this) {
+    return this->upsideDown ? 0x8000 : 0;
+}
+
 void EnBox_ClipToGround(EnBox* this, PlayState* play) {
     f32 newY;
     CollisionPoly* poly;
     s32 bgId;
     Vec3f checkPos;
+
+    if (this->upsideDown) {
+        Vec3f endPos;
+        Vec3f hitPos;
+
+        checkPos = this->dyna.actor.world.pos;
+        checkPos.y -= 1.0f;
+        endPos = checkPos;
+        endPos.y += 100.0f;
+        if (BgCheck_EntityLineTest2(&play->colCtx, &checkPos, &endPos, &hitPos, &poly, false, false, true, false, &bgId, &this->dyna.actor))
+            this->dyna.actor.world.pos.y = hitPos.y;
+        return;
+    }
 
     checkPos = this->dyna.actor.world.pos;
     checkPos.y += 1.0f;
@@ -140,7 +157,6 @@ void EnBox_Init(Actor* thisx, PlayState* play2) {
     this->iceSmokeTimer = 0;
     this->ocarinaState = ENBOX_OCARINA_STATE_IDLE;
     this->dyna.actor.gravity = -5.5f;
-    this->giItem = this->dyna.actor.world.rot.x & 0xFF;
     this->switchFlag = this->dyna.actor.world.rot.z;
     this->dyna.actor.minVelocityY = -50.0f;
 
@@ -179,7 +195,9 @@ void EnBox_Init(Actor* thisx, PlayState* play2) {
         this->dyna.actor.world.pos.y = this->dyna.actor.home.pos.y - 50.0f;
         this->alpha = 0;
         this->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
-    } else if ((this->type == ENBOX_TYPE_SWITCH_FLAG_BIG || this->type == ENBOX_TYPE_SWITCH_FLAG_DECORATED_BIG) && !Flags_GetSwitch(play, this->switchFlag)) {
+    } else if ((this->type == ENBOX_TYPE_SWITCH_FLAG_BIG || this->type == ENBOX_TYPE_SWITCH_FLAG_DECORATED_BIG ||
+                this->type == ENBOX_TYPE_SWITCH_FLAG_SMALL) &&
+               !Flags_GetSwitch(play, this->switchFlag)) {
         EnBox_SetupAction(this, EnBox_AppearOnSwitchFlag);
         DynaPoly_DisableCollision(play, &play->colCtx.dyna, this->dyna.bgId);
         this->movementFlags |= ENBOX_MOVE_IMMOBILE;
@@ -195,9 +213,15 @@ void EnBox_Init(Actor* thisx, PlayState* play2) {
         this->movementFlags |= ENBOX_MOVE_STICK_TO_GROUND;
     }
 
+    this->upsideDown = (u16)this->dyna.actor.home.rot.x >= 0x8000;
+    if (this->dyna.actor.home.rot.x > 0 && this->dyna.actor.home.rot.x < GI_MAX)
+        this->giItem = this->dyna.actor.home.rot.x & 0xFF;
+    else this->giItem = 0;
+
     this->dyna.actor.world.rot.y += 0x8000;
     this->dyna.actor.home.rot.x = this->dyna.actor.world.rot.x = this->dyna.actor.shape.rot.x = 0;
-    this->dyna.actor.home.rot.z = this->dyna.actor.world.rot.z = this->dyna.actor.shape.rot.z = 0;
+    this->dyna.actor.home.rot.z = this->dyna.actor.world.rot.z = 0;
+    this->dyna.actor.shape.rot.z = EnBox_GetBaseRotZ(this);
 
     //! @bug Flex skeleton is used as normal skeleton
     SkelAnime_Init(play, &this->skelanime, (SkeletonHeader*)&gTreasureChestSkel, anim, this->jointTable,
@@ -209,6 +233,7 @@ void EnBox_Init(Actor* thisx, PlayState* play2) {
         case ENBOX_TYPE_6:
         case ENBOX_TYPE_ROOM_CLEAR_SMALL:
         case ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL:
+        case ENBOX_TYPE_SWITCH_FLAG_SMALL:
             Actor_SetScale(&this->dyna.actor, 0.005f);
             Actor_SetFocus(&this->dyna.actor, 20.0f);
             break;
@@ -387,9 +412,14 @@ void EnBox_AppearOnRoomClear(EnBox* this, PlayState* play) {
  */
 void EnBox_AppearInit(EnBox* this, PlayState* play) {
     if (func_8005B198() == this->dyna.actor.category || this->appearTimer != 0) {
+        f32 sparkleY = this->dyna.actor.home.pos.y;
+
         EnBox_SetupAction(this, EnBox_AppearAnimation);
         this->appearTimer = 0;
-        Actor_Spawn(&play->actorCtx, play, ACTOR_DEMO_KANKYO, this->dyna.actor.home.pos.x, this->dyna.actor.home.pos.y,
+
+        if (this->upsideDown)
+            sparkleY -= (this->type == ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL || this->type == ENBOX_TYPE_SWITCH_FLAG_SMALL || this->type == ENBOX_TYPE_SMALL || this->type == ENBOX_TYPE_6 || this->type == ENBOX_TYPE_ROOM_CLEAR_SMALL) ? 20.0f : 40.0f;
+        Actor_Spawn(&play->actorCtx, play, ACTOR_DEMO_KANKYO, this->dyna.actor.home.pos.x, sparkleY,
                     this->dyna.actor.home.pos.z, 0, 0, 0, DEMOKANKYO_SPARKLES);
         SFX_PLAY_AT_POS(&this->dyna.actor.projectedPos, NA_SE_EV_TRE_BOX_APPEAR);
     }
@@ -437,6 +467,7 @@ void EnBox_WaitOpen(EnBox* this, PlayState* play) {
                 case ENBOX_TYPE_6:
                 case ENBOX_TYPE_ROOM_CLEAR_SMALL:
                 case ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL:
+                case ENBOX_TYPE_SWITCH_FLAG_SMALL:
                     break;
                 default:
                     Actor_SpawnAsChild(&play->actorCtx, &this->dyna.actor, play, ACTOR_DEMO_TRE_LGT,
@@ -527,7 +558,7 @@ void EnBox_SpawnIceSmoke(EnBox* this, PlayState* play) {
         f0 = 2.0f * Rand_ZeroOne() - 1.0f;
         pos = this->dyna.actor.world.pos;
         if (this->type == ENBOX_TYPE_SMALL || this->type == ENBOX_TYPE_6 || this->type == ENBOX_TYPE_ROOM_CLEAR_SMALL ||
-            this->type == ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL) {
+            this->type == ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL || this->type == ENBOX_TYPE_SWITCH_FLAG_SMALL) {
             pos.x += f0 * 10.0f * Math_SinS(this->dyna.actor.world.rot.y + 0x4000);
             pos.z += f0 * 10.0f * Math_CosS(this->dyna.actor.world.rot.y + 0x4000);
             f0 = 2.0f * Rand_ZeroOne() - 1.0f;
@@ -567,6 +598,7 @@ void EnBox_Update(Actor* thisx, PlayState* play) {
         case ENBOX_TYPE_6:
         case ENBOX_TYPE_ROOM_CLEAR_SMALL:
         case ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL:
+        case ENBOX_TYPE_SWITCH_FLAG_SMALL:
             Actor_SetFocus(&this->dyna.actor, 20.0f);
             break;
         default:

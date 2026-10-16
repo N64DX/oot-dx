@@ -202,6 +202,7 @@ u8 Player_HasEnergyUnlocked(void);
 
 void Play_ResetTotalDaysTimer(void);
 void Play_SaveTimerChallenge(PlayState* this);
+u8 Play_IsForsakenKingdomScene(PlayState* this);
 void Play_SetDungeonRushEntry(PlayState* this);
 void Play_SetDungeonRushProgress(PlayState* this);
 

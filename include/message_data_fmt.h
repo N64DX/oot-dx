@@ -4,6 +4,9 @@
 #include "save.h" // For highscores
 #include "item.h" // For item ids
 #include "sfx.h" // For sfx ids
+#include "scene.h" // For scene ids
+#include "actor.h" // For navi enemy ids
+#include "src/overlays/actors/ovl_En_GirlA/z_en_girla.h" // For shop item ids
 
 /*
  * Text control characters

@@ -110,6 +110,9 @@ typedef enum EnGirlAShopItem {
     /* 0x47 */ SI_MAX
 } EnGirlAShopItem;
 
+#define SHOP_ITEM_BUY_TEXT(siItem)  (0x0B00 + siItem - SI_HEROS_SHIELD)
+#define SHOP_ITEM_DESC_TEXT(siItem) (0x0C00 + siItem - SI_HEROS_SHIELD)
+
 typedef enum EnGirlACanBuyResult {
     /* 0 */ CANBUY_RESULT_SUCCESS_FANFARE,
     /* 1 */ CANBUY_RESULT_SUCCESS,
