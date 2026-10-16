@@ -183,7 +183,7 @@ ActorEntry old_lost_woods_room_0ActorList_000048[] = {
     { ACTOR_EN_OWL,         {  1875,  640, -1800 }, {      0,      0,      0 }, 0x037F },
     { ACTOR_DOOR_ANA,       {  2175,  160,  1425 }, {      0,      0,     20 }, 0x0000 },
     { ACTOR_OBJ_MURE,       {  2175,  188,  1425 }, {      0,      0,      0 }, 0x5324 },
-    { ACTOR_EN_FR,          { -1000,  438, -3100 }, {      0,      0,      0 }, 0x0212 }, // Blue: 1 (Ancient Hollow & Forbidden Woods)
+    { ACTOR_EN_FR,          { -1000,  438, -3100 }, {      0,      0,      0 }, 0x0212 }, // Frog #1: Blue (Forbidden Woods)
 };
 
 RoomShapeCullable old_lost_woods_room_0MeshHeader_0008D0 = {
@@ -3534,7 +3534,7 @@ Gfx old_lost_woods_room_0Dlist_019660[] = {
     gsSPClearGeometryMode(G_TEXTURE_ENABLE | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
     gsSPSetGeometryMode(G_TEXTURE_ENABLE | G_CULL_BACK | G_LIGHTING),
     gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
-    gsSPDisplayList(0x0A000000),
+    gsSPDisplayList(0x08000000),
     gsSPVertex(&old_lost_woods_room_0Vtx_019580[0], 6, 0),
     gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
     gsSP2Triangles(1, 4, 5, 0, 1, 5, 2, 0),
@@ -3699,7 +3699,7 @@ Gfx old_lost_woods_room_0Dlist_01A730[] = {
     gsSPClearGeometryMode(G_TEXTURE_ENABLE | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
     gsSPSetGeometryMode(G_TEXTURE_ENABLE | G_CULL_BACK | G_LIGHTING),
     gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
-    gsSPDisplayList(0x0B000000),
+    gsSPDisplayList(0x09000000),
     gsSPVertex(&old_lost_woods_room_0Vtx_019F20[0], 32, 0),
     gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
     gsSP2Triangles(1, 4, 2, 0, 3, 5, 1, 0),

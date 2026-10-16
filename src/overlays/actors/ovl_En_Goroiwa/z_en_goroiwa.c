@@ -759,7 +759,7 @@ void EnGoroiwa_MoveDown(EnGoroiwa* this, PlayState* play) {
         this->collider.base.atFlags &= ~AT_HIT;
         Actor_SetPlayerKnockbackLarge(play, &this->actor, 2.0f, this->actor.yawTowardsPlayer, 0.0f, 4);
         Player_PlaySfx(GET_PLAYER(play), NA_SE_PL_BODY_HIT);
-        if ((this->actor.home.rot.z & 1) == 1 || (this->actor.home.rot.z & 2 == 2)) {
+        if ((this->actor.home.rot.z & 1) == 1 || ((this->actor.home.rot.z & 2) == 2)) {
             this->collisionDisabledTimer = 50;
         }
     } else if (EnGoroiwa_MoveDownToNextWaypoint(this, play)) {

@@ -271,8 +271,8 @@ typedef struct PauseMapMarkData {
     /* 0x08 */ const Vtx* vtx;
     /* 0x0C */ s32 vtxCount;
     /* 0x10 */ s32 count; // number of icons to display
-    /* 0x14 */ PauseMapMarkPoint points[12];
-} PauseMapMarkData; // size = 0xA4
+    /* 0x14 */ PauseMapMarkPoint points[18];
+} PauseMapMarkData; // size = 0xEC
 
 typedef PauseMapMarkData PauseMapMarksData[3];
 

@@ -114,7 +114,7 @@ static InitChainEntry sInitChain[] = {
     ICHAIN_F32(cullingVolumeScale, 1000, ICHAIN_CONTINUE),
     ICHAIN_F32(cullingVolumeDownward, 800, ICHAIN_CONTINUE),
     ICHAIN_F32(lockOnArrowOffset, 500, ICHAIN_CONTINUE),
-    ICHAIN_U8(attentionRangeType, 5, ICHAIN_STOP),
+    ICHAIN_U8(attentionRangeType, ATTENTION_RANGE_5, ICHAIN_STOP),
 };
 
 static u8 D_808727C0[1];

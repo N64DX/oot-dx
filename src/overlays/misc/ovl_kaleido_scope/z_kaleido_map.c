@@ -39,11 +39,11 @@ void KaleidoScope_DrawDungeonMap(PlayState* play, GraphicsContext* gfxCtx) {
         gQuestIconDungeonMapTex,
     };
     static void* dungeonTitleTexs[] = {
-        gPauseDekuTitleENGTex, gPauseDodongoTitleENGTex,   gPauseJabuTitleENGTex,   gPauseForestTitleENGTex,
-        gPauseFireTitleENGTex, gPauseWaterTitleENGTex,     gPauseSpiritTitleENGTex, gPauseShadowTitleENGTex,
-        gPauseBotWTitleENGTex, gPauseIceCavernTitleENGTex, NULL,                    NULL,
-        NULL,                  NULL,                       gPausePurpleIceCavernTitleENGTex, NULL,
-        NULL,                  gPauseAncientHollowTitleENGTex, gPauseWoodfallTitleENGTex, gPauseGoronMinesTitleENGTex,
+        gPauseDekuTitleENGTex, gPauseDodongoTitleENGTex,       gPauseJabuTitleENGTex,            gPauseForestTitleENGTex,
+        gPauseFireTitleENGTex, gPauseWaterTitleENGTex,         gPauseSpiritTitleENGTex,          gPauseShadowTitleENGTex,
+        gPauseBotWTitleENGTex, gPauseIceCavernTitleENGTex,     gPauseStoneTowerTitleENGTex,      NULL,
+        NULL,                  NULL,                           gPausePurpleIceCavernTitleENGTex, NULL,
+        NULL,                  gPauseAncientHollowTitleENGTex, gPauseWoodfallTitleENGTex,        gPauseGoronMinesTitleENGTex,
     };
     static void* floorIconTexs[] = {
         gDungeonMapBlankFloorButtonTex, gDungeonMap8FButtonTex, gDungeonMap7FButtonTex, gDungeonMap6FButtonTex,
@@ -105,7 +105,7 @@ void KaleidoScope_DrawDungeonMap(PlayState* play, GraphicsContext* gfxCtx) {
                     PRINTF("kscope->cursor_point=%d\n", pauseCtx->cursorPoint[PAUSE_MAP]);
                     R_MAP_TEX_INDEX =
                         R_MAP_TEX_INDEX_BASE +
-                        gMapData->floorTexIndexOffset[gSaveContext.mapIndex][pauseCtx->cursorPoint[PAUSE_MAP] - 3];
+                        gMapData->floorTexIndexOffset[Map_GetMapDataIndex(play)][pauseCtx->cursorPoint[PAUSE_MAP] - 3];
                     KaleidoScope_UpdateDungeonMap(play);
                 }
             }
@@ -160,7 +160,7 @@ void KaleidoScope_DrawDungeonMap(PlayState* play, GraphicsContext* gfxCtx) {
                 i = R_MAP_TEX_INDEX;
                 R_MAP_TEX_INDEX =
                     R_MAP_TEX_INDEX_BASE +
-                    gMapData->floorTexIndexOffset[gSaveContext.mapIndex][pauseCtx->cursorPoint[PAUSE_MAP] - 3];
+                    gMapData->floorTexIndexOffset[Map_GetMapDataIndex(play)][pauseCtx->cursorPoint[PAUSE_MAP] - 3];
                 pauseCtx->dungeonMapSlot = pauseCtx->cursorPoint[PAUSE_MAP];
                 if (i != R_MAP_TEX_INDEX) {
                     KaleidoScope_UpdateDungeonMap(play);
@@ -193,7 +193,7 @@ void KaleidoScope_DrawDungeonMap(PlayState* play, GraphicsContext* gfxCtx) {
                             R_MAP_TEX_INDEX =
                                 R_MAP_TEX_INDEX_BASE +
                                 gMapData
-                                    ->floorTexIndexOffset[gSaveContext.mapIndex][pauseCtx->cursorPoint[PAUSE_MAP] - 3];
+                                    ->floorTexIndexOffset[Map_GetMapDataIndex(play)][pauseCtx->cursorPoint[PAUSE_MAP] - 3];
                             KaleidoScope_UpdateDungeonMap(play);
                         }
                     }

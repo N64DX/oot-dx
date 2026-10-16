@@ -1,5 +1,6 @@
 #include "sram.h"
 
+#include "libc64/qrand.h"
 #include "array_count.h"
 #include "file_select_state.h"
 #include "controller.h"
@@ -17,6 +18,7 @@
 #include "scene.h"
 #include "ss_sram.h"
 #include "regs.h"
+#include "z_lib.h"
 #include "play_state.h"
 #include "padmgr.h"
 
@@ -387,6 +389,20 @@ void Sram_SetRushQuestFlags(void) {
     SET_EVENTCHKINF(EVENTCHKINF_C7);
 }
 
+void Sram_SetRoyalVaultCode(void) {
+    s8 i, prev = -1, rand;
+
+    Rand_Seed((u32)osGetTime());
+    for (i=0; i<6; i++) {
+        do {
+            rand = Rand_S16Offset(0, 4);
+        } while (rand == prev);
+
+        R_ROYAL_VAULT_CODE(i) = rand;
+        prev = rand;
+    }
+}
+
 /**
  *  Initialize debug save. This is also used on the Title Screen
  *  This save has a mostly full inventory with 10 hearts and single magic.
@@ -438,9 +454,11 @@ void Sram_InitDebugSave(void) {
         gSaveContext.save.info.equips.buttonItems[0] = IS_CHILD_QUEST ? ITEM_SWORD_MASTER : ITEM_SWORD_KOKIRI;
         Inventory_ChangeEquipment(EQUIP_TYPE_SWORD, IS_CHILD_QUEST ? EQUIP_VALUE_SWORD_MASTER: EQUIP_VALUE_SWORD_KOKIRI);
         if (gSaveContext.fileNum == 0xFF) {
-            gSaveContext.save.info.equips.buttonItems[1] = ITEM_SLINGSHOT;
-            gSaveContext.save.info.equips.cButtonSlots[0] = SLOT_SLINGSHOT;
-            Inventory_ChangeEquipment(EQUIP_TYPE_SHIELD, IS_CHILD_QUEST ? EQUIP_VALUE_SHIELD_HYLIAN : EQUIP_VALUE_SHIELD_DEKU);
+            if (!IS_CHILD_QUEST) {
+                gSaveContext.save.info.equips.buttonItems[1] = ITEM_SLINGSHOT;
+                gSaveContext.save.info.equips.cButtonSlots[0] = SLOT_SLINGSHOT;
+            }
+            Inventory_ChangeEquipment(EQUIP_TYPE_SHIELD, IS_CHILD_QUEST ? EQUIP_VALUE_SHIELD_HEROS : EQUIP_VALUE_SHIELD_DEKU);
         }
     }
 
@@ -451,6 +469,7 @@ void Sram_InitDebugSave(void) {
     gSaveContext.save.info.shields[EQUIP_INV_SHIELD_DEKU].upgrade = gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HYLIAN].upgrade = gSaveContext.save.info.shields[EQUIP_INV_SHIELD_MIRROR].upgrade = gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HEROS].upgrade = 3;
 
     Sram_SetRushQuestFlags();
+    Sram_SetRoyalVaultCode();
     gSaveContext.save.entranceIndex = ENTR_HYRULE_FIELD_0;
     gSaveContext.save.info.playerData.magicLevel = 0;
     gSaveContext.save.info.sceneFlags[SCENE_WATER_TEMPLE].swch = 0x40000000;
@@ -569,11 +588,14 @@ void Sram_OpenSave(SramContext* sramCtx) {
             gSaveContext.save.entranceIndex = ENTR_GANONS_TOWER_0;
             break;
 
-        case SCENE_PURPLE_ICE_CAVERN:    gSaveContext.save.entranceIndex = ENTR_PURPLE_ICE_CAVERN_0; break;
-        case SCENE_ANCIENT_HOLLOW:       gSaveContext.save.entranceIndex = ENTR_ANCIENT_HOLLOW_0;    break;
-        case SCENE_GORON_MINES:          gSaveContext.save.entranceIndex = ENTR_GORON_MINES_0;       break;
+        case SCENE_PURPLE_ICE_CAVERN:       gSaveContext.save.entranceIndex = ENTR_PURPLE_ICE_CAVERN_0;      break;
+        case SCENE_ANCIENT_HOLLOW:          gSaveContext.save.entranceIndex = ENTR_ANCIENT_HOLLOW_0;         break;
+        case SCENE_GORON_MINES:             gSaveContext.save.entranceIndex = ENTR_GORON_MINES_0;            break;
         case SCENE_WOODFALL_TEMPLE:
-        case SCENE_WOODFALL_TEMPLE_BOSS: gSaveContext.save.entranceIndex = ENTR_WOODFALL_TEMPLE_0;   break;
+        case SCENE_WOODFALL_TEMPLE_BOSS:    gSaveContext.save.entranceIndex = ENTR_WOODFALL_TEMPLE_0;        break;
+        case SCENE_STONE_TOWER_TEMPLE:      gSaveContext.save.entranceIndex = ENTR_STONE_TOWER_TEMPLE_0;     break;
+        case SCENE_STONE_TOWER_TEMPLE_INV:
+        case SCENE_STONE_TOWER_TEMPLE_BOSS: gSaveContext.save.entranceIndex = ENTR_STONE_TOWER_TEMPLE_INV_0; break;
 
         case SCENE_DESERT_COLOSSUS:
             if (IS_RUSH_QUEST) {
@@ -597,6 +619,7 @@ void Sram_OpenSave(SramContext* sramCtx) {
         gSaveContext.save.cutsceneIndex = 0;
 
     Sram_SetRushQuestFlags();
+    Sram_SetRoyalVaultCode();
     if (IS_BOSS_RUSH) {
         for (i=0; i<4; i++)
             for (j=0; j<4; j++)
@@ -712,8 +735,10 @@ void Sram_OpenSave(SramContext* sramCtx) {
         gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_FIRE];
     if (INV_CONTENT(ITEM_ARROW_FIRE) == ITEM_ARROW_ICE)
        gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_ICE];
-    if (INV_CONTENT(ITEM_ARROW_FIRE) == ITEM_ARROW_LIGHT)
+    if (INV_CONTENT(ITEM_ARROW_LIGHT) == ITEM_ARROW_LIGHT)
         gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_LIGHT];
+    if (INV_CONTENT(ITEM_ARROW_SILVER) == ITEM_ARROW_SILVER)
+        gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_SILVER];
 
     for (i=0; i<4; i++)
         if (CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, i) && (gSaveContext.save.info.shields[i].durability == 0 || gSaveContext.save.info.shields[i].durability>= Player_GetMaxShieldDurability(i+1)) && ( (i == 3 && !CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_MIRROR_BROKEN)) || i != 3) )

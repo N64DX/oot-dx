@@ -2766,8 +2766,8 @@ UNSKIPPABLE "However, my Cucco is not entirely\n"
 "happy right now..."
 BOX_BREAK
 
-UNSKIPPABLE "You..., \n"
-"You look like you're good at \n"
+UNSKIPPABLE "You...\n"
+"You look like you're good at\n"
 "handling Cuccos."
 BOX_BREAK
 

@@ -44,6 +44,7 @@
 #include "assets/objects/object_demo_kekkai/object_demo_kekkai.h"
 #include "assets/objects/object_ouke_haka/object_ouke_haka.h"
 #include "assets/objects/object_numa_obj/object_numa_obj.h"
+#include "assets/objects/object_ikana_obj/object_ikana_obj.h"
 
 #define FLAGS ACTOR_FLAG_UPDATE_CULLING_DISABLED
 
@@ -101,7 +102,8 @@ typedef enum DoorShutterGfxType {
     /* 17 */ DOORSHUTTER_GFX_GERUDO_TRAINING_GROUND,
     /* 18 */ DOORSHUTTER_GFX_GANONS_CASTLE,
     /* 19 */ DOORSHUTTER_GFX_ROYAL_FAMILYS_TOMB,
-    /* 1A */ DOORSHUTTER_GFX_WOODFALL_TEMPLE
+    /* 1A */ DOORSHUTTER_GFX_WOODFALL_TEMPLE,
+    /* 1A */ DOORSHUTTER_GFX_STONE_TOWER_TEMPLE
 } DoorShutterGfxType;
 
 typedef enum DoorShutterStyleType {
@@ -123,7 +125,8 @@ typedef enum DoorShutterStyleType {
     /* 14 */ DOORSHUTTER_STYLE_GERUDO_TRAINING_GROUND,
     /* 15 */ DOORSHUTTER_STYLE_GANONS_CASTLE,
     /* 16 */ DOORSHUTTER_STYLE_ROYAL_FAMILYS_TOMB,
-    /* 17 */ DOORSHUTTER_STYLE_WOODFALL_TEMPLE
+    /* 17 */ DOORSHUTTER_STYLE_WOODFALL_TEMPLE,
+    /* 17 */ DOORSHUTTER_STYLE_STONE_TOWER_TEMPLE
 } DoorShutterStyleType;
 
 typedef struct DoorShutterStyleInfo {
@@ -241,6 +244,12 @@ static DoorShutterStyleInfo sStyleInfo[] = {
         DOORSHUTTER_GFX_WOODFALL_TEMPLE,
         DOORSHUTTER_GFX_WOODFALL_TEMPLE,
     },
+    /* DOORSHUTTER_STYLE_STONE_TOWER_TEMPLE */
+    {
+        OBJECT_IKANA_OBJ,
+        DOORSHUTTER_GFX_STONE_TOWER_TEMPLE,
+        DOORSHUTTER_GFX_STONE_TOWER_TEMPLE,
+    },
 };
 
 typedef struct DoorShutterGfxInfo {
@@ -282,6 +291,7 @@ static DoorShutterGfxInfo sGfxInfo[] = {
     { gGanonsCastleDoorDL, gDoorMetalBarsDL, 130, 12, 20, 15 },        // DOORSHUTTER_GFX_GANONS_CASTLE
     { object_ouke_haka_DL_0000C0, gDoorMetalBarsDL, 130, 12, 20, 15 }, // DOORSHUTTER_GFX_ROYAL_FAMILYS_TOMB
     { object_numa_obj_DL_007150, gDoorMetalBarsDL, 130, 12, 20, 15 },  // DOORSHUTTER_GFX_WOODFALL_TEMPLE
+    { object_ikana_obj_DL_014A40, gDoorMetalBarsDL, 130, 12, 20, 15 },  // DOORSHUTTER_GFX_STONE_TOWER_TEMPLE
 };
 
 static s8 sTypeStyles[] = {
@@ -294,7 +304,7 @@ static s8 sTypeStyles[] = {
     DOORSHUTTER_STYLE_GOHMA_BLOCK,   // SHUTTER_GOHMA_BLOCK
     DOORSHUTTER_STYLE_FROM_SCENE,    // SHUTTER_FRONT_SWITCH_BACK_CLEAR
     DOORSHUTTER_STYLE_PHANTOM_GANON, // SHUTTER_8
-    DOORSHUTTER_STYLE_FROM_SCENE,    // SHUTTER_9
+    DOORSHUTTER_STYLE_FROM_SCENE,    // SHUTTER_KEY_LOCKED_BACK_LOCKED
     DOORSHUTTER_STYLE_FROM_SCENE,    // SHUTTER_A
     DOORSHUTTER_STYLE_FROM_SCENE,    // SHUTTER_KEY_LOCKED
 };
@@ -332,6 +342,8 @@ static DoorShutterSceneInfo sSceneInfo[] = {
     { SCENE_GORON_MINES, DOORSHUTTER_STYLE_DODONGOS_CAVERN },
     { SCENE_WOODFALL_TEMPLE, DOORSHUTTER_STYLE_WOODFALL_TEMPLE },
     { SCENE_PURPLE_ICE_CAVERN, DOORSHUTTER_STYLE_ICE_CAVERN },
+    { SCENE_STONE_TOWER_TEMPLE, DOORSHUTTER_STYLE_STONE_TOWER_TEMPLE },
+    { SCENE_STONE_TOWER_TEMPLE_INV, DOORSHUTTER_STYLE_STONE_TOWER_TEMPLE },
     { -1, DOORSHUTTER_STYLE_GENERIC },
 };
 
@@ -343,7 +355,8 @@ typedef enum DoorShutterBossDoorTexIndex {
     /* 4 */ DOORSHUTTER_BOSSDOORTEX_GANON,
     /* 5 */ DOORSHUTTER_BOSSDOORTEX_FOREST,
     /* 6 */ DOORSHUTTER_BOSSDOORTEX_SPIRIT,
-    /* 7 */ DOORSHUTTER_BOSSDOORTEX_WOODFALL
+    /* 7 */ DOORSHUTTER_BOSSDOORTEX_WOODFALL,
+    /* 8 */ DOORSHUTTER_BOSSDOORTEX_STONE_TOWER
 } DoorShutterBossDoorTexIndex;
 
 typedef struct DoorShutterBossDoorInfo {
@@ -359,9 +372,10 @@ static DoorShutterBossDoorInfo sBossDoorInfo[] = {
     { SCENE_GANONS_TOWER, SCENE_GANONDORF_BOSS, DOORSHUTTER_BOSSDOORTEX_GANON },
     { SCENE_FOREST_TEMPLE, SCENE_FOREST_TEMPLE_BOSS, DOORSHUTTER_BOSSDOORTEX_FOREST },
     { SCENE_SPIRIT_TEMPLE, SCENE_SPIRIT_TEMPLE_BOSS, DOORSHUTTER_BOSSDOORTEX_SPIRIT },
-    { SCENE_WOODFALL_TEMPLE, SCENE_WOODFALL_TEMPLE_BOSS, DOORSHUTTER_BOSSDOORTEX_WOODFALL },
     { SCENE_ANCIENT_HOLLOW, SCENE_ANCIENT_HOLLOW, DOORSHUTTER_BOSSDOORTEX_FOREST },
     { SCENE_GORON_MINES, SCENE_GORON_MINES, DOORSHUTTER_BOSSDOORTEX_FIRE },
+    { SCENE_WOODFALL_TEMPLE, SCENE_WOODFALL_TEMPLE_BOSS, DOORSHUTTER_BOSSDOORTEX_WOODFALL },
+    { SCENE_STONE_TOWER_TEMPLE_INV, SCENE_STONE_TOWER_TEMPLE_BOSS, DOORSHUTTER_BOSSDOORTEX_STONE_TOWER },
     { -1, -1, DOORSHUTTER_BOSSDOORTEX_0 },
 };
 
@@ -379,11 +393,20 @@ static void* sBossDoorTextures[] = {
     gBossDoorForestTex,       // DOORSHUTTER_BOSSDOORTEX_FOREST
     gBossDoorSpiritTex,       // DOORSHUTTER_BOSSDOORTEX_SPIRIT
     gBossDoorWoodfallTex,     // DOORSHUTTER_BOSSDOORTEX_WOODFALL
+    gBossDoorStoneTowerTex,   // DOORSHUTTER_BOSSDOORTEX_STONE_TOWER
 };
 
 void DoorShutter_SetupAction(DoorShutter* this, DoorShutterActionFunc actionFunc) {
     this->actionFunc = actionFunc;
     this->actionTimer = 0;
+}
+
+static u8 DoorShutter_GetKeySwitchFlag(DoorShutter* this) {
+    u8 switchFlag = DOORSHUTTER_GET_SWITCH_FLAG(&this->dyna.actor);
+
+    if (this->styleType == DOORSHUTTER_STYLE_STONE_TOWER_TEMPLE && switchFlag >= 0x20)
+        return switchFlag += 0x20;
+    return switchFlag;
 }
 
 /**
@@ -398,6 +421,7 @@ s32 DoorShutter_SetupDoor(DoorShutter* this, PlayState* play) {
     TransitionActorEntry* transitionEntry = &play->transitionActors.list[GET_TRANSITION_ACTOR_INDEX(&this->dyna.actor)];
     s8 frontRoom = transitionEntry->sides[0].room;
     s32 doorType = this->doorType;
+    u8 barLockedSide = false;
     DoorShutterStyleInfo* styleInfo = &sStyleInfo[this->styleType];
 
     if (doorType != SHUTTER_KEY_LOCKED) {
@@ -412,11 +436,17 @@ s32 DoorShutter_SetupDoor(DoorShutter* this, PlayState* play) {
                 doorType = SHUTTER_FRONT_CLEAR;
             } else if (doorType == SHUTTER_BOSS) {
                 doorType = SHUTTER_BACK_LOCKED;
+            } else if (doorType == SHUTTER_KEY_LOCKED_BACK_LOCKED) {
+                doorType = SHUTTER_BACK_LOCKED;
+                barLockedSide = true;
+                this->unlockTimer = 0;
             } else {
                 doorType = SHUTTER;
             }
         }
     }
+    if (doorType == SHUTTER_KEY_LOCKED_BACK_LOCKED && !Flags_GetSwitch(play, DoorShutter_GetKeySwitchFlag(this)))
+        this->unlockTimer = 10;
     this->gfxType = (doorType == SHUTTER) ? styleInfo->gfxType1 : styleInfo->gfxType2;
 
     if (doorType == SHUTTER_FRONT_CLEAR) {
@@ -435,6 +465,8 @@ s32 DoorShutter_SetupDoor(DoorShutter* this, PlayState* play) {
             return false;
         }
     } else if (doorType == SHUTTER_BACK_LOCKED) {
+        if (barLockedSide || this->styleType == DOORSHUTTER_STYLE_STONE_TOWER_TEMPLE)
+            this->barsClosedAmount = 1.0f;
         DoorShutter_SetupAction(this, DoorShutter_Unopenable);
         return false;
     }
@@ -454,6 +486,11 @@ void DoorShutter_Init(Actor* thisx, PlayState* play2) {
     this->dyna.actor.home.pos.z = this->dyna.actor.shape.yOffset;
     DynaPolyActor_Init(&this->dyna, 0);
     this->doorType = DOORSHUTTER_GET_TYPE(&this->dyna.actor);
+
+    if (play->sceneId == SCENE_STONE_TOWER_TEMPLE || play->sceneId == SCENE_STONE_TOWER_TEMPLE_INV) {
+        this->dyna.actor.cullingVolumeScale = 400.0f;
+        this->dyna.actor.cullingVolumeDownward = 800.0f;
+    }
 
     styleType = sTypeStyles[this->doorType];
     if (styleType < 0) {
@@ -487,8 +524,8 @@ void DoorShutter_Init(Actor* thisx, PlayState* play2) {
     DoorShutter_SetupAction(this, DoorShutter_WaitForObject);
 
     this->styleType = styleType;
-    if (this->doorType == SHUTTER_KEY_LOCKED || this->doorType == SHUTTER_BOSS) {
-        if (!Flags_GetSwitch(play, DOORSHUTTER_GET_SWITCH_FLAG(&this->dyna.actor))) {
+    if (this->doorType == SHUTTER_KEY_LOCKED || this->doorType == SHUTTER_BOSS || this->doorType == SHUTTER_KEY_LOCKED_BACK_LOCKED) {
+        if (!Flags_GetSwitch(play, DoorShutter_GetKeySwitchFlag(this))) {
             this->unlockTimer = 10;
         }
         Actor_SetFocus(&this->dyna.actor, 60.0f);
@@ -636,7 +673,7 @@ void DoorShutter_Idle(DoorShutter* this, PlayState* play) {
         DoorShutter_SetupAction(this, DoorShutter_Open);
         this->dyna.actor.velocity.y = 0.0f;
         if (this->unlockTimer != 0) {
-            Flags_SetSwitch(play, DOORSHUTTER_GET_SWITCH_FLAG(&this->dyna.actor));
+            Flags_SetSwitch(play, DoorShutter_GetKeySwitchFlag(this));
             if (this->doorType != SHUTTER_BOSS) {
                 gSaveContext.save.info.inventory.dungeonKeys[gSaveContext.mapIndex] -= 1;
                 Actor_PlaySfx(&this->dyna.actor, NA_SE_EV_CHAIN_KEY_UNLOCK);

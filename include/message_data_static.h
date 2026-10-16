@@ -47,6 +47,13 @@ typedef struct MessageTableEntry {
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     extern const char _message_##textId##_jpn[];
 
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    extern const char _message_##textId##_nes[]; \
+    extern const char _message_##textId##_ger[]; \
+    extern const char _message_##textId##_fra[];
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    extern const char _message_##textId##_jpn[];
+
 #define DEFINE_MESSAGE_FFFC(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
 #elif OOT_NTSC
@@ -54,6 +61,11 @@ typedef struct MessageTableEntry {
     extern const char _message_##textId##_nes[];
 
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    extern const char _message_##textId##_jpn[];
+
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    extern const char _message_##textId##_nes[];
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     extern const char _message_##textId##_jpn[];
 
 #define DEFINE_MESSAGE_FFFC(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
@@ -65,6 +77,13 @@ typedef struct MessageTableEntry {
     extern const char _message_##textId##_fra[];
 
 #define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    /* Empty */
+
+#define DEFINE_MESSAGE_NES_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+    extern const char _message_##textId##_nes[]; \
+    extern const char _message_##textId##_ger[]; \
+    extern const char _message_##textId##_fra[];
+#define DEFINE_MESSAGE_JPN_EXT(baseId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
     /* Empty */
 
 #define DEFINE_MESSAGE_FFFC(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \

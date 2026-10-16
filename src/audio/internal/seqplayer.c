@@ -21,8 +21,6 @@
 #include "ultra64.h"
 #include "audio.h"
 
-static_assert(MML_VERSION == MML_VERSION_OOT, "This file implements the OoT version of the MML");
-
 #define PORTAMENTO_IS_SPECIAL(x) ((x).mode & 0x80)
 #define PORTAMENTO_MODE(x) ((x).mode & ~0x80)
 
@@ -364,6 +362,8 @@ s32 AudioSeq_SeqChannelSetLayer(SequenceChannel* channel, s32 layerIndex) {
     layer->bend = 1.0f;
     layer->velocitySquare2 = 0.0f;
     layer->instOrWave = 0xFF;
+    layer->surroundEffectIndex = 0x80;
+    layer->unk_0A = 0;
 
     return 0;
 }
@@ -837,6 +837,15 @@ s32 AudioSeq_SeqLayerProcessScriptStep2(SequenceLayer* layer) {
             case ASEQ_OP_LAYER_BENDFINE:
                 cmdArg8 = AudioSeq_ScriptReadU8(state);
                 layer->bend = gBendPitchTwoSemitonesFrequencies[(u8)(cmdArg8 + 0x80)];
+                break;
+
+            case ASEQ_OP_LAYER_F0:
+                cmdArg16 = AudioSeq_ScriptReadS16(state);
+                layer->unk_0A &= (u16)(cmdArg16 ^ 0xFFFF);
+                break;
+
+            case ASEQ_OP_LAYER_F1:
+                layer->surroundEffectIndex = AudioSeq_ScriptReadU8(state);
                 break;
 
             default:

@@ -18,7 +18,6 @@ typedef struct BgKin2Fence {
     /* 0x280 */ s8 masksHit;
     /* 0x281 */ s8 cooldownTimer;
     /* 0x282 */ s8 waitBeforeOpenTimer;
-    /* 0x283 */ s8 spiderHouseMaskOrder[6];
-} BgKin2Fence; // size = 0x28C
+} BgKin2Fence; // size = 0x284
 
 #endif

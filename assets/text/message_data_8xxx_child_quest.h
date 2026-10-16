@@ -3342,7 +3342,7 @@ DEFINE_MESSAGE(0x8400, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
 MSG(),
 MSG(
 "It's chilly here outside...\n"
-"I was send to be on guard duty to\n"
+"I was sent to be on guard duty to\n"
 "look for help."
 BOX_BREAK
 
@@ -3354,10 +3354,14 @@ BOX_BREAK
 "really could use a capable hero."
 BOX_BREAK
 
-"If you think you're up to the task...\n"
-"Let me open the door for you.\n"
-"We welcome any visitors after all,\n"
-"hero or not."
+"Although... I'm not sure a young kid\n"
+"like you should be here in times like\n"
+"these...."
+BOX_BREAK
+
+"If you wish to enter the shrine,\n"
+"show us you possess the strength\n"
+"of a Goron."
 ),
 MSG(),
 MSG()
@@ -3366,7 +3370,12 @@ MSG()
 DEFINE_MESSAGE(0x8401, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
 MSG(),
 MSG(
-"I opened the door for you.\n"
+"I see you managed to open the door.\n"
+"That's quite the slam you performed.\n"
+"Maybe you are indeed strong enough\n"
+"to survive in there..."
+BOX_BREAK
+
 "Welcome inside!\n"
 "Please visit the elder if you are\n"
 "interested in going into the mines."
@@ -3794,6 +3803,12 @@ BOX_BREAK
 COLOR(BLUE) "shieldsmith" COLOR(DEFAULT) " in the mines... We have\n"
 "another shipment ready of " COLOR(RED) "Gold Dust" COLOR(DEFAULT) "\n"
 "for the craftsmen in " COLOR(ADJUSTABLE) "Gerudo Valley" COLOR(DEFAULT) "."
+BOX_BREAK
+
+"Oh... If you\'re wondering about that\n"
+"ancient sealed door... I\'m afraid I\n"
+"have no idea how to open it. I heard\n"
+"only a mythical weapon could..."
 ),
 MSG(),
 MSG()
@@ -3802,25 +3817,31 @@ MSG()
 DEFINE_MESSAGE(0x841C, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
 MSG(),
 MSG(
-"Ahh... Very good. You're here."
-BOX_BREAK
+"Ahh... I had a feeling you would\n"
+"come here as well..."
+BOX_BREAK 
 
 "I had a vision... From a sage by\n"
 "the name of " COLOR(YELLOW) "Rauru" COLOR(DEFAULT) " who told me\n"
-"to let the " COLOR(ADJUSTABLE) "Hero of Time" COLOR(DEFAULT) " access\n"
+"that the " COLOR(ADJUSTABLE) "Hero of Destiny" COLOR(DEFAULT) " would enter\n"
 "the realm that lies beyond here."
-BOX_BREAK
+BOX_BREAK 
 
-"It has been sealed off by us Gorons\n"
-"ages ago. There's a dark evil beyond\n"
-"this door, the " COLOR(PURPLE) "Forsaken Kingom" COLOR(DEFAULT) ".\n"
-"We do not dare to venture beyond."
-BOX_BREAK
+"It has been sealed off long by our\n"
+"ages ago by our ancestors by behest\n"
+"of " COLOR(PURPLE) "Hyrule\'s Royal Family" COLOR(DEFAULT) ". Something\n"
+COLOR(RED) "very evil" COLOR(DEFAULT) " has taken root in there."
+BOX_BREAK 
 
-"But perhaps... You're the one to\n"
-"finally break this ancient curse.\n"
-"Step forth. The " COLOR(YELLOW) "Sage of Light" COLOR(DEFAULT) " is\n"
-"awaiting your arrival."
+"It has been so long ago that our\n"
+"generation has forgotten why it was\n"
+"sealed in the first place..."
+BOX_BREAK 
+
+"But recently I can sense the " COLOR(RED) "evil" COLOR(DEFAULT) "\n"
+"inside awakening... " COLOR(YELLOW) "The Sage of Light" COLOR(DEFAULT) "\n"
+"told me only the " COLOR(ADJUSTABLE) "true awakened\n"
+"Master Sword" COLOR(DEFAULT) " can open the door."
 ),
 MSG(),
 MSG()
@@ -3829,10 +3850,63 @@ MSG()
 DEFINE_MESSAGE(0x841D, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
 MSG(),
 MSG(
-"I opened the door for you now.\n"
+"I see you managed to open the door...\n"
 "Good luck in there, for whatever\n"
 "awaits you in there.\n"
 "I'll be going back to the shrine now."
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x841E, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+"I see you already managed to open\n"
+"the door..."
+BOX_BREAK
+
+"I had a vision... From a sage by\n"
+"the name of " COLOR(YELLOW) "Rauru" COLOR(DEFAULT) " who told me\n"
+"that the " COLOR(ADJUSTABLE) "Hero of Destiny" COLOR(DEFAULT) " would enter\n"
+"the realm that lies beyond here."
+BOX_BREAK 
+
+"It has been sealed off long by our\n"
+"ages ago by our ancestors by behest\n"
+"of " COLOR(PURPLE) "Hyrule\'s Royal Family" COLOR(DEFAULT) ". Something\n"
+COLOR(RED) "very evil" COLOR(DEFAULT) " has taken root in there."
+BOX_BREAK 
+
+"It has been so long ago that our\n"
+"generation has forgotten why it was\n"
+"sealed in the first place..."
+BOX_BREAK 
+
+"But recently I can sense the " COLOR(RED) "evil" COLOR(DEFAULT) "\n"
+"inside awakening... " COLOR(YELLOW) "The Sage of Light" COLOR(DEFAULT) "\n"
+"told me only the " COLOR(ADJUSTABLE) "true awakened\n"
+"Master Sword" COLOR(DEFAULT) " can open the door."
+BOX_BREAK
+
+"Good luck in there, for whatever\n"
+"awaits you in there.\n"
+"I'll be going back to the shrine now." 
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x841F, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_BOTTOM,
+MSG(),
+MSG(
+"So... Have you found out what lies\n"
+"beyond the ancient sealed door?"
+BOX_BREAK
+
+"No... You don\'t have to tell me.\n"
+"For I can already imagine what\'s\n"
+"beyond there..."
 ),
 MSG(),
 MSG()
@@ -3930,7 +4004,7 @@ MSG(),
 MSG(
 "Oh Elder... What should we do?\n"
 "We can't go on like this anymore.\n"
-"Why did it had to happen!"
+"Why did it have to happen!"
 ),
 MSG(),
 MSG()
@@ -4466,7 +4540,7 @@ DEFINE_MESSAGE(0x8520, TEXTBOX_TYPE_BLUE, TEXTBOX_POS_VARIABLE,
 MSG(),
 MSG(
 "Want to know a secret?\n"
-"Hit the " COLOR(BLUE) "Blue" COLOR(DEFAULT) " Mask first."
+"Hit the " ROYAL_VAULT_CODE(1) " Mask first."
 ),
 MSG(),
 MSG()
@@ -4476,7 +4550,7 @@ DEFINE_MESSAGE(0x8521, TEXTBOX_TYPE_BLUE, TEXTBOX_POS_VARIABLE,
 MSG(),
 MSG(
 "Want to know a secret?\n"
-"Hit the " COLOR(ADJUSTABLE) "Green" COLOR(DEFAULT) " Mask second."
+"Hit the " ROYAL_VAULT_CODE(2) " Mask second."
 ),
 MSG(),
 MSG()
@@ -4486,7 +4560,7 @@ DEFINE_MESSAGE(0x8522, TEXTBOX_TYPE_BLUE, TEXTBOX_POS_VARIABLE,
 MSG(),
 MSG(
 "Want to know a secret?\n"
-"Hit the " COLOR(RED) "Red" COLOR(DEFAULT) " Mask third."
+"Hit the " ROYAL_VAULT_CODE(3) " Mask third."
 ),
 MSG(),
 MSG()
@@ -4496,7 +4570,7 @@ DEFINE_MESSAGE(0x8523, TEXTBOX_TYPE_BLUE, TEXTBOX_POS_VARIABLE,
 MSG(),
 MSG(
 "Want to know a secret?\n"
-"Hit the " COLOR(YELLOW) "Yellow" COLOR(DEFAULT) " Mask fourth."
+"Hit the " ROYAL_VAULT_CODE(4) " Mask fourth."
 ),
 MSG(),
 MSG()
@@ -4506,7 +4580,7 @@ DEFINE_MESSAGE(0x8524, TEXTBOX_TYPE_BLUE, TEXTBOX_POS_VARIABLE,
 MSG(),
 MSG(
 "Want to know a secret?\n"
-"Hit the " COLOR(ADJUSTABLE) "Green" COLOR(DEFAULT) " Mask again fifth."
+"Hit the " ROYAL_VAULT_CODE(5) " Mask fifth."
 ),
 MSG(),
 MSG()
@@ -4516,7 +4590,7 @@ DEFINE_MESSAGE(0x8525, TEXTBOX_TYPE_BLUE, TEXTBOX_POS_VARIABLE,
 MSG(),
 MSG(
 "Want to know a secret?\n"
-"Hit the " COLOR(BLUE) "Blue" COLOR(DEFAULT) " Mask again last."
+"Hit the " ROYAL_VAULT_CODE(6) " Mask last."
 ),
 MSG(),
 MSG()
@@ -4529,6 +4603,249 @@ MSG(
 "There is a special relic locked away\n"
 "in this room that lets you control\n"
 "empty vessels."
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8530, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"To think I could be defeated...\n"
+"Although my rival, you were\n"
+"spectacular."
+BOX_BREAK
+
+"I shall take my bow by opening my\n"
+"heart and revealing my wisdom..." EVENT
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8531, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"If you shoot that which releases\n"
+"the sacred golden light into the\n"
+"blood-stained, " COLOR(RED) "red emblem " COLOR(DEFAULT) "outside\n"
+"the temple..."
+BOX_BREAK
+
+"it shall rearrange things, in which\n"
+"the earth is born in the heavens\n"
+"and the moon is born on the\n"
+"earth." EVENT
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8532, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"Do not forget these words...\n"
+"Die I shall, leaving no corpse." EVENT
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8533, TEXTBOX_TYPE_BLUE, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"That is the law of us Garo."
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8540, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+QUICKTEXT_ENABLE "Wait!" QUICKTEXT_DISABLE "\n"
+DELAY(10) "It is my loss!\n"
+"Sheathe your weapon..." EVENT
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8541, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"I commanded the Royal Army of\n"
+"what's now known as the Forsaken\n"
+"Kingdom atop the hill. I am called\n"
+"Skull Keeta." CONTINUE
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8542, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"Since being shamed by loss in a\n"
+"battle within my kingdom..."
+BOX_BREAK
+
+"I have waited here for one to\n"
+"come and awaken my soul." CONTINUE
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8543, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"Young swordsman who has\n"
+"awakened and deftly defeated\n"
+"me..."
+BOX_BREAK
+
+"I shall rely on your power to\n"
+"fulfill my request." CONTINUE
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8544, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"I ask you to release my soul, and\n"
+"to put an end of the curse that\n"
+"grips this very kingdom. An evil\n"
+"that suppresses all light."
+BOX_BREAK
+
+"There's something for you that rests\n"
+"in the fiercely burning flame... Which\n"
+"is surely you aid you against the\n"
+"curse plagueing this region."
+BOX_BREAK
+
+"If you meet any my men, who,\n"
+"even in death, remain loyal to me." CONTINUE
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8545, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"Tell them the war has ended...\n"
+"And put their minds at ease..."
+BOX_BREAK
+
+"I know some of them still dwell\n"
+"in the graves below here."
+BOX_BREAK
+
+"If you must disturb their graves\n"
+"with force, do so with care... They\n"
+"gave their lives for this kingdom."
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8546, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"Then I shall be able to drift\n"
+"quietly into sleep..." CONTINUE
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8547, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+QUICKTEXT_ENABLE "Captain, sir!" QUICKTEXT_DISABLE
+BOX_BREAK
+
+"May I take leave, sir?" CONTINUE
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8548, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+SFX(NA_SE_EN_KITA_PAUSE) "Yes, sir!"
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8549, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"If you could not even catch me,\n"
+"then that must be all the strength\n"
+"you have." EVENT
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8550, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"The melody that summons the\n"
+"gale of shadows rests here."
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8551, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"The fountain that holds the tears\n"
+"of fairies rests here."
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8552, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"A piece that heals the wounded\n"
+"soul rests here.\n"
+BOX_BREAK
+
+"When one who possesses eyes\n"
+"that can see the truth arrives,\n"
+"the piece far below shall awaken."
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8553, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"Ye who " COLOR(RED) "awaken" COLOR(DEFAULT) " me, battle me.\n"
+"Then shall I extinguish the furious\n"
+"flame."
+),
+MSG(),
+MSG()
+)
+
+DEFINE_MESSAGE(0x8554, TEXTBOX_TYPE_BLACK, TEXTBOX_POS_VARIABLE,
+MSG(),
+MSG(
+"The soul of a brave soldier from\n"
+"the Forsaken Kingdom rests here."
 ),
 MSG(),
 MSG()

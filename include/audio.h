@@ -525,7 +525,9 @@ typedef struct SequenceLayer {
     /* 0x50 */ SequenceChannel* channel;
     /* 0x54 */ SeqScriptState scriptState;
     /* 0x70 */ AudioListItem listItem;
-} SequenceLayer; // size = 0x80
+    /* 0x80 */ u8 surroundEffectIndex;
+    /* 0x82 */ u16 unk_0A;
+} SequenceLayer; // size = 0x84
 
 typedef struct NoteSynthesisBuffers {
     /* 0x000 */ s16 adpcmdecState[16];
@@ -1201,6 +1203,7 @@ void Audio_StopBgmAndFanfare(u16 fadeOutDuration);
 void func_800F6B3C(void);
 void func_800F6BDC(void);
 void Audio_PreNMI(void);
+void Audio_PlaySfx_AtPosWithVolumeTransition(Vec3f* pos, u16 sfxId, u16 duration);
 void Audio_SetNatureAmbienceChannelIO(u8 channelIdxRange, u8 ioPort, u8 ioData);
 void Audio_PlayNatureAmbienceSequence(u8 natureAmbienceId);
 void Audio_Init(void);

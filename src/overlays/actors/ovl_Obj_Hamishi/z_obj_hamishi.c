@@ -5,6 +5,7 @@
  */
 
 #include "z_obj_hamishi.h"
+#include "overlays/actors/ovl_Obj_Switch/z_obj_switch.h"
 
 #include "libc64/qrand.h"
 #include "array_count.h"
@@ -17,8 +18,9 @@
 #include "z_lib.h"
 #include "effect.h"
 #include "play_state.h"
+#include "save.h"
 
-#include "assets/objects/gameplay_field_keep/gameplay_field_keep.h"
+#include "assets/objects/gameplay_keep/gameplay_keep_extra.h"
 
 #define FLAGS 0
 
@@ -31,7 +33,7 @@ ActorProfile Obj_Hamishi_Profile = {
     /**/ ACTOR_OBJ_HAMISHI,
     /**/ ACTORCAT_PROP,
     /**/ FLAGS,
-    /**/ OBJECT_GAMEPLAY_FIELD_KEEP,
+    /**/ OBJECT_GAMEPLAY_KEEP,
     /**/ sizeof(ObjHamishi),
     /**/ ObjHamishi_Init,
     /**/ ObjHamishi_Destroy,
@@ -140,7 +142,7 @@ void ObjHamishi_Break(ObjHamishi* this, PlayState* play) {
         }
 
         EffectSsKakera_Spawn(play, &pos, &velocity, &this->actor.world.pos, gravity, phi_v0, 30, 5, 0, sEffectScales[i],
-                             3, 0, 70, 1, OBJECT_GAMEPLAY_FIELD_KEEP, gSilverRockFragmentsDL);
+                             3, 0, 70, 1, OBJECT_GAMEPLAY_KEEP, gSilverRockFragmentsDL);
     }
 
     func_80033480(play, &this->actor.world.pos, 140.0f, 6, 180, 90, 1);
@@ -162,9 +164,15 @@ void ObjHamishi_Init(Actor* thisx, PlayState* play) {
     ObjHamishi_InitCollision(&this->actor, play);
     CollisionCheck_SetInfo(&this->actor.colChkInfo, NULL, &sColChkInfoInit);
 
-    if (Flags_GetSwitch(play, PARAMS_GET_U(this->actor.params, 0, 6))) {
+    if (Flags_GetSwitch(play, PARAMS_GET_U(this->actor.params, 0, 6)) && ((this->actor.parent == NULL) || this->actor.parent->id != ACTOR_OBJ_SWITCH)) {
         Actor_Kill(&this->actor);
         return;
+    }
+
+    if (PARAMS_GET_U(this->actor.params, 14, 1)) {
+        Actor_SetScale(&this->actor, 0.24f);
+        this->collider.dim.radius = 30;
+        this->collider.dim.height = 42;
     }
 
     this->actor.shape.yOffset = 80.0f;
@@ -181,9 +189,12 @@ void ObjHamishi_Update(Actor* thisx, PlayState* play) {
     ObjHamishi* this = (ObjHamishi*)thisx;
     CollisionCheckContext* colChkCtx = &play->colChkCtx;
 
+    if (PARAMS_GET_U(this->actor.params, 14, 1) && this->actor.parent != NULL && this->actor.parent->id == ACTOR_OBJ_SWITCH)
+        this->actor.parent->freezeTimer = 40;
+
     ObjHamishi_Shake(this);
 
-    if ((this->collider.base.acFlags & AC_HIT) && (this->collider.elem.acHitElem->atDmgInfo.dmgFlags & DMG_HAMMER)) {
+    if ((this->collider.base.acFlags & AC_HIT) && (this->collider.elem.acHitElem->atDmgInfo.dmgFlags & (DMG_HAMMER | DMG_ARROW_BOMB))) {
         this->collider.base.acFlags &= ~AC_HIT;
         this->hitCount++;
         if (this->hitCount < 2) {
@@ -193,13 +204,15 @@ void ObjHamishi_Update(Actor* thisx, PlayState* play) {
         } else {
             ObjHamishi_Break(this, play);
             SfxSource_PlaySfxAtFixedWorldPos(play, &this->actor.world.pos, 40, NA_SE_EV_WALL_BROKEN);
-            Flags_SetSwitch(play, PARAMS_GET_U(this->actor.params, 0, 6));
+            if (this->actor.parent != NULL && this->actor.parent->id == ACTOR_OBJ_SWITCH)
+                this->actor.parent->params &= ~OBJSWITCH_FROZEN_FLAG;
+            else Flags_SetSwitch(play, PARAMS_GET_U(this->actor.params, 0, 6));
             Actor_Kill(&this->actor);
         }
     } else {
         this->collider.base.acFlags &= ~AC_HIT;
 
-        if (this->actor.xzDistToPlayer < 600.0f) {
+        if (this->actor.xzDistToPlayer < (IS_CHILD_QUEST ? 3000.0f : 600.0f)) {
             CollisionCheck_SetAC(play, colChkCtx, &this->collider.base);
             CollisionCheck_SetOC(play, colChkCtx, &this->collider.base);
         }

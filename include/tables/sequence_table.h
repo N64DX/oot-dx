@@ -133,24 +133,26 @@ DEFINE_SEQUENCE    (Sequence_109,       NA_BGM_CUTSCENE_EFFECTS, MEDIUM_CART, CA
 DEFINE_SEQUENCE    (Sequence_110,       NA_BGM_FIRE_TEMPLE_ALT,  MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // fire_temple_censored
 DEFINE_SEQUENCE    (Sequence_111,       NA_BGM_MINI_BOSS2,       MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_NO_AMBIENCE | SEQ_FLAG_RESTORE) // mini_boss2
 DEFINE_SEQUENCE    (Sequence_112,       NA_BGM_CAVERN,           MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME_PREV | SEQ_FLAG_ENEMY  ) // cavern
-DEFINE_SEQUENCE    (Sequence_113,       NA_BGM_SACRED_COVE,      MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME                        ) // sacred_cove
-DEFINE_SEQUENCE    (Sequence_114,       NA_BGM_TAL_TAL_HEIGHTS,  MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME                        ) // tal_tal_heights
+DEFINE_SEQUENCE    (Sequence_113,       NA_BGM_SACRED_COVE,      MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME | SEQ_FLAG_ENEMY       ) // sacred_cove
+DEFINE_SEQUENCE    (Sequence_114,       NA_BGM_TAL_TAL_HEIGHTS,  MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME | SEQ_FLAG_ENEMY       ) // tal_tal_heights
 DEFINE_SEQUENCE    (Sequence_115,       NA_BGM_DEEP_WOODS,       MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME | SEQ_FLAG_ENEMY       ) // deep_woods
-DEFINE_SEQUENCE    (Sequence_116,       NA_BGM_KOLIMA_FOREST,    MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME                        ) // kolima_forest
-DEFINE_SEQUENCE    (Sequence_117,       NA_BGM_KOLOKTOS,         MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME                        ) // koloktos
+DEFINE_SEQUENCE    (Sequence_116,       NA_BGM_KOLIMA_FOREST,    MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // kolima_forest
+DEFINE_SEQUENCE    (Sequence_117,       NA_BGM_KOLOKTOS,         MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_NO_AMBIENCE | SEQ_FLAG_RESTORE) // koloktos
 DEFINE_SEQUENCE    (Sequence_118,       NA_BGM_WOODFALL_TEMPLE,  MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // woodfall_temple
-DEFINE_SEQUENCE    (Sequence_119,       NA_BGM_BOSS2,            MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // boss2
+DEFINE_SEQUENCE    (Sequence_119,       NA_BGM_BOSS2,            MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_NO_AMBIENCE | SEQ_FLAG_RESTORE) // boss2
 DEFINE_SEQUENCE    (Sequence_120,       NA_BGM_SWAMP_REGION,     MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // swamp_region
-DEFINE_SEQUENCE    (Sequence_121,       NA_BGM_GANON_BATTLE,     MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // ganon_battle
+DEFINE_SEQUENCE    (Sequence_121,       NA_BGM_GANON_BATTLE,     MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_NO_AMBIENCE | SEQ_FLAG_RESTORE) // ganon_battle
 DEFINE_SEQUENCE    (Sequence_122,       NA_BGM_LAKE_HYLIA,       MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME | SEQ_FLAG_ENEMY       ) // lake_hylia
 DEFINE_SEQUENCE    (Sequence_123,       NA_BGM_TERMINA_FIELD,    MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // termina_field
-DEFINE_SEQUENCE    (Sequence_124,       NA_BGM_RED_ICE_CAVERN,   MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME | SEQ_FLAG_ENEMY       ) // red_ice_cavern
+DEFINE_SEQUENCE    (Sequence_124,       NA_BGM_RED_ICE_CAVERN,   MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // red_ice_cavern
 DEFINE_SEQUENCE    (Sequence_125,       NA_BGM_DAWNGROVE,        MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME | SEQ_FLAG_ENEMY       ) // dawngrove
 DEFINE_SEQUENCE    (Sequence_126,       NA_BGM_DAWNGROVE_VILLAGE,MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME                        ) // dawngrove_village
 DEFINE_SEQUENCE    (Sequence_127,       NA_BGM_DAWNGROVE_CAVE,   MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME | SEQ_FLAG_ENEMY       ) // dawngrove_cave
-DEFINE_SEQUENCE    (Sequence_128,       NA_BGM_IKANA_REGION,     MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // ikana_region
-DEFINE_SEQUENCE    (Sequence_129,       NA_BGM_STONE_TOWER,      MEDIUM_CART, CACHE_LOAD_TEMPORARY,  0                                      ) // stone_tower_temple
-DEFINE_SEQUENCE    (Sequence_130,       NA_BGM_INV_STONE_TOWER,  MEDIUM_CART, CACHE_LOAD_TEMPORARY,  0                                      ) // inv_stone_tower_temple
+DEFINE_SEQUENCE    (Sequence_128,       NA_BGM_IKANA_REGION,     MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME | SEQ_FLAG_ENEMY       ) // ikana_region
+DEFINE_SEQUENCE    (Sequence_129,       NA_BGM_STONE_TOWER,      MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // stone_tower_temple
+DEFINE_SEQUENCE    (Sequence_130,       NA_BGM_INV_STONE_TOWER,  MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // inv_stone_tower_temple
 DEFINE_SEQUENCE    (Sequence_131,       NA_BGM_DUNGEON_APPEAR,   MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_FANFARE                       ) // dungeon_appear
 DEFINE_SEQUENCE    (Sequence_132,       NA_BGM_ENEMY2,           MEDIUM_CART, CACHE_LOAD_TEMPORARY,  0                                      ) // enemy2
 DEFINE_SEQUENCE    (Sequence_133,       NA_BGM_FINAL_HOURS,      MEDIUM_CART, CACHE_LOAD_TEMPORARY,  0                                      ) // final_hours
+DEFINE_SEQUENCE    (Sequence_134,       NA_BGM_WOODFALL_CLEAR,   MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_FANFARE                       ) // woodfall_clear
+DEFINE_SEQUENCE    (Sequence_135,       NA_BGM_CHASE,            MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESTORE                       ) // chase

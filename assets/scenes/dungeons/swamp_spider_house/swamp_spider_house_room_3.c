@@ -37,7 +37,7 @@ ActorEntry swamp_spider_house_room_3ActorEntry_000068[] = {
     { ACTOR_EN_SW,        { -475, 110, -190 }, { 0, 0x8000, 0 }, 0x0000 },
     { ACTOR_EN_SW,        { -475, 200, -190 }, { 0, 0x8000, 0 }, 0x0000 },
     { ACTOR_EN_ZF,        { -820,   0, -800 }, { 0, 0x6000, 0 }, 0x00FE },
-    { ACTOR_OBJ_KIBAKO3,  { -876,   0, -210 }, { 0, 0x4000, 0 }, 0x0222 }, // Blue: 2 (Ancient Hollow & Forbidden Woods)
+    { ACTOR_OBJ_KIBAKO3,  { -876,   0, -210 }, { 0, 0x4000, 0 }, 0x0222 }, // Frog #2: Blue (Forbidden Woods)
     { ACTOR_OBJ_KIBAKO2,  { -876,   0, -509 }, { 0, 0x4000, 0 }, 0xFFFF },
     { ACTOR_OBJ_KIBAKO2,  { -870,   0, -876 }, { 0, 0,      0 }, 0xFFFF },
     { ACTOR_OBJ_KIBAKO2,  { -828,   0, -210 }, { 0, 0x4000, 0 }, 0xFFFF },
@@ -45,8 +45,8 @@ ActorEntry swamp_spider_house_room_3ActorEntry_000068[] = {
     { ACTOR_OBJ_KIBAKO2,  { -690,   0, -876 }, { 0, 0,      0 }, 0xFFFF },
     { ACTOR_OBJ_KIBAKO2,  { -876,   0, -270 }, { 0, 0x4000, 0 }, 0xFFFF },
     { ACTOR_OBJ_KIBAKO2,  { -750,   0, -876 }, { 0, 0,      0 }, 0xFFFF },
-    { ACTOR_OBJ_TSUBO,    { -871, 300, -872 }, { 0, 0,      0 }, 0x0001 },
-    { ACTOR_OBJ_TSUBO,    { -809, 300, -870 }, { 0, 0,      0 }, 0x0001 },
+    { ACTOR_OBJ_TSUBO,    { -871, 300, -872 }, { 0, 0,      0 }, 0x5C01 }, // Collect: 2E, Blue Rupee
+    { ACTOR_OBJ_TSUBO,    { -809, 300, -870 }, { 0, 0,      0 }, 0x5E01 }, // Collect: 2F, Blue Rupee
     { ACTOR_OBJ_SYOKUDAI, { -870, 300, -209 }, { 0, 0,      0 }, 0x243F },
     { ACTOR_OBJ_SYOKUDAI, { -450, 300, -870 }, { 0, 0,      0 }, 0x243F },
     { ACTOR_OBJ_BOMBIWA,  { -470,   0, -200 }, { 0, 0,      0 }, 0x000E },

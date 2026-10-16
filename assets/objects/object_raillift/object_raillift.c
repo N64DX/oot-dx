@@ -4,55 +4,55 @@
 #include "camera.h"
 #include "array_count.h"
 
-Vtx object_railliftVtx_000000[] = {
+static Vtx object_railliftVtx_000000[] = {
 #include "assets/objects/object_raillift/object_railliftVtx_000000.vtx.inc"
 };
 
-Vtx object_railliftVtx_001B70[] = {
+static Vtx object_railliftVtx_001B70[] = {
 #include "assets/objects/object_raillift/object_railliftVtx_001B70.vtx.inc"
 };
 
-Vtx object_railliftVtx_004900[] = {
+static Vtx object_railliftVtx_004900[] = {
 #include "assets/objects/object_raillift/object_railliftVtx_004900.vtx.inc"
 };
 
-Vtx object_railliftVtx_007030[] = {
+static Vtx object_railliftVtx_007030[] = {
 #include "assets/objects/object_raillift/object_railliftVtx_007030.vtx.inc"
 };
 
-u64 object_raillift_Tex_000370[] = {
+static u64 object_raillift_Tex_000370[] = {
 #include "assets/objects/object_raillift/tex_000370.rgba16.inc.c"
 };
 
-u64 object_raillift_Tex_000B70[] = {
+static u64 object_raillift_Tex_000B70[] = {
 #include "assets/objects/object_raillift/tex_000B70.rgba16.inc.c"
 };
 
-u64 object_raillift_Tex_001370[] = {
+static u64 object_raillift_Tex_001370[] = {
 #include "assets/objects/object_raillift/tex_001370.rgba16.inc.c"
 };
 
-u64 object_raillift_Tex_005030[] = {
+static u64 object_raillift_Tex_005030[] = {
 #include "assets/objects/object_raillift/tex_005030.rgba16.inc.c"
 };
 
-u64 object_raillift_Tex_005830[] = {
+static u64 object_raillift_Tex_005830[] = {
 #include "assets/objects/object_raillift/tex_005830.rgba16.inc.c"
 };
 
-u64 object_raillift_Tex_006030[] = {
+static u64 object_raillift_Tex_006030[] = {
 #include "assets/objects/object_raillift/tex_006030.rgba16.inc.c"
 };
 
-u64 object_raillift_Tex_006830[] = {
+static u64 object_raillift_Tex_006830[] = {
 #include "assets/objects/object_raillift/tex_006830.i4.inc.c"
 };
 
-u64 object_raillift_Tex_0072B0[] = {
+static u64 object_raillift_Tex_0072B0[] = {
 #include "assets/objects/object_raillift/tex_0072B0.rgba16.inc.c"
 };
 
-u64 object_raillift_Tex_007AB0[] = {
+static u64 object_raillift_Tex_007AB0[] = {
 #include "assets/objects/object_raillift/tex_007AB0.rgba16.inc.c"
 };
 
@@ -146,11 +146,11 @@ Gfx object_raillift_DL_0071B8[] = {
     gsSPEndDisplayList(),
 };
 
-BgCamInfo object_raillift_Colheader_0048D0CamDataList[] = {
+static BgCamInfo object_raillift_Colheader_0048D0CamDataList[] = {
     { CAM_SET_NONE, 0, NULL },
 };
 
-SurfaceType object_raillift_Colheader_0048D0SurfaceType[] = {
+static SurfaceType object_raillift_Colheader_0048D0SurfaceType[] = {
     {
         {
             SURFACETYPE0(
@@ -177,7 +177,7 @@ SurfaceType object_raillift_Colheader_0048D0SurfaceType[] = {
     },
 };
 
-CollisionPoly object_raillift_Colheader_0048D0Polygons[] = {
+static CollisionPoly object_raillift_Colheader_0048D0Polygons[] = {
     {0x0000, 0x2000, 0x0001, 0x0002, 0x0000, 0x0000, 0x8001, 0xFE0C},
     {0x0000, 0x2000, 0x0002, 0x0003, 0x0000, 0x0000, 0x8001, 0xFE0C},
     {0x0000, 0x2004, 0x0005, 0x0001, 0x7FFF, 0x0000, 0x0000, 0xFE0C},
@@ -192,7 +192,7 @@ CollisionPoly object_raillift_Colheader_0048D0Polygons[] = {
     {0x0000, 0x2002, 0x0005, 0x0007, 0x0000, 0x8001, 0x0000, 0xFF38},
 };
 
-Vec3s object_raillift_Colheader_0048D0Vertices[] = {
+static Vec3s object_raillift_Colheader_0048D0Vertices[] = {
     {    500,      0,   -500 },
     {    500,   -200,   -500 },
     {   -500,   -200,   -500 },
@@ -213,11 +213,11 @@ CollisionHeader object_raillift_Colheader_0048D0 = {
     0, NULL
 };
 
-BgCamInfo object_raillift_Colheader_004FF8CamDataList[] = {
+static BgCamInfo object_raillift_Colheader_004FF8CamDataList[] = {
     { CAM_SET_NONE, 0, NULL },
 };
 
-SurfaceType object_raillift_Colheader_004FF8SurfaceType[] = {
+static SurfaceType object_raillift_Colheader_004FF8SurfaceType[] = {
     {
         {
             SURFACETYPE0(
@@ -267,7 +267,7 @@ SurfaceType object_raillift_Colheader_004FF8SurfaceType[] = {
     },
 };
 
-CollisionPoly object_raillift_Colheader_004FF8Polygons[] = {
+static CollisionPoly object_raillift_Colheader_004FF8Polygons[] = {
     {0x0000, 0x0000, 0x0001, 0x0002, 0x8001, 0x0000, 0x0000, 0xFDA8},
     {0x0000, 0x0000, 0x0002, 0x0003, 0x8001, 0x0000, 0x0000, 0xFDA8},
     {0x0000, 0x0002, 0x0004, 0x0005, 0x0000, 0x0000, 0x7FFF, 0xFDA8},
@@ -294,7 +294,7 @@ CollisionPoly object_raillift_Colheader_004FF8Polygons[] = {
     {0x0001, 0x000D, 0x0009, 0x000B, 0x0000, 0x0000, 0x7FFF, 0xFDA8},
 };
 
-Vec3s object_raillift_Colheader_004FF8Vertices[] = {
+static Vec3s object_raillift_Colheader_004FF8Vertices[] = {
     {   -600,   -350,   -600 },
     {   -600,   -600,   -600 },
     {   -600,   -600,    600 },

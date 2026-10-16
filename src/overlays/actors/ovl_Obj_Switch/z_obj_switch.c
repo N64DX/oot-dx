@@ -80,6 +80,7 @@ static f32 sFocusHeights[] = {
     0,  // OBJSWITCH_TYPE_EYE
     30, // OBJSWITCH_TYPE_CRYSTAL
     30, // OBJSWITCH_TYPE_CRYSTAL_TARGETABLE
+    0,  // OBJSWITCH_TYPE_EYE_BOULDER
 };
 
 static ColliderTrisElementInit sRustyFloorTrisElementsInit[] = {
@@ -255,6 +256,8 @@ void ObjSwitch_InitTrisCollider(ObjSwitch* this, PlayState* play, ColliderTrisIn
 Actor* ObjSwitch_SpawnIce(ObjSwitch* this, PlayState* play) {
     Actor* thisx = &this->dyna.actor;
 
+    if (OBJSWITCH_TYPE(thisx) == OBJSWITCH_TYPE_EYE_BOULDER)
+        return (Flags_GetSwitch(play, OBJSWITCH_SWITCH_FLAG(&this->dyna.actor))) ? NULL : Actor_SpawnAsChild(&play->actorCtx, thisx, play, ACTOR_OBJ_HAMISHI, thisx->world.pos.x, thisx->world.pos.y - 20.0f, thisx->world.pos.z, 0, 0, 0, 1 << 14);
     return Actor_SpawnAsChild(&play->actorCtx, thisx, play, ACTOR_OBJ_ICE_POLY, thisx->world.pos.x, thisx->world.pos.y,
                               thisx->world.pos.z, thisx->world.rot.x, thisx->world.rot.y, thisx->world.rot.z,
                               OBJSWITCH_SWITCH_FLAG(&this->dyna.actor) << 8);
@@ -269,6 +272,11 @@ void ObjSwitch_SetOn(ObjSwitch* this, PlayState* play) {
     } else {
         subType = OBJSWITCH_SUBTYPE(&this->dyna.actor);
         Flags_SetSwitch(play, OBJSWITCH_SWITCH_FLAG(&this->dyna.actor));
+
+        if ((subType == OBJSWITCH_SUBTYPE_HOLD || subType == OBJSWITCH_SUBTYPE_HOLD_INVERTED) && (play->sceneId == SCENE_STONE_TOWER_TEMPLE || play->sceneId == SCENE_STONE_TOWER_TEMPLE_INV)) {
+            this->cooldownOn = false;
+            return;
+        }
 
         if (subType == OBJSWITCH_SUBTYPE_ONCE || subType == OBJSWITCH_SUBTYPE_SYNC) {
             OnePointCutscene_AttentionSetSfx(play, &this->dyna.actor, NA_SE_SY_CORRECT_CHIME);
@@ -300,15 +308,16 @@ void ObjSwitch_UpdateTwoTexScrollXY(ObjSwitch* this) {
     this->y2TexScroll = (this->y2TexScroll - 1) & 0x7F;
 }
 
-static u16 isStrongScenes[] = { SCENE_FOREST_TEMPLE, SCENE_FIRE_TEMPLE, SCENE_GORON_MINES, SCENE_ICE_CAVERN, SCENE_WATER_TEMPLE, SCENE_BOTTOM_OF_THE_WELL, SCENE_SHADOW_TEMPLE, SCENE_GERUDO_TRAINING_GROUND, SCENE_SPIRIT_TEMPLE, SCENE_INSIDE_GANONS_CASTLE };
+static u16 isStrongScene[] = { SCENE_FOREST_TEMPLE, SCENE_FIRE_TEMPLE, SCENE_WEBBED_SHRINE, SCENE_GORON_MINES, SCENE_ICE_CAVERN, SCENE_WATER_TEMPLE, SCENE_BOTTOM_OF_THE_WELL, SCENE_SHADOW_TEMPLE, SCENE_GERUDO_TRAINING_GROUND, SCENE_SPIRIT_TEMPLE, SCENE_INSIDE_GANONS_CASTLE, SCENE_WOODFALL_TEMPLE,
+                               SCENE_STONE_TOWER_TEMPLE, SCENE_STONE_TOWER_TEMPLE_INV };
 
 u8 ObjSwitch_IsStrong(PlayState* play) {
     u8 i;
 
     if (!IS_CHILD_QUEST)
         return false;
-    for (i=0; i<ARRAY_COUNT(isStrongScenes); i++)
-        if (isStrongScenes[i] == play->sceneId)
+    for (i=0; i<ARRAY_COUNT(isStrongScene); i++)
+        if (isStrongScene[i] == play->sceneId)
             return true;
     return false;
 }
@@ -333,8 +342,10 @@ void ObjSwitch_Init(Actor* thisx, PlayState* play) {
 
     if (type == OBJSWITCH_TYPE_FLOOR_RUSTY) {
         ObjSwitch_InitTrisCollider(this, play, &sRustyFloorTrisInit);
-    } else if (type == OBJSWITCH_TYPE_EYE) {
+    } else if (type == OBJSWITCH_TYPE_EYE || type == OBJSWITCH_TYPE_EYE_BOULDER) {
         ObjSwitch_InitTrisCollider(this, play, &sEyeTrisInit);
+        if (type == OBJSWITCH_TYPE_EYE_BOULDER)
+            this->dyna.actor.params |= OBJSWITCH_FROZEN_FLAG;
         if (this->isStrong) {
             this->tris.colliderElements[0].base.acDmgInfo.dmgFlags &= ~DMG_SLINGSHOT;
             this->tris.colliderElements[1].base.acDmgInfo.dmgFlags &= ~DMG_SLINGSHOT;
@@ -359,6 +370,7 @@ void ObjSwitch_Init(Actor* thisx, PlayState* play) {
 
     if (OBJSWITCH_FROZEN(&this->dyna.actor)) {
         ObjSwitch_EyeFrozenInit(this);
+        this->dyna.actor.freezeTimer = 40;
     } else if (type == OBJSWITCH_TYPE_FLOOR || type == OBJSWITCH_TYPE_FLOOR_RUSTY) {
         //! @bug This condition does not account for OBJSWITCH_SUBTYPE_HOLD_INVERTED which expects
         //! the relationship between the switch position and the switch flag to be inverted
@@ -367,7 +379,7 @@ void ObjSwitch_Init(Actor* thisx, PlayState* play) {
         } else {
             ObjSwitch_FloorUpInit(this);
         }
-    } else if (type == OBJSWITCH_TYPE_EYE) {
+    } else if (type == OBJSWITCH_TYPE_EYE || type == OBJSWITCH_TYPE_EYE_BOULDER) {
         if (isSwitchFlagSet) {
             ObjSwitch_EyeClosedInit(this);
         } else {
@@ -397,6 +409,7 @@ void ObjSwitch_Destroy(Actor* thisx, PlayState* play) {
     switch (OBJSWITCH_TYPE(&this->dyna.actor)) {
         case OBJSWITCH_TYPE_FLOOR_RUSTY:
         case OBJSWITCH_TYPE_EYE:
+        case OBJSWITCH_TYPE_EYE_BOULDER:
             Collider_DestroyTris(play, &this->tris.collider);
             break;
 
@@ -748,6 +761,7 @@ void ObjSwitch_Update(Actor* thisx, PlayState* play) {
             break;
 
         case OBJSWITCH_TYPE_EYE:
+        case OBJSWITCH_TYPE_EYE_BOULDER:
             this->prevColFlags = this->tris.collider.base.acFlags;
             this->tris.collider.base.acFlags &= ~AC_HIT;
             CollisionCheck_SetAC(play, &play->colChkCtx, &this->tris.collider.base);
@@ -864,6 +878,7 @@ static ObjSwitchDrawFunc sDrawFuncs[] = {
     ObjSwitch_DrawEye,        // OBJSWITCH_TYPE_EYE
     ObjSwitch_DrawCrystal,    // OBJSWITCH_TYPE_CRYSTAL
     ObjSwitch_DrawCrystal,    // OBJSWITCH_TYPE_CRYSTAL_TARGETABLE
+    ObjSwitch_DrawEye,        // OBJSWITCH_TYPE_EYE_BOULDER
 };
 
 void ObjSwitch_Draw(Actor* thisx, PlayState* play) {

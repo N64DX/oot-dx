@@ -160,7 +160,6 @@ u8 sPrevSeqMode = 0;
 f32 sAudioEnemyDist = 0.0f;
 s8 sAudioEnemyVol = 127;
 u16 sPrevMainBgmSeqId = NA_BGM_DISABLED;
-u16 sPrevMainBgmSeqIdFromFanfare = NA_BGM_DISABLED;
 
 #define SEQ_RESUME_POINT_NONE 0xC0
 u8 sSeqResumePoint = 0;
@@ -174,6 +173,11 @@ u8 sAudioBaseFilter2 = 0;
 u8 sAudioExtraFilter2 = 0;
 Vec3f* sSariaBgmPtr = NULL;
 f32 D_80130650 = 2000.0f;
+
+static f32* sSfxVolumeCur;
+static f32 sSfxVolumeTarget;
+static f32 sSfxVolumeRate;
+static u16 sSfxVolumeDuration = 0;
 
 #if DEBUG_FEATURES
 u8 sSeqModeInput = 0;
@@ -1240,6 +1244,7 @@ s32 sAudioUpdateTaskEnd;
 void PadMgr_RequestPadData(PadMgr* padMgr, Input* inputs, s32 gameRequest);
 
 void Audio_StepFreqLerp(FreqLerp* lerp);
+void Audio_UpdateSfxVolumeTransition(void);
 void Audio_UpdateSceneSequenceResumePoint(void);
 void Audio_PlayNatureAmbienceSequence(u8 natureAmbienceId);
 s32 Audio_SetGanonsTowerBgmVolume(u8 targetVol);
@@ -2349,6 +2354,7 @@ void Audio_Update(void) {
         Audio_UpdateRiverSoundVolumes();
         Audio_UpdateSceneSequenceResumePoint();
         Audio_UpdateFanfare();
+        Audio_UpdateSfxVolumeTransition();
         if (gAudioSpecId == 7) {
             Audio_ClearSariaBgm();
         }
@@ -3309,40 +3315,8 @@ void Audio_PlaySceneSequence(u16 seqId) {
     }
 }
 
-typedef struct {
-    u8 volume;
-    u16 seqId;
-} SeqWithVolume;
-
-static SeqWithVolume seqsWithVolume[] = {
-    0x7F, NA_BGM_SACRED_COVE,
-    0x6F, NA_BGM_TAL_TAL_HEIGHTS,
-    0x7F, NA_BGM_DEEP_WOODS,
-    0x5F, NA_BGM_KOLIMA_FOREST,
-    0x5F, NA_BGM_KOLOKTOS,
-    0x5F, NA_BGM_GANON_BATTLE,
-    0x7F, NA_BGM_LAKE_HYLIA,
-    0x7F, NA_BGM_RED_ICE_CAVERN,
-    0x7F, NA_BGM_DAWNGROVE_VILLAGE,
-    0x7F, NA_BGM_DAWNGROVE,
-    0x7F, NA_BGM_DAWNGROVE_CAVE
-};
-
 void Audio_UpdateSceneSequenceResumePoint(void) {
     u16 seqId = Audio_GetActiveSeqId(SEQ_PLAYER_BGM_MAIN);
-    u16 fanfareId = Audio_GetActiveSeqId(SEQ_PLAYER_FANFARE);
-    u8 i;
-
-    for (i=0; i<ARRAY_COUNT(seqsWithVolume); i++) {
-        if (seqId == NA_BGM_DISABLED && fanfareId == NA_BGM_DISABLED && sPrevMainBgmSeqIdFromFanfare == seqsWithVolume[i].seqId && sFanfareStartTimer == 0) {
-            Audio_PlaySceneSequence(sPrevMainBgmSeqIdFromFanfare);
-            sPrevMainBgmSeqIdFromFanfare = NA_BGM_DISABLED;
-            break;
-        } else if (seqId == seqsWithVolume[i].seqId && gActiveSeqs[SEQ_PLAYER_BGM_MAIN].volScales[VOL_SCALE_INDEX_BGM_MAIN] > seqsWithVolume[i].volume) {
-            Audio_SetVolumeScale(SEQ_PLAYER_BGM_MAIN, VOL_SCALE_INDEX_BGM_MAIN, seqsWithVolume[i].volume, 0);
-            break;
-        }
-    }
 
     if ((seqId != NA_BGM_DISABLED) && (sSeqFlags[seqId & 0xFF & 0xFF] & SEQ_FLAG_RESUME)) {
         if (sSeqResumePoint != SEQ_RESUME_POINT_NONE) {
@@ -3494,7 +3468,6 @@ void Audio_PlayFanfare(u16 seqId) {
     u8* requestedFontId;
 
     curSeqId = Audio_GetActiveSeqId(SEQ_PLAYER_FANFARE);
-    sPrevMainBgmSeqIdFromFanfare = Audio_GetActiveSeqId(SEQ_PLAYER_BGM_MAIN);
 
     curFontId = AudioThread_GetFontsForSequence(curSeqId & 0xFF, &outNumFonts);
     requestedFontId = AudioThread_GetFontsForSequence(seqId & 0xFF, &outNumFonts);
@@ -4008,6 +3981,27 @@ void func_800F6C34(void) {
 #if !(OOT_VERSION < NTSC_1_1 || !PLATFORM_N64)
     sPrevAmbienceSeqId = NA_BGM_DISABLED;
 #endif
+}
+
+void Audio_SetSfxVolumeTransition(f32* volume, f32 volumeTarget, u16 duration) {
+    sSfxVolumeCur = volume;
+    sSfxVolumeTarget = volumeTarget;
+    sSfxVolumeDuration = duration;
+    sSfxVolumeRate = (*sSfxVolumeCur - sSfxVolumeTarget) / sSfxVolumeDuration;
+}
+
+void Audio_UpdateSfxVolumeTransition(void) {
+    if (sSfxVolumeDuration != 0) {
+        sSfxVolumeDuration--;
+        if (sSfxVolumeDuration == 0)
+            *sSfxVolumeCur = sSfxVolumeTarget;
+        else *sSfxVolumeCur -= sSfxVolumeRate;
+    }
+}
+
+void Audio_PlaySfx_AtPosWithVolumeTransition(Vec3f* pos, u16 sfxId, u16 duration) {
+    func_800F4578(pos, sfxId, 0.0f);
+    Audio_SetSfxVolumeTransition(&D_8016B7E0, 1.0f, duration);
 }
 
 void Audio_SetNatureAmbienceChannelIO(u8 channelIdxRange, u8 ioPort, u8 ioData) {

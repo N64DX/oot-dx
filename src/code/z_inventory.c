@@ -172,14 +172,17 @@ void* gItemIcons[] = {
     gItemIconCaneOfByrnaTex,       // ITEM_CANE_OF_BYRNA
     gItemIconCaneOfSomariaTex,     // ITEM_CANE_OF_SOMARIA
     gItemIconBottlePotionShieldTex, // ITEM_BOTTLE_POTION_SHIELD
-    gItemIconShieldWoodenTex,      // ITEM_SHIELD_WOODEN
-    gItemIconShieldMetalTex,       // ITEM_SHIELD_METAL
+    gItemIconArrowSilverTex,       // ITEM_ARROW_SILVER
+    gItemIconBowSilverTex,         // ITEM_BOW_SILVER
     gItemIconBrokenGiantsKnifeTex, // ITEM_GIANTS_KNIFE
     gItemIconAdultsWalletTex,      // ITEM_ADULTS_WALLET
     gItemIconGiantsWalletTex,      // ITEM_GIANTS_WALLET
     gItemIconDekuSeedsTex,         // ITEM_DEKU_SEEDS
     gItemIconFishingPoleTex,       // ITEM_FISHING_POLE
     gItemIconSwordHerosTex,        // ITEM_SWORD_HEROS
+    gItemIconShieldWoodenTex,      // ITEM_SHIELD_WOODEN
+    gItemIconShieldSacredTex,      // ITEM_SHIELD_SACRED
+    gItemIconShieldMetalTex,       // ITEM_SHIELD_METAL
     gItemIconBulletBag30Tex,       // ITEM_BULLET_BAG_30
     gItemIconBulletBag40Tex,       // ITEM_BULLET_BAG_40
     gItemIconBulletBag50Tex,       // ITEM_BULLET_BAG_50
@@ -335,6 +338,7 @@ u8 gItemSlots[] = {
     SLOT_QUEST,         // ITEM_CANE_OF_BYRNA
     SLOT_QUEST,         // ITEM_CANE_OF_SOMARIA
     SLOT_BOTTLE_1,      // ITEM_BOTTLE_POTION_SHIELD
+    SLOT_ARROW_SILVER,  // ITEM_ARROW_SILVER
 };
 
 void Inventory_ChangeEquipment(s16 equipment, u16 value) {

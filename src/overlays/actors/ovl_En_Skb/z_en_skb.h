@@ -8,6 +8,11 @@ struct EnSkb;
 
 typedef void (*EnSkbActionFunc)(struct EnSkb*, struct PlayState*);
 
+typedef enum {
+    /* -1 */ ENSKB_PARAM_KEETA = -1,
+    /* 0 */ ENSKB_PARAM_0
+} EnSkbParam;
+
 typedef struct EnSkb {
     /* 0x0000 */ Actor actor;
     /* 0x014C */ SkelAnime skelAnime;
@@ -24,6 +29,7 @@ typedef struct EnSkb {
     /* 0x028C */ BodyBreak bodyBreak;
     /* 0x02A4 */ ColliderJntSph collider;
     /* 0x02C4 */ ColliderJntSphElement colliderElements[2];
-} EnSkb; // size = 0x0348
+    /* 0x0348 */ u8 spawnedByKeeta;
+} EnSkb; // size = 0x034C
 
 #endif

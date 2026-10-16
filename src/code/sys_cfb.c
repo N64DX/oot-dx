@@ -20,14 +20,15 @@ void SysCfb_Init(s32 n64dd) {
     if (osMemSize >= 0x800000) {
         PRINTF(T("８Ｍバイト以上のメモリが搭載されています\n", "8MB or more memory is installed\n"));
         sSysCfbEnd = 0x80800000;
+        screenSize = SCREEN_WIDTH_MAX * SCREEN_HEIGHT;
     } else if (osMemSize >= 0x400000) {
         PRINTF("RAM4M mode\n");
         sSysCfbEnd = 0x80400000;
+        screenSize = SCREEN_WIDTH_INIT * SCREEN_HEIGHT;
     } else {
         LogUtils_HungupThread("../sys_cfb.c", LN4(305, 308, 322, 341, 354));
     }
 
-    screenSize = SCREEN_WIDTH_MAX * SCREEN_HEIGHT;
     sSysCfbEnd &= ~0x3F;
 
     if (1) {}

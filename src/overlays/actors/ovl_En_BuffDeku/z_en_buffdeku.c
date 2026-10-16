@@ -209,7 +209,7 @@ void EnBuffDeku_Init(Actor* thisx, PlayState* play) {
     this->actor.naviEnemyId = isHyper ? NAVI_ENEMY_KING_DEKU : NAVI_ENEMY_BUFF_SCRUB;
 
     if ((this->actor.params & 0x20))
-         this->switchFlag = this->actor.params & 0x1F;
+         this->switchFlag = this->actor.params & 0x7F;
     else this->switchFlag = 0xFF;
 
 	ActorShape_Init(&thisx->shape, 0.0f, ActorShadow_DrawCircle, 40.0f);
@@ -236,7 +236,6 @@ void EnBuffDeku_Init(Actor* thisx, PlayState* play) {
         this->actor.colChkInfo.health = 5;
         Actor_SetScale(thisx, 0.02f);
         this->actor.flags |= ACTOR_FLAG_DRAW_CULLING_DISABLED;
-        Flags_SetSwitch(play, 0x10);
     }
 }
 
@@ -315,8 +314,8 @@ void EnBuffDeku_Update(Actor* thisx, PlayState* play) {
     if (isHyper) {
         u8 i;
 
-        if (spawnedAssists[0] == NULL && spawnedAssists[1] == NULL && spawnedAssists[2] == NULL && !Flags_GetSwitch(play, 0x10))
-            Flags_SetSwitch(play, 0x10);
+        if (spawnedAssists[0] == NULL && spawnedAssists[1] == NULL && spawnedAssists[2] == NULL && !Flags_GetSwitch(play, this->switchFlag) && this->actionFunc != EnBuffDeku_WaitGetOutGround && this->actionFunc != EnBuffDeku_GetOutGround)
+            Flags_SetSwitch(play, 0x3E);
 
         for (i=0; i<ARRAY_COUNT(spawnedAssists); i++)
             if (spawnedAssists[i] != NULL && spawnedAssists[i]->update == NULL)
@@ -616,7 +615,7 @@ void EnBuffDeku_SetupDeath(EnBuffDeku* this, PlayState* play) {
         Play_SetCameraAtEye(play, this->subCamId, &cameraAt, &eye);
         this->actor.world.rot.y = this->actor.shape.rot.y = 0;
         player->actor.world.rot.y = player->actor.shape.rot.y = 0x8000;
-        player->actor.world.pos.x = player->actor.world.pos.y = this->actor.world.pos.x = this->actor.world.pos.y = this->actor.world.pos.z = 0;;
+        player->actor.world.pos.x = player->actor.world.pos.y = this->actor.world.pos.x = this->actor.world.pos.y = this->actor.world.pos.z = 0;
         player->actor.world.pos.z = 100;
         Player_SetCsAction(play, &this->actor, PLAYER_CSACTION_5);
         Interface_ChangeHudVisibilityMode(HUD_VISIBILITY_NOTHING_ALT);
@@ -681,7 +680,7 @@ void EnBuffDeku_Panic(EnBuffDeku* this, PlayState* play) {
             Actor_PlaySfx(&this->actor, NA_SE_EN_NUTS_DAMAGE);
             if (isHyper) {
                 u8 i;
-                Flags_UnsetSwitch(play, 0x10);
+                Flags_UnsetSwitch(play, this->switchFlag);
                 GET_PLAYER(play)->unk_860 = 0;
 
                 for (i=0; i<ARRAY_COUNT(spawnedAssists); i++)
