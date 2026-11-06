@@ -5076,7 +5076,7 @@ f32 Actor_SetDefensePerScene(u16 sceneId, f32 baseDefense) {
 }
 
 void Actor_RestoreShieldDurability(s32 dmgFlags) {
-    if (SHIELD_DURABILITY && (dmgFlags & (DMG_SLASH_KOKIRI | DMG_SPIN_KOKIRI | DMG_JUMP_KOKIRI) && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SWORD, EQUIP_INV_SWORD_KOKIRI) && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_HEROS))) {
+    if (HAS_SHIELD_DURABILITY && (dmgFlags & (DMG_SLASH_KOKIRI | DMG_SPIN_KOKIRI | DMG_JUMP_KOKIRI) && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SWORD, EQUIP_INV_SWORD_KOKIRI) && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_HEROS))) {
         u8 shield = CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD);
         if (shield != PLAYER_SHIELD_NONE) {
             ShieldDurability* sh = &gSaveContext.save.info.shields[shield - 1];

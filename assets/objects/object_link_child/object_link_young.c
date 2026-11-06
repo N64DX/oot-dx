@@ -162,11 +162,11 @@ Vtx ocarina_of_time_vtx[] = {
 };
 
 static Vtx slingshot_vtx[] = {
-#include "assets/objects/object_link_child/other/slingshot.vtx.inc"
+#include "assets/objects/object_link_child/gLinkChildRightHandHoldingSlingshotNearVtx.inc.c"
 };
 
 static Vtx slingshot_stretched_vtx[] = {
-#include "assets/objects/object_link_child/other/slingshot_stretched.vtx.inc"
+#include "assets/objects/object_link_child/gLinkChildRightArmStretchedSlingshotVtx.inc.c"
 };
 
 static Vtx bottle_vtx[] = {
@@ -758,7 +758,7 @@ Gfx gLinkYoungRightHandHoldingSlingshotNearDL[] = {
     gsSPClearGeometryMode(G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
     gsSPSetGeometryMode(G_FOG | G_LIGHTING),
     gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
-    gsSPVertex(&slingshot_vtx, 32, 0),
+    gsSPVertex(slingshot_vtx, 32, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 4, 5, 0),
     gsSP2Triangles(6, 7, 8, 0, 8, 7, 9, 0),
     gsSP2Triangles(10, 11, 12, 0, 11, 10, 13, 0),
@@ -933,10 +933,11 @@ Gfx gLinkYoungRightArmStretchedSlingshotDL[] = {
     gsDPLoadTextureBlock(gLinkYoungSlingshotTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 16, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_CLAMP, 4, 5, G_TX_NOLOD, G_TX_NOLOD),
     gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, 1, COMBINED, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED),
     gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
-    gsSPClearGeometryMode(G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
+    gsSPClearGeometryMode(G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR | G_CULL_BOTH),
     gsSPSetGeometryMode(G_FOG | G_LIGHTING),
+    gsSPDisplayList(0x0C000000),
     gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
-    gsSPVertex(&slingshot_stretched_vtx, 30, 0),
+    gsSPVertex(slingshot_stretched_vtx, 30, 0),
     gsSP2Triangles(0, 1, 2, 0, 0, 3, 1, 0),
     gsSP2Triangles(4, 3, 0, 0, 4, 5, 3, 0),
     gsSP2Triangles(6, 2, 1, 0, 7, 2, 6, 0),
@@ -1476,12 +1477,17 @@ Gfx gLinkYoungTorsoNearDL[] = {
     gsSPEndDisplayList(),
 };
 
+static Vtx gLinkHeadCullVtx[] = {
+    VTX(1370, -891, 87, 0, 0, 0, 0, 0, 0),
+};
+
 Gfx gLinkYoungHeadNearDL[] = {
     gsSPMatrix(0x0D000440, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW),
     gsSPTexture(0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
+    gsSPVertex(gLinkHeadCullVtx, 1, 0),
+    gsSPCullDisplayList(0, 1),
     gsSPVertex(&object_link_youngVtx_007900[338], 7, 0),
-    gsSPCullDisplayList(0, 7),
     gsSPMatrix(0x0D0001C0, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW),
     gsDPPipeSync(),
     gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, TEXEL0, PRIMITIVE, 0, COMBINED, 0, 0, 0, 0, COMBINED),
@@ -1655,6 +1661,7 @@ Gfx gLinkYoungRightShoulderNearDL[] = {
     gsSPMatrix(0x0D000440, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW),
     gsSPTexture(0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON),
     gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
+    gsSPDisplayList(0x0C000000),
     gsSPVertex(&object_link_youngVtx_007900[745], 6, 0),
     gsSPMatrix(0x0D000340, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW),
     gsDPPipeSync(),

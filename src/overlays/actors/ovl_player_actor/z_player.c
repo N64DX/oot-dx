@@ -2887,7 +2887,7 @@ void Player_ChangeShield(Player* this, PlayState* play, s32 button) {
 
         if ( (equipment->requiredAge != gSaveContext.save.linkAge && equipment->requiredAge <= LINK_AGE_CHILD) && !IS_CHILD_QUEST_AS_CHILD)
             continue;
-        if (SHIELD_DURABILITY && equipment->itemId == PLAYER_SHIELD_MIRROR && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_MIRROR_BROKEN))
+        if (HAS_SHIELD_DURABILITY && equipment->itemId == PLAYER_SHIELD_MIRROR && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_MIRROR_BROKEN))
             continue;
 
         if (CHECK_OWNED_EQUIP(EQUIP_TYPE_SHIELD, equipment->equipId)) {
@@ -5644,7 +5644,7 @@ void Player_CheckShieldDurability(Player* this, PlayState* play) {
         ShieldDurability* shield = &gSaveContext.save.info.shields[this->currentShield - 1];
         shieldDamageTimer = SECONDS(0.5);
 
-        if (Player_PerfectTime > 0 && (SHIELD_DURABILITY || CHECK_UPGRADE_ITEM(UPGRADE_PERFECT_BLOCK))) {
+        if (Player_PerfectTime > 0 && (HAS_SHIELD_DURABILITY || CHECK_UPGRADE_ITEM(UPGRADE_PERFECT_BLOCK))) {
             Player_PlaySfx(this, NA_SE_IT_EXPLOSION_LIGHT);
             if (CHECK_UPGRADE_ITEM(UPGRADE_PERFECT_BLOCK))
                 R_PERFECT_BLOCK_BOOST_TIMER = SECONDS(3);
@@ -5652,7 +5652,7 @@ void Player_CheckShieldDurability(Player* this, PlayState* play) {
             return;
         }
 
-        if (SHIELD_DURABILITY || (this->shieldDamage > 0x10 && this->currentShield == PLAYER_SHIELD_DEKU && IS_CHILD_QUEST) ) {
+        if (HAS_SHIELD_DURABILITY || (this->shieldDamage > 0x10 && this->currentShield == PLAYER_SHIELD_DEKU && IS_CHILD_QUEST) ) {
             this->shieldDamage = CLAMP_MAX(this->shieldDamage, 0x30);
             shield->durability -= CLAMP_MAX(this->shieldDamage, shield->durability);
             
@@ -13344,8 +13344,8 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
     DECR(beamCooldown);
     DECR(R_PERFECT_BLOCK_BOOST_TIMER);
     DECR(shieldDamageTimer);
-    
-    if (SHIELD_DURABILITY) {
+
+    if (HAS_SHIELD_DURABILITY) {
         // Restore Mirror Shield
         if (!(this->stateFlags1 & (PLAYER_STATE1_DEAD | PLAYER_STATE1_29)) && Message_GetState(&play->msgCtx) == TEXT_STATE_NONE) {
             if ( (gSaveContext.save.info.shields[EQUIP_INV_SHIELD_MIRROR].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_MIRROR) && this->currentShield == PLAYER_SHIELD_MIRROR) || CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_MIRROR_BROKEN)) {
@@ -14051,7 +14051,6 @@ void Player_DrawGameplay(PlayState* play, Player* this, s32 lod, Gfx* cullDList,
 void Player_Draw(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
     Player* this = (Player*)thisx;
-    u8 unmirror = false;
 
     OPEN_DISPS(play->state.gfxCtx, "../z_player.c", 19346);
 
@@ -14114,14 +14113,7 @@ void Player_Draw(Actor* thisx, PlayState* play2) {
         gSPClearGeometryMode(POLY_OPA_DISP++, G_CULL_BOTH);
         gSPClearGeometryMode(POLY_XLU_DISP++, G_CULL_BOTH);
 
-        if ( (Play_GetCamera(play, CAM_ID_MAIN)->mode == CAM_MODE_AIM_ADULT || Play_GetCamera(play, CAM_ID_MAIN)->mode == CAM_MODE_Z_AIM_MIRROR) && this->rideActor != NULL)
-            unmirror = true;
-        else if ( (Play_GetCamera(play, CAM_ID_MAIN)->mode == CAM_MODE_AIM_CHILD) || play->shootingGalleryStatus > 0)
-            unmirror = true;
-        else if (gSaveContext.sceneLayer >= 4 && gSaveContext.sceneLayer <= 5 && play->sceneId == SCENE_HYRULE_FIELD)
-            unmirror = true;
-
-        if (R_ENABLE_MIRROR != 1 || unmirror)
+        if (R_ENABLE_MIRROR != 1)
             Player_DrawGameplay(play, this, lod, gCullBackDList, overrideLimbDraw);
         else {
             Matrix_Scale(-1.0f, 1.0f, 1.0f, MTXMODE_APPLY);
@@ -15185,8 +15177,11 @@ void Player_Action_8084CC98(Player* this, PlayState* play) {
                 this->unk_6AD = 0;
                 this->stateFlags1 &= ~PLAYER_STATE1_20;
             } else {
-                this->upperLimbRot.y = func_8084ABD8(play, this, true, -5000) - this->actor.shape.rot.y;
-                this->upperLimbRot.y += 5000;
+                s16 yawOffset = func_8084ABD8(play, this, true, -5000) - this->actor.shape.rot.y - 5000;
+
+                if (R_ENABLE_MIRROR == 1 && (func_8002DD78(this) || func_808334B4(this)))
+                    yawOffset = -yawOffset;
+                this->upperLimbRot.y = yawOffset + 10000;
                 this->upperLimbYawSecondary = -5000;
             }
             return;
@@ -15199,15 +15194,16 @@ void Player_Action_8084CC98(Player* this, PlayState* play) {
                     this->upperLimbRot.y = func_8083DB98(this, true) - this->actor.shape.rot.y;
                     this->upperLimbRot.y = CLAMP(this->upperLimbRot.y, -0x4AAA, 0x4AAA);
                     this->actor.focus.rot.y = this->actor.shape.rot.y + this->upperLimbRot.y;
-                    this->upperLimbRot.y += 5000;
+                    this->upperLimbRot.y = (R_ENABLE_MIRROR == 1 ? -this->upperLimbRot.y : this->upperLimbRot.y) + 5000;
                     this->unk_6AE_rotFlags |= UNK6AE_ROT_UPPER_Y;
                 } else {
                     func_8083DB98(this, false);
                 }
             } else {
                 if (func_8002DD78(this)) {
-                    this->upperLimbRot.y = func_8084ABD8(play, this, true, -5000) - this->actor.shape.rot.y;
-                    this->upperLimbRot.y += 5000;
+                    s16 yawOffset = func_8084ABD8(play, this, true, -5000) - this->actor.shape.rot.y - 5000;
+
+                    this->upperLimbRot.y = (R_ENABLE_MIRROR == 1 ? -yawOffset : yawOffset) + 10000;
                     this->upperLimbYawSecondary = -5000;
                 }
             }

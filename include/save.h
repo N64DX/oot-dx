@@ -578,6 +578,7 @@ typedef enum LinkAge {
 #define QUEST_MAX           BOSS_RUSH
 #define QUEST_MODE          gSaveContext.save.info.questMode
 
+#define HAS_SHIELD_DURABILITY   ((SHIELD_DURABILITY || IS_CHILD_QUEST))
 #define USE_TITLE_CARDS(play)   (((TITLE_CARDS    || play->sceneId > SCENE_OUTSIDE_GANONS_CASTLE || (R_QUEST_MODE >= CHILD_QUEST && R_QUEST_MODE <= CHILD_URA_QUEST)) && !PLATFORM_IQUE))
 #define USE_PAUSE_INFO          ((USE_MM_PAUSE_INFO || IS_CHILD_QUEST))
 

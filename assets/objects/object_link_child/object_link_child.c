@@ -516,7 +516,11 @@ Gfx gLinkChildTorsoNearDL[70] = {
 #include "assets/objects/object_link_child/gLinkChildTorsoNearDL.inc.c"
 };
 
-Gfx gLinkChildHeadNearDL[203] = {
+static Vtx gLinkHeadCullVtx[] = {
+    VTX(1369, -891, 386, 0, 0, 0, 0, 0, 0),
+};
+
+Gfx gLinkChildHeadNearDL[204] = {
 #include "assets/objects/object_link_child/gLinkChildHeadNearDL.inc.c"
 };
 
@@ -2175,7 +2179,7 @@ Gfx gLinkChildWoodenShieldDL[] = {
     gsDPLoadTextureBlock(gWoodenShieldFrontTex, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 64, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 6, G_TX_NOLOD, G_TX_NOLOD),
     gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, TEXEL0, COMBINED, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED),
     gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
-    gsSPClearGeometryMode(G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
+    gsSPClearGeometryMode(G_CULL_BOTH | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
     gsSPSetGeometryMode(G_LIGHTING),
     gsSPDisplayList(0x0C000000),
     gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
@@ -2270,8 +2274,8 @@ Gfx gLinkChildMetalShieldDL[] = {
     gsDPLoadTLUT_pal256(gMetalShieldFrontLeftTLUT),
     gsDPSetCombineLERP(TEXEL0, 0, SHADE, 0, 0, 0, 0, 1, COMBINED, 0, PRIMITIVE, 0, 0, 0, 0, COMBINED),
     gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
-    gsSPClearGeometryMode(G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
-    gsSPSetGeometryMode(G_CULL_BACK | G_FOG | G_LIGHTING | G_CLIPPING),
+    gsSPClearGeometryMode(G_CULL_BOTH | G_LIGHTING | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR),
+    gsSPSetGeometryMode(G_FOG | G_LIGHTING | G_CLIPPING),
     gsDPSetPrimColor(0, 0, 255, 255, 255, 255),
     gsSPVertex(gMetalShieldVtx, 7, 0),
     gsSP2Triangles(0, 1, 2, 0, 3, 1, 0, 0),

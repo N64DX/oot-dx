@@ -3824,12 +3824,20 @@ s32 Camera_KeepOn4(Camera* camera) {
                 break;
 
             case CAM_ITEM_TYPE_9:
-                roData->yOffset = playerHeight * 0.1f * yNormal;
-                roData->eyeDist = playerHeight * 0.5f * yNormal;
-                roData->pitchTarget = -20.0f;
-                roData->yawTarget = 0.0f;
-                roData->interfaceField =
-                    CAM_INTERFACE_FIELD(CAM_LETTERBOX_MEDIUM, CAM_HUD_VISIBILITY_A_HEARTS_MAGIC_FORCE, KEEPON4_FLAG_6);
+                if (IS_CHILD_QUEST_AS_CHILD) {
+                    roData->yOffset = playerHeight * 0.05f * yNormal;
+                    roData->eyeDist = playerHeight * 0.7f * yNormal;
+                    roData->pitchTarget = 25.0f;
+                    roData->yawTarget = 0.0f;
+                    roData->fovTarget = 45.0f;
+                    roData->interfaceField = CAM_INTERFACE_FIELD(CAM_LETTERBOX_MEDIUM, CAM_HUD_VISIBILITY_A_HEARTS_MAGIC_FORCE, KEEPON4_FLAG_1);
+                } else {
+                    roData->yOffset = playerHeight * 0.1f * yNormal;
+                    roData->eyeDist = playerHeight * 0.5f * yNormal;
+                    roData->pitchTarget = -20.0f;
+                    roData->yawTarget = 0.0f;
+                    roData->interfaceField = CAM_INTERFACE_FIELD(CAM_LETTERBOX_MEDIUM, CAM_HUD_VISIBILITY_A_HEARTS_MAGIC_FORCE, KEEPON4_FLAG_6);
+                }
                 break;
 
             case CAM_ITEM_TYPE_5:
@@ -4475,6 +4483,8 @@ s32 Camera_Subj3(Camera* camera) {
     roData->eyeNextDist = GET_NEXT_RO_DATA(values);
     roData->unk_0C = GET_NEXT_RO_DATA(values);
     roData->atOffset.x = GET_NEXT_RO_DATA(values) * 0.1f;
+    if (camera->mode == CAM_MODE_AIM_CHILD && R_ENABLE_MIRROR == 1)
+        roData->atOffset.x = -roData->atOffset.x;
     roData->atOffset.y = GET_NEXT_RO_DATA(values) * 0.1f;
     roData->atOffset.z = GET_NEXT_RO_DATA(values) * 0.1f;
     roData->fovTarget = GET_NEXT_RO_DATA(values);

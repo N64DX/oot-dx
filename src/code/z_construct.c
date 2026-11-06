@@ -42,7 +42,7 @@ void Interface_Init(PlayState* play) {
     gItemIcons[ITEM_STRENGTH_GOLD_GAUNTLETS]   = IS_CHILD_QUEST_AS_CHILD ? gItemIconPowerBraceletsTex    : gItemIconGoldenGauntletsTex;
     gItemIcons[ITEM_BROKEN_GORONS_SWORD]       = IS_CHILD_QUEST          ? gItemIconGoldDustTex          : gItemIconBrokenGoronsSwordTex;
 
-    if (SHIELD_DURABILITY)
+    if (HAS_SHIELD_DURABILITY)
         for (i=0; i<4; i++)
             if (gSaveContext.save.info.shields[i].durability > Player_GetMaxShieldDurability(i+1))
                 gSaveContext.save.info.shields[i].durability = Player_GetMaxShieldDurability(i+1);

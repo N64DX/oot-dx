@@ -135,7 +135,7 @@ DEFINE_SEQUENCE    (Sequence_111,       NA_BGM_MINI_BOSS2,       MEDIUM_CART, CA
 DEFINE_SEQUENCE    (Sequence_112,       NA_BGM_CAVERN,           MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME_PREV | SEQ_FLAG_ENEMY  ) // cavern
 DEFINE_SEQUENCE    (Sequence_113,       NA_BGM_SACRED_COVE,      MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME                        ) // sacred_cove
 DEFINE_SEQUENCE    (Sequence_114,       NA_BGM_TAL_TAL_HEIGHTS,  MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME                        ) // tal_tal_heights
-DEFINE_SEQUENCE    (Sequence_115,       NA_BGM_DEEP_WOODS,       MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME | SEQ_FLAG_ENEMY       ) // deep_woods
+DEFINE_SEQUENCE    (Sequence_115,       NA_BGM_DEEP_WOODS,       MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME                        ) // deep_woods
 DEFINE_SEQUENCE    (Sequence_116,       NA_BGM_KOLIMA_FOREST,    MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME                        ) // kolima_forest
 DEFINE_SEQUENCE    (Sequence_117,       NA_BGM_KOLOKTOS,         MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_RESUME                        ) // koloktos
 DEFINE_SEQUENCE    (Sequence_118,       NA_BGM_WOODFALL_TEMPLE,  MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_ENEMY                         ) // woodfall_temple
@@ -154,3 +154,4 @@ DEFINE_SEQUENCE    (Sequence_130,       NA_BGM_INV_STONE_TOWER,  MEDIUM_CART, CA
 DEFINE_SEQUENCE    (Sequence_131,       NA_BGM_DUNGEON_APPEAR,   MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_FANFARE                       ) // dungeon_appear
 DEFINE_SEQUENCE    (Sequence_132,       NA_BGM_ENEMY2,           MEDIUM_CART, CACHE_LOAD_TEMPORARY,  0                                      ) // enemy2
 DEFINE_SEQUENCE    (Sequence_133,       NA_BGM_FINAL_HOURS,      MEDIUM_CART, CACHE_LOAD_TEMPORARY,  0                                      ) // final_hours
+DEFINE_SEQUENCE    (Sequence_134,       NA_BGM_WOODFALL_CLEAR,   MEDIUM_CART, CACHE_LOAD_TEMPORARY,  SEQ_FLAG_FANFARE                       ) // woodfall_clear

@@ -1503,7 +1503,9 @@ s32 Player_OverrideLimbDrawGameplayCommon(PlayState* play, s32 limbIndex, Gfx** 
                 Matrix_RotateY(BINANG_TO_RAD(this->upperLimbYawSecondary), MTXMODE_APPLY);
             }
             if (this->upperLimbRot.y != 0) {
-                Matrix_RotateY(BINANG_TO_RAD(this->upperLimbRot.y), MTXMODE_APPLY);
+                if (play->shootingGalleryStatus > 0)
+                    Matrix_RotateY(BINANG_TO_RAD(R_ENABLE_MIRROR == 1 ? -this->upperLimbRot.y : this->upperLimbRot.y), MTXMODE_APPLY);
+                else Matrix_RotateY(BINANG_TO_RAD(this->upperLimbRot.y), MTXMODE_APPLY);
             }
             if (this->upperLimbRot.x != 0) {
                 Matrix_RotateX(BINANG_TO_RAD(this->upperLimbRot.x), MTXMODE_APPLY);
@@ -1818,25 +1820,34 @@ void Player_DrawHookshotReticle(PlayState* play, Player* this, f32 arg2) {
     }
 }
 
-void Player_DrawBowReticle(PlayState* play, Player* this) {
-    static Vec3f sBowReticleOffset = { -500.0f, -100.0f, 77600.0f };
-    Vec3f sp74, sp68;
-    f32 sp64, sp60;
+void Player_DrawRangedWeaponReticle(PlayState* play, Player* this, u8 itemAction) {
+    MtxF sp44;
+    Vec3f sp74, sp68, sBowReticleOffset;
+    f32 sp64, sp60, zDepth = PLAYER_IA_SLINGSHOT ? 38600.0f : 77600.0f;
 
-    Matrix_MultVec3f(&sBowReticleOffset, &sp74);
-    SkinMatrix_Vec3fMtxFMultXYZW(&play->viewProjectionMtxF, &sp74, &sp68, &sp64);
+    Matrix_RotateZYX(0, R_ENABLE_MIRROR == 1 ? -15016 : -15216, -17496, MTXMODE_APPLY);
+    Matrix_Get(&sp44);
 
-    if (sp64 > 1.0f) {
-        OPEN_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
-        OVERLAY_DISP = Gfx_SetupDL(OVERLAY_DISP, SETUPDL_7);
+    if (func_8002DD78(this)) {
+        Matrix_Translate(R_ENABLE_MIRROR == 1 ? 800.0f : 500.0f, 300.0f, 0.0f, MTXMODE_APPLY);
+        sBowReticleOffset.x = -500.0f;
+        sBowReticleOffset.y = -100.0f;
+        sBowReticleOffset.z = zDepth;
+        Matrix_MultVec3f(&sBowReticleOffset, &sp74);
         SkinMatrix_Vec3fMtxFMultXYZW(&play->viewProjectionMtxF, &sp74, &sp68, &sp64);
-        sp60 = (sp64 < 200.0f) ? 0.08f : (sp64 / 200.0f) * 0.08f;
-        Matrix_Translate(sp74.x, sp74.y, sp74.z, MTXMODE_NEW);
-        Matrix_Scale(sp60, sp60, sp60, MTXMODE_APPLY);
-        MATRIX_FINALIZE_AND_LOAD(OVERLAY_DISP++, play->state.gfxCtx, __FILE__, __LINE__);
-        gSPSegment(OVERLAY_DISP++, 0x06, play->objectCtx.slots[this->actor.objectSlot].segment);
-        gSPDisplayList(OVERLAY_DISP++, gLinkHookshotReticleDL);
-        CLOSE_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
+
+        if (sp64 > 1.0f) {
+            OPEN_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
+            OVERLAY_DISP = Gfx_SetupDL(OVERLAY_DISP, SETUPDL_7);
+            SkinMatrix_Vec3fMtxFMultXYZW(&play->viewProjectionMtxF, &sp74, &sp68, &sp64);
+            sp60 = (sp64 < 200.0f) ? 0.08f : (sp64 / 200.0f) * 0.08f;
+            Matrix_Translate(sp74.x, sp74.y, sp74.z, MTXMODE_NEW);
+            Matrix_Scale(sp60, sp60, sp60, MTXMODE_APPLY);
+            MATRIX_FINALIZE_AND_LOAD(OVERLAY_DISP++, play->state.gfxCtx, __FILE__, __LINE__);
+            gSPSegment(OVERLAY_DISP++, 0x06, play->objectCtx.slots[this->actor.objectSlot].segment);
+            gSPDisplayList(OVERLAY_DISP++, gLinkHookshotReticleDL);
+            CLOSE_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
+        }
     }
 }
 
@@ -2093,9 +2104,10 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, Ve
             Matrix_Scale(1.0f, this->unk_858, 1.0f, MTXMODE_APPLY);
 
             if (!LINK_IS_ADULT && this->heldItemAction == PLAYER_IA_SLINGSHOT) {
-                if (R_ENABLE_MIRROR == 1)
-                    Matrix_RotateZ(this->unk_858 * -0.3f, MTXMODE_APPLY);
-                else Matrix_RotateZ(this->unk_858 * -0.2f, MTXMODE_APPLY);
+                //if (R_ENABLE_MIRROR == 1)
+                //    Matrix_RotateZ(this->unk_858 * -0.3f, MTXMODE_APPLY);
+                //else Matrix_RotateZ(this->unk_858 * -0.2f, MTXMODE_APPLY);
+                Matrix_RotateZ(this->unk_858 * -0.2f, MTXMODE_APPLY);
             }
 
             MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_player_lib.c", 2804);
@@ -2160,24 +2172,9 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, Ve
                                                    (this->heldItemAction == PLAYER_IA_HOOKSHOT) ? 38600.0f : 77600.0f);
                     }
                 }
-            } else if (this->heldItemAction == PLAYER_IA_BOW_FIRE || this->heldItemAction == PLAYER_IA_BOW_ICE || this->heldItemAction == PLAYER_IA_BOW_LIGHT || this->heldItemAction == PLAYER_IA_BOW_SILVER || this->heldItemAction == PLAYER_IA_BOW) {
-                if (heldActor != NULL && BOW_AIMING_RETICLE) {
-                    u8 skip = false;
-                    MtxF sp44;
-
-                    if (R_ENABLE_MIRROR == 1)
-                        if ( (Play_GetCamera(play, CAM_ID_MAIN)->mode == CAM_MODE_AIM_ADULT && this->rideActor != NULL) || play->shootingGalleryStatus > 0)
-                            skip = true;
-
-                    Matrix_RotateZYX(0, R_ENABLE_MIRROR == 1 ? -15016 : -15216, -17496, MTXMODE_APPLY);
-                    Matrix_Get(&sp44);
-
-                    if (func_8002DD78(this) && !skip) {
-                        Matrix_Translate(R_ENABLE_MIRROR == 1 ? 800.0f : 500.0f, 300.0f, 0.0f, MTXMODE_APPLY);
-                        Player_DrawBowReticle(play, this);
-                    }
-                }
-            }
+            } else if (heldActor != NULL && BOW_AIMING_RETICLE)
+                if (this->heldItemAction == PLAYER_IA_BOW_FIRE || this->heldItemAction == PLAYER_IA_BOW_ICE || this->heldItemAction == PLAYER_IA_BOW_LIGHT || this->heldItemAction == PLAYER_IA_BOW_SILVER || this->heldItemAction == PLAYER_IA_BOW || this->heldItemAction == PLAYER_IA_SLINGSHOT)
+                    Player_DrawRangedWeaponReticle(play, this, this->heldItemAction);
 
             if ((this->unk_862 != 0) || ((func_8002DD6C(this) == 0) && (heldActor != NULL))) {
                 if (!(this->stateFlags1 & PLAYER_STATE1_10) && (this->unk_862 != 0) &&

@@ -1884,9 +1884,9 @@ u8 Interface_GetItemFromDpad(u8 button) {
         return gSaveContext.save.info.inventory.items[slot];
     else if (slot == SLOT_SWORDS || slot == SLOT_SHIELDS || slot == SLOT_TUNICS || slot == SLOT_BOOTS)
         return ITEM_SWORDS + slot - SLOT_SWORDS;
-    else if (slot >= SLOT_TUNIC_GORON && slot <= SLOT_TUNIC_SPIRIT && CHECK_OWNED_EQUIP(EQUIP_TYPE_TUNIC, slot - SLOT_TUNIC_GORON))
+    else if (slot >= SLOT_TUNIC_GORON && slot <= SLOT_TUNIC_SPIRIT && CHECK_OWNED_EQUIP(EQUIP_TYPE_TUNIC, slot - SLOT_TUNIC_GORON + EQUIP_INV_TUNIC_GORON))
         return ITEM_TUNIC_GORON + slot - SLOT_TUNIC_GORON;
-    else if (slot >= SLOT_BOOTS_IRON && slot <= SLOT_BOOTS_PEGASUS && CHECK_OWNED_EQUIP(EQUIP_TYPE_BOOTS, slot - SLOT_BOOTS_IRON))
+    else if (slot >= SLOT_BOOTS_IRON && slot <= SLOT_BOOTS_PEGASUS && CHECK_OWNED_EQUIP(EQUIP_TYPE_BOOTS, slot - SLOT_BOOTS_IRON + EQUIP_INV_BOOTS_IRON))
         return ITEM_BOOTS_IRON + slot - SLOT_BOOTS_IRON;
     else return ITEM_NONE;
 }
@@ -3662,7 +3662,7 @@ void Interface_DrawItemButtons(PlayState* play) {
         OVERLAY_DISP = Gfx_DrawTexRectIA8_DropShadow(OVERLAY_DISP, hudTexture, 32, 32, (268 + WS_SHIFT_FULL), 182, 22, 22, (s32)(1.4277344f * (1 << 10)), (s32)(1.4277344f * (1 << 10)), START_BUTTON_RGB_R, START_BUTTON_RGB_G, START_BUTTON_RGB_B, 255);
         gDPSetPrimColor(OVERLAY_DISP++, 0, 0, 255, 255, 255, 255);
         gDPLoadTextureBlock_4b(OVERLAY_DISP++, interfaceCtx->doActionSegment + DO_ACTION_TEX_SIZE, G_IM_FMT_IA, DO_ACTION_TEX_WIDTH, DO_ACTION_TEX_HEIGHT, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-        gSPTextureRectangle(OVERLAY_DISP++, (255 + WS_SHIFT_FULL) << 2, 185 << 2, 255 + WS_SHIFT_FULL + 48 << 2, (185 + 16) << 2, G_TX_RENDERTILE, 0, 0, (1 << 10) - 1, (1 << 10) - 1);
+        gSPTextureRectangle(OVERLAY_DISP++, (255 + WS_SHIFT_FULL) << 2, 185 << 2, (255 + WS_SHIFT_FULL + 48) << 2, (185 + 16) << 2, G_TX_RENDERTILE, 0, 0, (1 << 10) - 1, (1 << 10) - 1);
     }
 
     CLOSE_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
@@ -3764,7 +3764,7 @@ void Interface_DrawItemButtons(PlayState* play) {
             gDPSetEnvColor(OVERLAY_DISP++, 0, 0, 0, 0);
             gDPSetCombineLERP(OVERLAY_DISP++, PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0,
                               PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, TEXEL0, 0, PRIMITIVE, 0);
-			gDPSetTextureFilter(OVERLAY_DISP++, G_TF_POINT);
+            gDPSetTextureFilter(OVERLAY_DISP++, G_TF_POINT);
 
 #if !PLATFORM_IQUE
             gDPLoadTextureBlock_4b(OVERLAY_DISP++, cUpLabelTextures[gSaveContext.language], G_IM_FMT_IA, 32, 8, 0,
@@ -4518,7 +4518,7 @@ void Interface_Draw(PlayState* play) {
         func_8008A994(interfaceCtx);
         Health_DrawMeter(play);
 
-        if (!IS_PAUSED(&play->pauseCtx) && R_ENABLE_MIRROR == 0 && (SHOW_RAM || (SHOW_FPS && !PLATFORM_IQUE)))
+        if (!IS_PAUSED(&play->pauseCtx) && (SHOW_RAM || (SHOW_FPS && !PLATFORM_IQUE)))
             Interface_PrintHeapUsage(play);
 
         Gfx_SetupDL_39Overlay(play->state.gfxCtx);
