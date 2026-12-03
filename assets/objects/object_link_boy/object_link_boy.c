@@ -775,7 +775,11 @@ Gfx gLinkAdultTorsoNearDL[70] = {
 #include "assets/objects/object_link_boy/gLinkAdultTorsoNearDL.inc.c"
 };
 
-Gfx gLinkAdultHeadNearDL[234] = {
+static Vtx gLinkHeadCullVtx[] = {
+    VTX(2200, -745, 314, 0, 0, 0, 0, 0, 0),
+};
+
+Gfx gLinkAdultHeadNearDL[235] = {
 #include "assets/objects/object_link_boy/gLinkAdultHeadNearDL.inc.c"
 };
 

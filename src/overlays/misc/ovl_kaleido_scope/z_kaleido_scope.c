@@ -1153,14 +1153,17 @@ char gItemAgeReqs[] = {
     AGE_REQ_CHILD, // ITEM_CANE_OF_BYRNA
     AGE_REQ_CHILD, // ITEM_CANE_OF_SOMARIA
     AGE_REQ_NONE,  // ITEM_BOTTLE_POTION_SHIELD
-    AGE_REQ_CHILD, // ITEM_SHIELD_WOODEN
-    AGE_REQ_CHILD, // ITEM_SHIELD_METAL
+    AGE_REQ_ADULT, // ITEM_ARROW_SILVER
+    AGE_REQ_ADULT, // ITEM_BOW_SILVER
     AGE_REQ_ADULT, // ITEM_GIANTS_KNIFE
     AGE_REQ_NONE,  // ITEM_ADULTS_WALLET
     AGE_REQ_NONE,  // ITEM_GIANTS_WALLET
     AGE_REQ_NONE,  // ITEM_DEKU_SEEDS
     AGE_REQ_NONE,  // ITEM_FISHING_POLE
     AGE_REQ_CHILD, // ITEM_SWORD_HEROS
+    AGE_REQ_CHILD, // ITEM_SHIELD_WOODEN
+    AGE_REQ_ADULT, // ITEM_SHIELD_SACRED
+    AGE_REQ_CHILD, // ITEM_SHIELD_METAL
     AGE_REQ_CHILD, // ITEM_BULLET_BAG_30
     AGE_REQ_CHILD, // ITEM_BULLET_BAG_40
     AGE_REQ_CHILD, // ITEM_BULLET_BAG_50
@@ -2469,7 +2472,8 @@ void KaleidoScope_UpdateNamePanel(PlayState* play) {
     if (!play->pauseCtx.itemDescriptionOn && USE_PAUSE_INFO) {
         if (pauseCtx->cursorSpecialPos == 0 && (pauseCtx->pageIndex != PAUSE_MAP || sInDungeonScene)) {
             u8 item = pauseCtx->cursorItem[pauseCtx->pageIndex];
-            if (item <= ITEM_BOW_LIGHT || (item >= ITEM_SWORD_FAIRYS && item <= ITEM_BOTTLE_POTION_SHIELD) || (item >= ITEM_BULLET_BAG_30 && item <= ITEM_PERFECT_BLOCK) || (item >= ITEM_MEDALLION_FOREST && item <= ITEM_DUNGEON_MAP) || (pauseCtx->cursorPoint[PAUSE_QUEST] == QUEST_SKULL_TOKEN && CHECK_QUEST_ITEM(QUEST_SKULL_TOKEN)) || pauseCtx->cursorPoint[PAUSE_QUEST] == QUEST_HEART_PIECE) {
+            if (item <= ITEM_BOW_LIGHT || item == ITEM_BOW_SILVER || (item >= ITEM_SWORD_FAIRYS && item <= ITEM_BOTTLE_POTION_SHIELD) || (item >= ITEM_BULLET_BAG_30 && item <= ITEM_PERFECT_BLOCK) || (item >= ITEM_MEDALLION_FOREST && item <= ITEM_DUNGEON_MAP) ||
+               (pauseCtx->cursorPoint[PAUSE_QUEST] == QUEST_SKULL_TOKEN && CHECK_QUEST_ITEM(QUEST_SKULL_TOKEN)) || pauseCtx->cursorPoint[PAUSE_QUEST] == QUEST_HEART_PIECE) {
                 if (play->interfaceCtx.unk_1F0 != DO_ACTION_INFO) {
                     Interface_SetDoAction(play, DO_ACTION_INFO);
                     Interface_LoadActionLabelB(play, DO_ACTION_SAVE);
@@ -2495,7 +2499,7 @@ void KaleidoScope_UpdateNamePanel(PlayState* play) {
 
         if (IS_CHILD_QUEST_AS_CHILD) {
             if (pauseCtx->pageIndex == PAUSE_ITEM) {
-                if (pauseCtx->namedItem == ITEM_BOW || pauseCtx->namedItem == ITEM_BOW_FIRE || pauseCtx->namedItem == ITEM_BOW_ICE || pauseCtx->namedItem == ITEM_BOW_LIGHT)
+                if (pauseCtx->namedItem == ITEM_BOW || Interface_IsMagicBowItem(pauseCtx->namedItem))
                     texIndex = ITEM_FISHING_POLE;
                 else if (pauseCtx->namedItem == ITEM_BROKEN_GORONS_SWORD)
                     texIndex = ITEM_DEKU_SEEDS;
@@ -2503,6 +2507,8 @@ void KaleidoScope_UpdateNamePanel(PlayState* play) {
             else if (pauseCtx->pageIndex == PAUSE_EQUIP) {
                 if (pauseCtx->namedItem == ITEM_SHIELD_DEKU && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN))
                     texIndex = ITEM_SHIELD_WOODEN;
+                else if (pauseCtx->namedItem == ITEM_SHIELD_MIRROR && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED))
+                    texIndex = ITEM_SHIELD_SACRED;
                 else if (pauseCtx->namedItem == ITEM_SHIELD_HEROS && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL))
                     texIndex = ITEM_SHIELD_METAL;
                 else if (pauseCtx->namedItem == ITEM_SWORD_KOKIRI && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_HEROS))
@@ -4373,7 +4379,7 @@ void KaleidoScope_Update(PlayState* play) {
             if (GET_EVENTCHKINF(EVENTCHKINF_45)) {
                 pauseCtx->worldMapPoints[WORLD_MAP_POINT_MARKET] = WORLD_MAP_POINT_STATE_SHOW;
             }
-            if (INV_CONTENT(ITEM_ARROW_LIGHT) == ITEM_ARROW_LIGHT) {
+            if (Player_HasLightArrow()) {
                 pauseCtx->worldMapPoints[WORLD_MAP_POINT_MARKET] = WORLD_MAP_POINT_STATE_HIGHLIGHT;
             }
 

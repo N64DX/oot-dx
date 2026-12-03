@@ -394,7 +394,7 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawOpa0, { gGiKokiriSwordDL } },
     // GID_SKULL_TOKEN_2
     { GetItem_DrawSkullToken, { gSkulltulaTokenDL, gSkulltulaTokenFlameDL } },
-    { GetItem_DrawMirrorShield, { gGiMirrorShieldMMDL, gGiMirrorShieldEmptyMMDL } },                                                                               // GID_SHIELD_MIRROR_MM
+    { GetItem_DrawMirrorShield, { gGiMirrorShieldMMDL, gGiMirrorShieldEmptyMMDL } },                                                                               // GID_SHIELD_SACRED
     { GetItem_DrawOpa0,         { gGiWoodenShieldDL } },                                                                                                           // GID_SHIELD_WOODEN
     { GetItem_DrawOpa0Xlu1,     { gGiHerosShieldEmblemDL, gGiHerosShieldDL } },                                                                                    // GID_SHIELD_HEROS
     { GetItem_DrawOpa01,        { gGiMetalShieldFrameDL, gGiMetalShieldSymbolDL } },                                                                               // GID_SHIELD_METAL
@@ -420,6 +420,7 @@ DrawItemTableEntry sDrawItemTable[] = {
     { GetItem_DrawPotion,       { gGiPotionPotDL, gGiPurplePotColorDL, gGiPurpleLiquidColorDL, gGiPotionLiquidDL, gGiPurplePatternColorDL, gGiPotionPatternDL } }, // GID_BOTTLE_POTION_SHIELD
 	{ GetItem_DrawOpa0,         { gGiTitleDeedLandColorDL } },                                                                                                     // GID_LAND_TITLE_DEED
     { GetItem_DrawOpa0,         { gGiPegasusBootsDL } },                                                                                                           // GID_BOOTS_PEGASUS
+    { GetItem_DrawMagicArrow,   { gGiMagicArrowDL, gGiLightArrowColorDL, gGiArrowMagicDL } },                                                                      // GID_ARROW_SILVER
 };
 
 /**

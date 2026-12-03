@@ -134,6 +134,10 @@ void ActorShadow_DrawCircle(Actor* actor, Lights* lights, PlayState* play) {
     ActorShadow_Draw(actor, lights, play, gCircleShadowDL, NULL);
 }
 
+void ActorShadow_DrawSquare(Actor* actor, Lights* lights, PlayState* play) {
+    ActorShadow_Draw(actor, lights, play, gSquareShadowDL, NULL);
+}
+
 void ActorShadow_DrawWhiteCircle(Actor* actor, Lights* lights, PlayState* play) {
     static Color_RGBA8 white = { 255, 255, 255, 255 };
 
@@ -287,6 +291,17 @@ void Actor_SetFeetPos(Actor* actor, s32 limbIndex, s32 leftFootIndex, Vec3f* lef
     } else if (limbIndex == rightFootIndex) {
         Matrix_MultVec3f(rightFootPos, &actor->shape.feetPos[FOOT_RIGHT]);
     }
+}
+
+void Actor_RefreshFloor(PlayState* play, Actor* actor, f32 y) {
+    s32 floorBgId;
+    f32 yPos = actor->world.pos.y;
+
+    actor->world.pos.y += y;
+    actor->floorHeight =
+        BgCheck_EntityRaycastDown5(play, &play->colCtx, &actor->floorPoly, &floorBgId, actor, &actor->world.pos);
+    actor->floorBgId = floorBgId;
+    actor->world.pos.y = yPos;
 }
 
 void Actor_ProjectPos(PlayState* play, Vec3f* src, Vec3f* xyzDest, f32* cappedInvWDest) {
@@ -683,6 +698,8 @@ void Attention_Update(Attention* attention, Player* player, Actor* playerFocusAc
 s32 Flags_GetSwitch(PlayState* play, s32 flag) {
     if (flag < 0x20) {
         return play->actorCtx.flags.swch & (1 << flag);
+    } else if (flag >= 0x40 && flag < 0x60) {
+        return play->actorCtx.flags.swch2 & (1 << (flag - 0x40));
     } else {
         return play->actorCtx.flags.tempSwch & (1 << (flag - 0x20));
     }
@@ -694,6 +711,8 @@ s32 Flags_GetSwitch(PlayState* play, s32 flag) {
 void Flags_SetSwitch(PlayState* play, s32 flag) {
     if (flag < 0x20) {
         play->actorCtx.flags.swch |= (1 << flag);
+    } else if (flag >= 0x40 && flag < 0x60) {
+        play->actorCtx.flags.swch2 |= (1 << (flag - 0x40));
     } else {
         play->actorCtx.flags.tempSwch |= (1 << (flag - 0x20));
     }
@@ -705,41 +724,10 @@ void Flags_SetSwitch(PlayState* play, s32 flag) {
 void Flags_UnsetSwitch(PlayState* play, s32 flag) {
     if (flag < 0x20) {
         play->actorCtx.flags.swch &= ~(1 << flag);
+    } else if (flag >= 0x40 && flag < 0x60) {
+        play->actorCtx.flags.swch2 &= ~(1 << (flag - 0x40));
     } else {
         play->actorCtx.flags.tempSwch &= ~(1 << (flag - 0x20));
-    }
-}
-
-/**
- * Tests if unknown flag is set.
- */
-s32 Flags_GetUnknown(PlayState* play, s32 flag) {
-    if (flag < 0x20) {
-        return play->actorCtx.flags.unk0 & (1 << flag);
-    } else {
-        return play->actorCtx.flags.unk1 & (1 << (flag - 0x20));
-    }
-}
-
-/**
- * Sets unknown flag.
- */
-void Flags_SetUnknown(PlayState* play, s32 flag) {
-    if (flag < 0x20) {
-        play->actorCtx.flags.unk0 |= (1 << flag);
-    } else {
-        play->actorCtx.flags.unk1 |= (1 << (flag - 0x20));
-    }
-}
-
-/**
- * Unsets unknown flag.
- */
-void Flags_UnsetUnknown(PlayState* play, s32 flag) {
-    if (flag < 0x20) {
-        play->actorCtx.flags.unk0 &= ~(1 << flag);
-    } else {
-        play->actorCtx.flags.unk1 &= ~(1 << (flag - 0x20));
     }
 }
 
@@ -1779,6 +1767,7 @@ AttentionRangeParams sAttentionRanges[ATTENTION_RANGE_MAX] = {
     ATTENTION_RANGES(140, 163.33333), // ATTENTION_RANGE_7
     ATTENTION_RANGES(240, 576),       // ATTENTION_RANGE_8
     ATTENTION_RANGES(280, 280000),    // ATTENTION_RANGE_9
+    ATTENTION_RANGES(2500, 3750),     // ATTENTION_RANGE_10
 };
 
 /**
@@ -1956,7 +1945,7 @@ s32 Actor_OfferGetItem(Actor* actor, PlayState* play, s32 getItemId, f32 xzRange
                 s32 absYawDiff = ABS(yawDiff);
 
                 if ((getItemId != GI_NONE) || (player->getItemDirection < absYawDiff)) {
-                    if (getItemId == -GI_BULLET_BAG_40 || getItemId == -GI_BULLET_BAG_50 || getItemId == -GI_BULLET_BAG_60) {
+                    if (getItemId == -GI_BULLET_BAG_40 || getItemId == -GI_BULLET_BAG_50) {
                         if (CUR_UPG_VALUE(UPG_BULLET_BAG) == 0)
                             getItemId = -GI_SLINGSHOT;
                         else if (CUR_UPG_VALUE(UPG_BULLET_BAG) == 1)
@@ -1965,7 +1954,7 @@ s32 Actor_OfferGetItem(Actor* actor, PlayState* play, s32 getItemId, f32 xzRange
                             getItemId = -GI_BULLET_BAG_50;
                         else if (CUR_UPG_VALUE(UPG_BULLET_BAG) >= 3)
                             getItemId = -GI_BULLET_BAG_60;
-                    } else if (getItemId == -GI_QUIVER_40 || getItemId == -GI_QUIVER_50 || getItemId == -GI_QUIVER_60) {
+                    } else if (getItemId == -GI_QUIVER_40 || getItemId == -GI_QUIVER_50) {
                         if (CUR_UPG_VALUE(UPG_QUIVER) == 0)
                             getItemId = -GI_BOW;
                         else if (CUR_UPG_VALUE(UPG_QUIVER) == 1)
@@ -1974,7 +1963,7 @@ s32 Actor_OfferGetItem(Actor* actor, PlayState* play, s32 getItemId, f32 xzRange
                             getItemId = -GI_QUIVER_50;
                         else if (CUR_UPG_VALUE(UPG_QUIVER) >= 3)
                             getItemId = -GI_QUIVER_60;
-                    } else if (getItemId == -GI_BOMB_BAG_20 || getItemId == -GI_BOMB_BAG_30 || getItemId == -GI_BOMB_BAG_40 || getItemId == -GI_BOMB_BAG_50) {
+                    } else if (getItemId == -GI_BOMB_BAG_20 || getItemId == -GI_BOMB_BAG_30 || getItemId == -GI_BOMB_BAG_40) {
                         if (CUR_UPG_VALUE(UPG_BOMB_BAG) == 0)
                             getItemId = -GI_BOMB_BAG_20;
                         else if (CUR_UPG_VALUE(UPG_BOMB_BAG) == 1)
@@ -1983,7 +1972,7 @@ s32 Actor_OfferGetItem(Actor* actor, PlayState* play, s32 getItemId, f32 xzRange
                             getItemId = -GI_BOMB_BAG_40;
                         else if (CUR_UPG_VALUE(UPG_BOMB_BAG) >= 3)
                             getItemId = -GI_BOMB_BAG_50;
-                    } else if (getItemId == -GI_WALLET_ADULT || getItemId == -GI_WALLET_GIANT || getItemId == -GI_WALLET_MASTER || getItemId == -GI_WALLET_ROYAL || getItemId == -GI_WALLET_TYCOON || getItemId == -GI_WALLET_BOTTOMLESS) {
+                    } else if (getItemId == -GI_WALLET_ADULT || getItemId == -GI_WALLET_GIANT || getItemId == -GI_WALLET_MASTER || getItemId == -GI_WALLET_ROYAL || getItemId == -GI_WALLET_TYCOON) {
                         if (CUR_UPG_VALUE(UPG_WALLET2) >= 2)
                             getItemId = -GI_WALLET_BOTTOMLESS;
                         else if (CUR_UPG_VALUE(UPG_WALLET2) == 1)
@@ -1996,59 +1985,41 @@ s32 Actor_OfferGetItem(Actor* actor, PlayState* play, s32 getItemId, f32 xzRange
                             getItemId = -GI_WALLET_GIANT;
                         else if (CUR_UPG_VALUE(UPG_WALLET) == 0)
                             getItemId = -GI_WALLET_ADULT;
-                    } else if (getItemId == -GI_DEKU_STICK_UPGRADE_20 || getItemId == -GI_DEKU_STICK_UPGRADE_30) {
+                    } else if (getItemId == -GI_DEKU_STICK_UPGRADE_20) {
                         if (CUR_UPG_VALUE(UPG_DEKU_STICKS) == 0)
                             getItemId = -GI_DEKU_STICKS_1;
                         else if (CUR_UPG_VALUE(UPG_DEKU_STICKS) == 1)
                             getItemId = -GI_DEKU_STICK_UPGRADE_20;
                         else if (CUR_UPG_VALUE(UPG_DEKU_STICKS) >= 2)
                             getItemId = -GI_DEKU_STICK_UPGRADE_30;
-                    } else if (getItemId == -GI_DEKU_NUT_UPGRADE_30 || getItemId == -GI_DEKU_NUT_UPGRADE_40) {
+                    } else if (getItemId == -GI_DEKU_NUT_UPGRADE_30) {
                         if (CUR_UPG_VALUE(UPG_DEKU_NUTS) == 0)
                             getItemId = -GI_DEKU_NUTS_5;
                         else if (CUR_UPG_VALUE(UPG_DEKU_NUTS) == 1)
                             getItemId = -GI_DEKU_NUT_UPGRADE_30;
                         else if (CUR_UPG_VALUE(UPG_DEKU_NUTS) >= 2)
                             getItemId = -GI_DEKU_NUT_UPGRADE_40;
-                    } else if (getItemId == -GI_GORONS_BRACELET || getItemId == -GI_SILVER_GAUNTLETS || getItemId == -GI_GOLD_GAUNTLETS) {
+                    } else if (getItemId == -GI_GORONS_BRACELET || getItemId == -GI_SILVER_GAUNTLETS) {
                         if (CUR_UPG_VALUE(UPG_STRENGTH) == 0)
                             getItemId = -GI_GORONS_BRACELET;
                         else if (CUR_UPG_VALUE(UPG_STRENGTH) == 1)
                             getItemId = -GI_SILVER_GAUNTLETS;
                         else if (CUR_UPG_VALUE(UPG_STRENGTH) >= 2)
                             getItemId = -GI_GOLD_GAUNTLETS;
-                    } else if (getItemId == -GI_SCALE_SILVER || getItemId == -GI_SCALE_GOLDEN) {
+                    } else if (getItemId == -GI_SCALE_SILVER) {
                         if (CUR_UPG_VALUE(UPG_SCALE) == 0)
                             getItemId = -GI_SCALE_SILVER;
                         else if (CUR_UPG_VALUE(UPG_SCALE) >= 1)
                             getItemId = -GI_SCALE_GOLDEN;
-                    } else if (getItemId == -GI_OCARINA_FAIRY || getItemId == -GI_OCARINA_OF_TIME) {
-                        if (gSaveContext.save.info.inventory.items[SLOT_OCARINA] == ITEM_NONE)
-                            getItemId = -GI_OCARINA_FAIRY;
-                        else if (gSaveContext.save.info.inventory.items[SLOT_OCARINA] == ITEM_OCARINA_FAIRY || gSaveContext.save.info.inventory.items[SLOT_OCARINA] == ITEM_OCARINA_OF_TIME)
-                            getItemId = -GI_OCARINA_OF_TIME;
-                    } else if (getItemId == -GI_HOOKSHOT || getItemId == -GI_LONGSHOT) {
-                        if (gSaveContext.save.info.inventory.items[SLOT_HOOKSHOT] == ITEM_NONE)
-                            getItemId = -GI_HOOKSHOT;
-                        else if (gSaveContext.save.info.inventory.items[SLOT_HOOKSHOT] == ITEM_HOOKSHOT || gSaveContext.save.info.inventory.items[SLOT_HOOKSHOT] == ITEM_LONGSHOT)
-                            getItemId = -GI_LONGSHOT;
-                    } else if (getItemId == -GI_ROCS_FEATHER || getItemId == -GI_GOLDEN_FEATHER) {
-                        getItemId = (HAS_ROCS_FEATHER || gSaveContext.save.info.inventory.items[SLOT_MAGIC_BEAN] == ITEM_ROCS_FEATHER) ? -GI_GOLDEN_FEATHER : -GI_ROCS_FEATHER;
-                    }
-
-                    if (getItemId == -GI_SHIELD_DEKU)
-                        gSaveContext.save.info.shields[EQUIP_INV_SHIELD_DEKU].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_DEKU);
-                    else if (getItemId == -GI_SHIELD_HYLIAN)
-                        gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HYLIAN].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_HYLIAN);
-                    else if (getItemId == -GI_SHIELD_MIRROR)
-                        gSaveContext.save.info.shields[EQUIP_INV_SHIELD_MIRROR].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_MIRROR);
-                    else if (getItemId == -GI_SHIELD_HEROS)
-                        gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HEROS].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_HEROS);
+                    } else if (getItemId == -GI_OCARINA_FAIRY && INV_CONTENT(ITEM_OCARINA_FAIRY) == ITEM_OCARINA_FAIRY)
+                        getItemId = -GI_OCARINA_OF_TIME;
+                    else if (getItemId == -GI_HOOKSHOT && INV_CONTENT(ITEM_HOOKSHOT) == ITEM_HOOKSHOT)
+                        getItemId = -GI_LONGSHOT;
+                    else if (getItemId == -GI_ROCS_FEATHER && INV_CONTENT(ITEM_ROCS_FEATHER) == ITEM_ROCS_FEATHER)
+                        getItemId = -GI_GOLDEN_FEATHER;
 
                     if (IS_CHILD_QUEST_AS_CHILD) {
-                        if (getItemId == -GI_SHIELD_MIRROR)
-                            getItemId = -GI_SHIELD_MIRROR_MM;
-                        else if (getItemId == -GI_SILVER_GAUNTLETS)
+                        if (getItemId == -GI_SILVER_GAUNTLETS)
                             getItemId = -GI_POWER_BRACELET;
                         else if (getItemId == -GI_GOLD_GAUNTLETS)
                             getItemId = -GI_POWER_BRACELETS;
@@ -2543,6 +2514,7 @@ void Actor_InitContext(PlayState* play, ActorContext* actorCtx, ActorEntry* play
     if (sceneId < ARRAY_COUNT(gSaveContext.save.info.sceneFlags) + ARRAY_COUNT(gSaveContextExtended.sceneFlags)) {
         actorCtx->flags.chest = savedSceneFlags->chest;
         actorCtx->flags.swch = savedSceneFlags->swch;
+        actorCtx->flags.swch2 = savedSceneFlags->swch2;
         actorCtx->flags.clear = savedSceneFlags->clear;
         actorCtx->flags.collect = savedSceneFlags->collect;
     }
@@ -3355,6 +3327,8 @@ void Actor_FreeOverlay(ActorOverlay* actorOverlay) {
     PRINTF_RST();
 }
 
+static Actor* sSpawnParent = NULL;
+
 Actor* Actor_Spawn(ActorContext* actorCtx, PlayState* play, s16 actorId, f32 posX, f32 posY, f32 posZ, s16 rotX,
                    s16 rotY, s16 rotZ, s16 params) {
     s32 pad;
@@ -3498,6 +3472,11 @@ Actor* Actor_Spawn(ActorContext* actorCtx, PlayState* play, s16 actorId, f32 pos
     Actor_AddToCategory(actorCtx, actor, profile->category);
 
     temp = gSegments[6];
+    if (sSpawnParent != NULL) {
+        actor->parent = sSpawnParent;
+        sSpawnParent->child = actor;
+        sSpawnParent = NULL;
+    }
     Actor_Init(actor, play);
     gSegments[6] = temp;
 
@@ -3506,7 +3485,11 @@ Actor* Actor_Spawn(ActorContext* actorCtx, PlayState* play, s16 actorId, f32 pos
 
 Actor* Actor_SpawnAsChild(ActorContext* actorCtx, Actor* parent, PlayState* play, s16 actorId, f32 posX, f32 posY,
                           f32 posZ, s16 rotX, s16 rotY, s16 rotZ, s16 params) {
-    Actor* spawnedActor = Actor_Spawn(actorCtx, play, actorId, posX, posY, posZ, rotX, rotY, rotZ, params);
+    Actor* spawnedActor;
+
+    sSpawnParent = parent;
+    spawnedActor = Actor_Spawn(actorCtx, play, actorId, posX, posY, posZ, rotX, rotY, rotZ, params);
+    sSpawnParent = NULL;
 
     if (spawnedActor == NULL) {
         return NULL;
@@ -3763,6 +3746,16 @@ Actor* Actor_Find(ActorContext* actorCtx, s32 actorId, s32 actorCategory) {
     }
 
     return NULL;
+}
+
+Actor* Actor_FindActor(PlayState* play, Actor* actorListStart, u8 actorCategory, s16 actorId) {
+    Actor* actor = actorListStart;
+
+    if (actor == NULL)
+        actor = play->actorCtx.actorLists[actorCategory].head;
+    while ((actor != NULL) && (actorId != actor->id))
+        actor = actor->next;
+    return actor;
 }
 
 /**
@@ -4965,9 +4958,15 @@ u8 Actor_AdjustDealtDamage(f32 damage, f32 defense, s32 dmgFlags, u8 itemAction)
             damage *= gSaveContext.save.info.playerData.bgsFlag ? 0.75f : 0.5f;
     }
 
+    if (IS_CHILD_QUEST)
+        if (itemAction == PLAYER_IA_BOW_SILVER)
+            damage *= 2.0f;
+
     if (IS_CHILD_QUEST && defense > 0.0f) {
         f32 changedDefense = 0.0f;
-        if (itemAction == PLAYER_IA_SWORD_RAZOR || (itemAction == PLAYER_IA_SWORD_MASTER && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_MASTER)) || itemAction == PLAYER_IA_HAMMER || (dmgFlags & DMG_EXPLOSIVE)) {
+        if (itemAction == PLAYER_IA_BOW_SILVER)
+            changedDefense = -1.0f;
+        else if (itemAction == PLAYER_IA_SWORD_RAZOR || (itemAction == PLAYER_IA_SWORD_MASTER && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_MASTER)) || itemAction == PLAYER_IA_HAMMER || (dmgFlags & DMG_EXPLOSIVE)) {
             changedDefense = -3.0f;
             if (itemAction == PLAYER_IA_HAMMER && (dmgFlags & DMG_HAMMER_JUMP))
                 changedDefense += MIN(defense, 1.0f);
@@ -5052,9 +5051,9 @@ f32 Actor_SetDefensePerScene(u16 sceneId, f32 baseDefense) {
         case SCENE_ROYAL_VAULT:
         case SCENE_GLOOMY_GRAVEYARD:
         case SCENE_STONE_TOWER:
-        case SCENE_STONE_TOWER_INVERTED:
+        case SCENE_STONE_TOWER_INV:
         case SCENE_STONE_TOWER_TEMPLE:
-        case SCENE_STONE_TOWER_TEMPLE_INVERTED:
+        case SCENE_STONE_TOWER_TEMPLE_INV:
         case SCENE_INSIDE_GANONS_CASTLE:
         case SCENE_INSIDE_GANONS_CASTLE_COLLAPSE:
         case SCENE_GANONS_TOWER:
@@ -5077,7 +5076,7 @@ f32 Actor_SetDefensePerScene(u16 sceneId, f32 baseDefense) {
 }
 
 void Actor_RestoreShieldDurability(s32 dmgFlags) {
-    if (SHIELD_DURABILITY && (dmgFlags & (DMG_SLASH_KOKIRI | DMG_SPIN_KOKIRI | DMG_JUMP_KOKIRI) && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SWORD, EQUIP_INV_SWORD_KOKIRI) && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_HEROS))) {
+    if (HAS_SHIELD_DURABILITY && (dmgFlags & (DMG_SLASH_KOKIRI | DMG_SPIN_KOKIRI | DMG_JUMP_KOKIRI) && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SWORD, EQUIP_INV_SWORD_KOKIRI) && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_HEROS))) {
         u8 shield = CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD);
         if (shield != PLAYER_SHIELD_NONE) {
             ShieldDurability* sh = &gSaveContext.save.info.shields[shield - 1];
@@ -5219,10 +5218,22 @@ void func_800359B8(Actor* actor, s16 arg1, Vec3s* arg2) {
     }
 }
 
+void Actor_SetYawToHitDirectionCyl(Actor* actor, ColliderCylinder* cyl) {
+    if (cyl->elem.acHitElem->atDmgInfo.dmgFlags & (DMG_ARROW_NORMAL | DMG_ARROW_FIRE | DMG_ARROW_ICE | DMG_ARROW_LIGHT)) 
+        actor->world.rot.y = cyl->base.ac->shape.rot.y;
+    else actor->world.rot.y = Actor_WorldYawTowardActor(cyl->base.ac, actor);
+}
+
 void func_800BE568(Actor* actor, ColliderJntSph* sph) {
     if (sph->elements[0].base.acHitElem->atDmgInfo.dmgFlags & (DMG_ARROW_NORMAL | DMG_ARROW_FIRE | DMG_ARROW_ICE | DMG_ARROW_LIGHT))
         actor->world.rot.y = sph->base.ac->shape.rot.y;
     else actor->world.rot.y = Actor_WorldYawTowardActor(sph->base.ac, actor);
+}
+
+void Actor_SetYawToHitDirectionJntSph(Actor* actor, ColliderJntSph* jntSph, s32 elemIndex) {
+    if (jntSph->elements[elemIndex].base.acHitElem->atDmgInfo.dmgFlags & (DMG_ARROW_NORMAL | DMG_ARROW_FIRE | DMG_ARROW_ICE | DMG_ARROW_LIGHT))
+        actor->world.rot.y = jntSph->base.ac->shape.rot.y;
+    else actor->world.rot.y = Actor_WorldYawTowardActor(jntSph->base.ac, actor);
 }
 
 void func_80035B18(PlayState* play, Actor* actor, u16 textId) {
