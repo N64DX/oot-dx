@@ -3113,9 +3113,11 @@ void CollisionCheck_ApplyDamage(PlayState* play, CollisionCheckContext* colChkCt
         col->actor->colChkInfo.damage += damage;
     }
 
-    if (SHIELD_DURABILITY)
+    if (HAS_SHIELD_DURABILITY)
         if (damage > 0 && !(play->sceneId == SCENE_SPIRIT_TEMPLE_BOSS && play->roomCtx.curRoom.num == 3 && Player_HasMirrorShieldEquipped(play))) {
             switch (SHIELD_DURABILITY) {
+                case 0:
+                    GET_PLAYER(play)->shieldDamage = damage / 10;
                 case 1:
                     GET_PLAYER(play)->shieldDamage = damage / 3;
                 case 2:

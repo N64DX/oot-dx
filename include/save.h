@@ -131,20 +131,21 @@ typedef struct Checksum {
     /* 0x00 */ u16 value;
 } Checksum; // size = 0x02
 
-typedef struct ExtraSavedSceneFlag {
-    u32 quest : 2;
-    u32 exit  : 1;
-    u32 unk   : 29;
-} ExtraSavedSceneFlag; // size = 0x4
-
 typedef struct SavedSceneFlags {
     /* 0x00 */ u32 chest;
     /* 0x04 */ u32 swch;
     /* 0x08 */ u32 clear;
     /* 0x0C */ u32 collect;
-    /* 0x10 */ ExtraSavedSceneFlag extra;
+    /* 0x10 */ u32 swch2;
     /* 0x14 */ u32 rooms;
-    /* 0x18 */ u32 floors;
+    /* 0x18 */ union {
+        u32 bits;
+        struct {
+            u32 quest  : 2;
+            u32 exit   : 1;
+            u32 floors : 29;
+        };
+    };
 } SavedSceneFlags; // size = 0x1C
 
 typedef struct HorseData {
@@ -349,7 +350,7 @@ typedef struct SaveContext {
     /* 0x1368 */ RespawnData respawn[RESPAWN_MODE_MAX]; // "restart_data"
     /* 0x13BC */ f32 entranceSpeed;
     /* 0x13C0 */ u16 entranceSound;
-    /* 0x13C2 */ u8 cheated;
+    /* 0x13C2 */ u8 gameProgress;
     /* 0x13C3 */ u8 retainWeatherMode;
     /* 0x13C4 */ s16 dogParams;
     /* 0x13C6 */ u8 envHazardTextTriggerFlags;
@@ -410,6 +411,12 @@ typedef struct SaveContextExtended {
     /* 0x00 */ SavedSceneFlags sceneFlags[9];
     /* 0xFC */ char unk_FC[4];
 } SaveContextExtended; // size = 0x100
+
+typedef enum GameProgessStatus {
+    /* 0x00 */ GAME_PROGRESS_STARTED,
+    /* 0x01 */ GAME_PROGRESS_NOT_STARTED,
+    /* 0x02 */ GAME_PROGRESS_CHEATED
+} GameProgessStatus;
 
 typedef enum ButtonStatus {
     /* 0x00 */ BTN_ENABLED,
@@ -571,6 +578,7 @@ typedef enum LinkAge {
 #define QUEST_MAX           BOSS_RUSH
 #define QUEST_MODE          gSaveContext.save.info.questMode
 
+#define HAS_SHIELD_DURABILITY   ((SHIELD_DURABILITY || IS_CHILD_QUEST))
 #define USE_TITLE_CARDS(play)   (((TITLE_CARDS    || play->sceneId > SCENE_OUTSIDE_GANONS_CASTLE || (R_QUEST_MODE >= CHILD_QUEST && R_QUEST_MODE <= CHILD_URA_QUEST)) && !PLATFORM_IQUE))
 #define USE_PAUSE_INFO          ((USE_MM_PAUSE_INFO || IS_CHILD_QUEST))
 
@@ -610,6 +618,7 @@ typedef enum LinkAge {
 #define USE_MM_HUD                  ((gSaveContext.options[0] >> 24) & 1)  // Bits: 24
 #define USE_MM_PAUSE_INFO           ((gSaveContext.options[0] >> 25) & 1)  // Bits: 25
 #define UNEQUIP_ITEMS               ((gSaveContext.options[0] >> 26) & 1)  // Bits: 26
+#define HUD_DISPLAY                 ((gSaveContext.options[0] >> 27) & 3)  // Bits: 27-28
 #define HEALTH_RECOVERY             ((gSaveContext.options[1] >> 0)  & 3)  // Bits: 0-1
 #define DAMAGE_TAKEN                ((gSaveContext.options[1] >> 2)  & 7)  // Bits: 2-4
 #define MONSTER_HP                  ((gSaveContext.options[1] >> 5)  & 7)  // Bits: 5-7
@@ -620,7 +629,8 @@ typedef enum LinkAge {
 #define NO_BOTTLED_FAIRIES          ((gSaveContext.options[1] >> 16) & 1)  // Bits: 16
 #define NO_ITEM_DROPS               ((gSaveContext.options[1] >> 17) & 1)  // Bits: 17
 #define SHIELD_DURABILITY           ((gSaveContext.options[1] >> 18) & 3)  // Bits: 18-19
-#define INFINITE_HEALTH             ((gSaveContext.options[2] >> 0)  & 1)  // Bits: 0
+#define TIMER_CHALLENGE             ((gSaveContext.options[2] >> 0)  & 3)  // Bits: 0-1
+#define INFINITE_HEALTH             ((gSaveContext.options[2] >> 2)  & 1)  // Bits: 2
 
 #define ASPECT_RATIO                ((gSaveContext.globalSettings >> 0) & 3)  // Bits: 0-1
 #define SKIP_LOGO                   ((gSaveContext.globalSettings >> 2) & 1)  // Bits: 2
@@ -631,6 +641,9 @@ typedef enum LinkAge {
 #define EXTENDED_DRAW_DISTANCE      ((gSaveContext.globalSettings >> 7) & 1)  // Bits: 7
 #define SHOW_STARS                  ((gSaveContext.globalSettings >> 8) & 1)  // Bits: 8
 
+#define FORCE_AUTOSAVE              (gSaveContext.options[0] |=  (1 << 1))
+#define UNDO_CHALLENGE_MODE         (gSaveContext.options[1] &= ~(3 << 20))
+
 #define MAX_SWORD_HEALTH    8
 #define MAGIC_COST(magic)   (CHECK_UPGRADE_ITEM(UPGRADE_HALF_MAGIC_COST) ? (magic / 2) : magic)
 
@@ -639,6 +652,12 @@ typedef enum LinkAge {
 #define GET_BIT_16(x)    (((x) & BIT_16) >> 15)
 
 #define CLOCK_TIME(hr, min) ((s32)(((hr) * 60 + (min)) * (f32)0x10000 / (24 * 60) + 0.5f))
+#define DAY_LENGTH (CLOCK_TIME(24, 0))
+#define TIME_TO_MINUTES_F(time) ((time) * ((24.0f * 60.0f) / 0x10000)) // 0.021972656f
+#define TIME_TO_SECONDS_F(time) ((time) * ((24.0f * 60.0f * 60.0f) / 0x10000))
+#define CURRENT_DAY MIN(gSaveContext.save.totalDays, 2)
+#define TIME_UNTIL_CHALLENGE_END ((3 - CURRENT_DAY) * DAY_LENGTH - (u16)(gSaveContext.save.dayTime - CLOCK_TIME(6, 0)))
+#define DAWN_TIME (TIMER_CHALLENGE == 0 ? CLOCK_TIME(6, 30) : CLOCK_TIME(6, 0))
 
 #define IS_DAY (gSaveContext.save.nightFlag == 0)
 #define IS_NIGHT (gSaveContext.save.nightFlag == 1)
@@ -868,6 +887,8 @@ typedef enum LinkAge {
 #define EVENTCHKINF_AA 0xAA
 #define EVENTCHKINF_AC 0xAC
 #define EVENTCHKINF_AD 0xAD
+#define EVENTCHKINF_CAPTAIN_KEETA_1 0xAE
+#define EVENTCHKINF_CAPTAIN_KEETA_2 0xAF
 #define EVENTCHKINF_B0 0xB0
 #define EVENTCHKINF_B1 0xB1
 #define EVENTCHKINF_B2 0xB2
@@ -1247,6 +1268,7 @@ typedef enum IngoRaceState {
 
 // Is the running man race active
 #define EVENTINF_MARATHON_ACTIVE 0x10
+#define EVENTINF_INTRO_CS_WATCHED_GOMESS 0x11
 
 // EVENTINF 0x20-0x24
 #define EVENTINF_INDEX_HAGGLING_TOWNSFOLK 0x2

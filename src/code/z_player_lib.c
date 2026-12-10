@@ -176,6 +176,26 @@ s16 sBootData[PLAYER_BOOTS_MAX][17] = {
         400,                         // IREG(69)
         FRAMERATE_CONST(200, 240),   // MREG(95)
     },
+    // PLAYER_BOOTS_ZORA_SWIMMING,
+    {
+        200,                         // REG(19)
+        FRAMERATE_CONST(1000, 1200), // REG(30)
+        FRAMERATE_CONST(300, 360),   // REG(32)
+        800,                         // REG(34)
+        FRAMERATE_CONST(500, 600),   // REG(35)
+        FRAMERATE_CONST(400, 480),   // REG(36)
+        800,                         // REG(37)
+        FRAMERATE_CONST(400, 480),   // REG(38)
+        800,                         // R_DECELERATE_RATE
+        550,                         // R_RUN_SPEED_LIMIT
+        -100,                        // REG(68)
+        600,                         // REG(69)
+        540,                         // IREG(66)
+        750,                         // IREG(67)
+        125,                         // IREG(68)
+        400,                         // IREG(69)
+        FRAMERATE_CONST(200, 240),   // MREG(95)
+    },
 };
 
 // Used to map item actions to model groups
@@ -196,8 +216,8 @@ u8 sActionModelGroups[PLAYER_IA_MAX] = {
     PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_FIRE
     PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_ICE
     PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_LIGHT
-    PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_0C
-    PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_0D
+    PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_SILVER
+    PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_BOMB
     PLAYER_MODELGROUP_BOW,              // PLAYER_IA_BOW_0E
     PLAYER_MODELGROUP_SLINGSHOT,        // PLAYER_IA_SLINGSHOT
     PLAYER_MODELGROUP_HOOKSHOT,         // PLAYER_IA_HOOKSHOT
@@ -346,10 +366,14 @@ Gfx* sPlayerRightHandShieldDLs[PLAYER_SHIELD_MAX * MAX_LINK_MODELS] = {
     gLinkAdultRightHandClosedNearDL,
     gLinkChildHoldingHerosShieldDL,
     gLinkYoungHoldingHerosShieldDL,
-    // PLAYER_SHIELD_METAL
+    // PLAYER_SHIELD_WOODEN
     gLinkAdultRightHandClosedNearDL,
     gLinkChildHoldingWoodenShieldDL,
     gLinkYoungHoldingWoodenShieldDL,
+    // PLAYER_SHIELD_SACRED
+    gLinkAdultRightHandHoldingMirrorShieldNearDL,
+    gLinkChildHoldingSacredShieldDL,
+    gLinkYoungHoldingSacredShieldDL,
     // PLAYER_SHIELD_METAL
     gLinkAdultRightHandClosedNearDL,
     gLinkChildHoldingMetalShieldDL,
@@ -434,8 +458,8 @@ Gfx* gPlayerLeftHandClosedDLs[MAX_LINK_MODELS] = {
 };
 
 Gfx* gPlayerShields[][PLAYER_SHIELD_MAX-1] = {
-    { gLinkChildDekuShieldWithMatrixDL, gLinkChildHylianShieldAndSheathNearDL, gLinkChildMirrorShieldWithMatrixDL, gLinkChildHerosShieldWithMatrixDL, gLinkChildWoodenShieldWithMatrixDL, gLinkChildMetalShieldWithMatrixDL },
-    { gLinkYoungDekuShieldWithMatrixDL, gLinkYoungHylianShieldAndSheathNearDL, gLinkYoungMirrorShieldWithMatrixDL, gLinkYoungHerosShieldWithMatrixDL, gLinkYoungWoodenShieldWithMatrixDL, gLinkYoungMetalShieldWithMatrixDL },
+    { gLinkChildDekuShieldWithMatrixDL, gLinkChildHylianShieldAndSheathNearDL, gLinkChildMirrorShieldWithMatrixDL, gLinkChildHerosShieldWithMatrixDL, gLinkChildWoodenShieldWithMatrixDL, gLinkChildSacredShieldWithMatrixDL, gLinkChildMetalShieldWithMatrixDL },
+    { gLinkYoungDekuShieldWithMatrixDL, gLinkYoungHylianShieldAndSheathNearDL, gLinkYoungMirrorShieldWithMatrixDL, gLinkYoungHerosShieldWithMatrixDL, gLinkYoungWoodenShieldWithMatrixDL, gLinkYoungSacredShieldWithMatrixDL, gLinkYoungMetalShieldWithMatrixDL },
 };
 
 Gfx* gPlayerSheathedSwords[][6] = {
@@ -645,7 +669,11 @@ void Player_SetBootData(PlayState* play, Player* this) {
         }
         REG(27) = 500;
         REG(48) = 100;
-    }
+    } else if (Player_CanZoraSwim(this) && this->stateFlags3 & PLAYER_STATE3_ZORA_SWIMMING) {
+        currentBoots = PLAYER_BOOTS_ZORA_SWIMMING;
+        REG(27) = 500;
+        REG(48) = 100;
+    } 
 
     bootRegs = sBootData[currentBoots];
     REG(19) = bootRegs[0];
@@ -784,6 +812,10 @@ void Player_SetEquipmentData(PlayState* play, Player* this) {
     }
 }
 
+u8 Player_CanZoraSwim(Player* this) {
+     return this->currentBoots == PLAYER_BOOTS_PEGASUS;
+}
+
 void Player_UpdateBottleHeld(PlayState* play, Player* this, s32 item, s32 itemAction) {
     Inventory_UpdateBottleItem(play, item, this->heldItemButton);
 
@@ -901,10 +933,22 @@ s32 Player_HasMirrorShieldEquipped(PlayState* play) {
     return (this->currentShield == PLAYER_SHIELD_MIRROR);
 }
 
+u8 Player_HasSacredShieldEquipped(PlayState* play) {
+    Player* this = GET_PLAYER(play);
+    
+    return !(!CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED) && Play_IsForsakenKingdomScene(play)) && this->currentShield == PLAYER_SHIELD_MIRROR;
+}
+
 int Player_HasMirrorShieldSetToDraw(PlayState* play) {
     Player* this = GET_PLAYER(play);
 
     return (this->rightHandType == PLAYER_MODELTYPE_RH_SHIELD) && (this->currentShield == PLAYER_SHIELD_MIRROR);
+}
+
+u8 Player_HasLightArrow() {
+    if (IS_CHILD_QUEST)
+        return (CHECK_UPGRADE_ITEM(UPGRADE_ARROW_LIGHT) || CHECK_UPGRADE_ITEM(UPGRADE_ARROW_SILVER)) ? true : false;
+    return (INV_CONTENT(ITEM_ARROW_LIGHT) == ITEM_ARROW_LIGHT || INV_CONTENT(ITEM_ARROW_SILVER) == ITEM_ARROW_SILVER) ? true : false;
 }
 
 s32 Player_ActionToMagicSpell(Player* this, s32 itemAction) {
@@ -950,6 +994,10 @@ s32 Player_HoldsTwoHandedWeapon(Player* this) {
 int Player_HoldsBrokenKnife(Player* this) {
     return (this->heldItemAction == PLAYER_IA_SWORD_BIGGORON) &&
            (IS_CHILD_QUEST ? LINK_IS_ADULT && !gSaveContext.save.info.playerData.swordHealth : !gSaveContext.save.info.playerData.swordHealth);
+}
+
+u8 Player_CanUseMasterSwordBeam(Player* this) {
+    return this->itemAction == PLAYER_IA_SWORD_MASTER && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_MASTER) && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_MASTER_BEAM) && IS_CHILD_QUEST;
 }
 
 u8 Player_HoldsCane(Player* this) {
@@ -1171,10 +1219,12 @@ Color_RGB8 sGauntletColors[] = {
 u8 Player_GetShieldSkin(void) {
     if (LINK_IS_ADULT)
         return 0;
-    else if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_DEKU && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN))
+    else if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_DEKU   && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN))
         return 4;
-    else if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_HEROS && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL))
-        return 2;
+    else if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_MIRROR && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED))
+        return 3;
+    else if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_HEROS  && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL))
+        return 3;
     return 0;
 }
 
@@ -1428,7 +1478,14 @@ s32 Player_OverrideLimbDrawGameplayCommon(PlayState* play, s32 limbIndex, Gfx** 
 
         pos->y -= this->unk_6C4;
 
-        if (this->unk_6C2 != 0) {
+        if (this->stateFlags3 & PLAYER_STATE3_ZORA_SWIMMING) {
+            Matrix_Translate(pos->x, ((Math_CosS(this->unk_6C2) - 1.0f) * 200.0f) + pos->y, pos->z, MTXMODE_APPLY);
+            Matrix_RotateX(BINANG_TO_RAD(this->unk_6C2), MTXMODE_APPLY);
+            Matrix_RotateZ(BINANG_TO_RAD(this->zoraSwimRoll), MTXMODE_APPLY);
+            Matrix_RotateZYX(rot->x, rot->y, rot->z, MTXMODE_APPLY);
+            pos->x = pos->y = pos->z = 0.0f;
+            rot->x = rot->y = rot->z = 0;
+        } else if (this->unk_6C2 != 0) {
             Matrix_Translate(pos->x, ((Math_CosS(this->unk_6C2) - 1.0f) * 200.0f) + pos->y, pos->z, MTXMODE_APPLY);
             Matrix_RotateX(BINANG_TO_RAD(this->unk_6C2), MTXMODE_APPLY);
             Matrix_RotateZYX(rot->x, rot->y, rot->z, MTXMODE_APPLY);
@@ -1450,7 +1507,9 @@ s32 Player_OverrideLimbDrawGameplayCommon(PlayState* play, s32 limbIndex, Gfx** 
                 Matrix_RotateY(BINANG_TO_RAD(this->upperLimbYawSecondary), MTXMODE_APPLY);
             }
             if (this->upperLimbRot.y != 0) {
-                Matrix_RotateY(BINANG_TO_RAD(this->upperLimbRot.y), MTXMODE_APPLY);
+                if (play->shootingGalleryStatus > 0)
+                    Matrix_RotateY(BINANG_TO_RAD(R_ENABLE_MIRROR == 1 ? -this->upperLimbRot.y : this->upperLimbRot.y), MTXMODE_APPLY);
+                else Matrix_RotateY(BINANG_TO_RAD(this->upperLimbRot.y), MTXMODE_APPLY);
             }
             if (this->upperLimbRot.x != 0) {
                 Matrix_RotateX(BINANG_TO_RAD(this->upperLimbRot.x), MTXMODE_APPLY);
@@ -1765,25 +1824,34 @@ void Player_DrawHookshotReticle(PlayState* play, Player* this, f32 arg2) {
     }
 }
 
-void Player_DrawBowReticle(PlayState* play, Player* this) {
-    static Vec3f sBowReticleOffset = { -500.0f, -100.0f, 77600.0f };
-    Vec3f sp74, sp68;
-    f32 sp64, sp60;
+void Player_DrawRangedWeaponReticle(PlayState* play, Player* this, u8 itemAction) {
+    MtxF sp44;
+    Vec3f sp74, sp68, sBowReticleOffset;
+    f32 sp64, sp60, zDepth = PLAYER_IA_SLINGSHOT ? 38600.0f : 77600.0f;
 
-    Matrix_MultVec3f(&sBowReticleOffset, &sp74);
-    SkinMatrix_Vec3fMtxFMultXYZW(&play->viewProjectionMtxF, &sp74, &sp68, &sp64);
+    Matrix_RotateZYX(0, R_ENABLE_MIRROR == 1 ? -15016 : -15216, -17496, MTXMODE_APPLY);
+    Matrix_Get(&sp44);
 
-    if (sp64 > 1.0f) {
-        OPEN_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
-        OVERLAY_DISP = Gfx_SetupDL(OVERLAY_DISP, SETUPDL_7);
+    if (func_8002DD78(this)) {
+        Matrix_Translate(R_ENABLE_MIRROR == 1 ? 800.0f : 500.0f, 300.0f, 0.0f, MTXMODE_APPLY);
+        sBowReticleOffset.x = -500.0f;
+        sBowReticleOffset.y = -100.0f;
+        sBowReticleOffset.z = zDepth;
+        Matrix_MultVec3f(&sBowReticleOffset, &sp74);
         SkinMatrix_Vec3fMtxFMultXYZW(&play->viewProjectionMtxF, &sp74, &sp68, &sp64);
-        sp60 = (sp64 < 200.0f) ? 0.08f : (sp64 / 200.0f) * 0.08f;
-        Matrix_Translate(sp74.x, sp74.y, sp74.z, MTXMODE_NEW);
-        Matrix_Scale(sp60, sp60, sp60, MTXMODE_APPLY);
-        MATRIX_FINALIZE_AND_LOAD(OVERLAY_DISP++, play->state.gfxCtx, __FILE__, __LINE__);
-        gSPSegment(OVERLAY_DISP++, 0x06, play->objectCtx.slots[this->actor.objectSlot].segment);
-        gSPDisplayList(OVERLAY_DISP++, gLinkHookshotReticleDL);
-        CLOSE_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
+
+        if (sp64 > 1.0f) {
+            OPEN_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
+            OVERLAY_DISP = Gfx_SetupDL(OVERLAY_DISP, SETUPDL_7);
+            SkinMatrix_Vec3fMtxFMultXYZW(&play->viewProjectionMtxF, &sp74, &sp68, &sp64);
+            sp60 = (sp64 < 200.0f) ? 0.08f : (sp64 / 200.0f) * 0.08f;
+            Matrix_Translate(sp74.x, sp74.y, sp74.z, MTXMODE_NEW);
+            Matrix_Scale(sp60, sp60, sp60, MTXMODE_APPLY);
+            MATRIX_FINALIZE_AND_LOAD(OVERLAY_DISP++, play->state.gfxCtx, __FILE__, __LINE__);
+            gSPSegment(OVERLAY_DISP++, 0x06, play->objectCtx.slots[this->actor.objectSlot].segment);
+            gSPDisplayList(OVERLAY_DISP++, gLinkHookshotReticleDL);
+            CLOSE_DISPS(play->state.gfxCtx, __FILE__, __LINE__);
+        }
     }
 }
 
@@ -2040,9 +2108,10 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, Ve
             Matrix_Scale(1.0f, this->unk_858, 1.0f, MTXMODE_APPLY);
 
             if (!LINK_IS_ADULT && this->heldItemAction == PLAYER_IA_SLINGSHOT) {
-                if (R_ENABLE_MIRROR == 1)
-                    Matrix_RotateZ(this->unk_858 * -0.3f, MTXMODE_APPLY);
-                else Matrix_RotateZ(this->unk_858 * -0.2f, MTXMODE_APPLY);
+                //if (R_ENABLE_MIRROR == 1)
+                //    Matrix_RotateZ(this->unk_858 * -0.3f, MTXMODE_APPLY);
+                //else Matrix_RotateZ(this->unk_858 * -0.2f, MTXMODE_APPLY);
+                Matrix_RotateZ(this->unk_858 * -0.2f, MTXMODE_APPLY);
             }
 
             MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_player_lib.c", 2804);
@@ -2107,24 +2176,9 @@ void Player_PostLimbDrawGameplay(PlayState* play, s32 limbIndex, Gfx** dList, Ve
                                                    (this->heldItemAction == PLAYER_IA_HOOKSHOT) ? 38600.0f : 77600.0f);
                     }
                 }
-            } else if (this->heldItemAction == PLAYER_IA_BOW_FIRE || this->heldItemAction == PLAYER_IA_BOW_ICE || this->heldItemAction == PLAYER_IA_BOW_LIGHT || this->heldItemAction == PLAYER_IA_BOW) {
-                if (heldActor != NULL && BOW_AIMING_RETICLE) {
-                    u8 skip = false;
-                    MtxF sp44;
-
-                    if (R_ENABLE_MIRROR == 1)
-                        if ( (Play_GetCamera(play, CAM_ID_MAIN)->mode == CAM_MODE_AIM_ADULT && this->rideActor != NULL) || play->shootingGalleryStatus > 0)
-                            skip = true;
-
-                    Matrix_RotateZYX(0, R_ENABLE_MIRROR == 1 ? -15016 : -15216, -17496, MTXMODE_APPLY);
-                    Matrix_Get(&sp44);
-
-                    if (func_8002DD78(this) && !skip) {
-                        Matrix_Translate(R_ENABLE_MIRROR == 1 ? 800.0f : 500.0f, 300.0f, 0.0f, MTXMODE_APPLY);
-                        Player_DrawBowReticle(play, this);
-                    }
-                }
-            }
+            } else if (heldActor != NULL && BOW_AIMING_RETICLE)
+                if (this->heldItemAction == PLAYER_IA_BOW_FIRE || this->heldItemAction == PLAYER_IA_BOW_ICE || this->heldItemAction == PLAYER_IA_BOW_LIGHT || this->heldItemAction == PLAYER_IA_BOW_SILVER || this->heldItemAction == PLAYER_IA_BOW || this->heldItemAction == PLAYER_IA_SLINGSHOT)
+                    Player_DrawRangedWeaponReticle(play, this, this->heldItemAction);
 
             if ((this->unk_862 != 0) || ((func_8002DD6C(this) == 0) && (heldActor != NULL))) {
                 if (!(this->stateFlags1 & PLAYER_STATE1_10) && (this->unk_862 != 0) &&

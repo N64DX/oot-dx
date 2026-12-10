@@ -44,7 +44,7 @@ static ColliderCylinderInit sCylinderInit = {
     {
         ELEM_MATERIAL_UNK0,
         { 0x00000000, 0x00, 0x00 },
-        { 0xF7CFFFFF, 0x00, 0x00 },
+        { 0xFFCFFFFF, 0x00, 0x00 },
         ATELEM_NONE | ATELEM_SFX_NORMAL,
         ACELEM_ON,
         OCELEM_ON,

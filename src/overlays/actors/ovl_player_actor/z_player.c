@@ -15,6 +15,7 @@
 #include "overlays/actors/ovl_En_Fish/z_en_fish.h"
 #include "overlays/actors/ovl_En_Horse/z_en_horse.h"
 #include "overlays/actors/ovl_En_Insect/z_en_insect.h"
+#include "overlays/actors/ovl_En_Arrow/z_en_arrow.h"
 #include "overlays/actors/ovl_Item_Somaria_Cube/z_item_somaria_cube.h"
 #include "overlays/effects/ovl_Effect_Ss_Fhg_Flash/z_eff_ss_fhg_flash.h"
 
@@ -187,6 +188,7 @@ s32 func_8083501C(Player* this, PlayState* play);
 s32 func_808351D4(Player* this, PlayState* play);
 s32 func_808353D8(Player* this, PlayState* play);
 s32 func_80835588(Player* this, PlayState* play);
+void func_80835688(Player* this, PlayState* play);
 s32 Player_UpperAction_CarryActor(Player* this, PlayState* play);
 s32 func_80835800(Player* this, PlayState* play);
 s32 func_80835884(Player* this, PlayState* play);
@@ -280,6 +282,7 @@ void func_808529D0(PlayState* play, Player* this, CsCmdActorCue* cue);
 void func_80852C50(PlayState* play, Player* this, CsCmdActorCue* cue);
 void PlayerCs_InitDekuWalk(PlayState* play, Player* this, CsCmdActorCue* cue);
 void PlayerCs_DekuWalk(PlayState* play, Player* this, CsCmdActorCue* cue);
+void PlayerCs_InitWait2WaitR(PlayState* play, Player* this, CsCmdActorCue* cue);
 int Player_IsDroppingFish(PlayState* play);
 s32 Player_StartFishing(PlayState* play);
 s32 func_80852F38(PlayState* play, Player* this);
@@ -289,6 +292,19 @@ void Player_RequestQuake(PlayState* play, s32 speed, s32 y, s32 duration);
 s32 Player_InflictDamage(PlayState* play, s32 damage);
 void Player_StartTalking(PlayState* play, Actor* actor);
 void func_80838940(Player* this, LinkAnimationHeader* anim, f32 arg2, PlayState* play, u16 sfxId);
+
+void func_8084B000(Player* this);
+s32 Player_TryStartZoraSwim(PlayState* play, Player* this);
+void Player_SetupZoraSwim(PlayState* play, Player* this);
+void Player_ReturnToStandStill(Player* this, PlayState* play);
+void Player_SpawnBoosterEffects(PlayState* play, Player* this);
+s32 Player_TryStartBoosterJump(Player* this, PlayState* play);
+
+void Player_Action_ZoraSwim(Player* this, PlayState* play);
+void Player_Action_ZoraSwimJump(Player* this, PlayState* play);
+void Player_Action_StartBoosterJump(Player* this, PlayState* play);
+void Player_Action_BoosterJump(Player* this, PlayState* play);
+void Player_Action_FinishBoosterJump(Player* this, PlayState* play);
 
 void Player_Action_80840450(Player* this, PlayState* play);
 void Player_Action_808407CC(Player* this, PlayState* play);
@@ -838,6 +854,7 @@ static GetItemEntry sGetItemTable[] = {
     GET_ITEM(ITEM_GOLDEN_FEATHER,            OBJECT_GI_FEATHER,     GID_GOLDEN_FEATHER,       GETITEM_CQ_TEXT(GI_GOLDEN_FEATHER),        0x80, CHEST_ANIM_LONG),  // GI_GOLDEN_FEATHER
     GET_ITEM(ITEM_SWORD_FAIRYS,              OBJECT_GI_SWORD_4_MM,  GID_SWORD_FAIRYS,         GETITEM_CQ_TEXT(GI_SWORD_FAIRYS),          0x80, CHEST_ANIM_LONG),  // GI_SWORD_FAIRYS
     GET_ITEM(ITEM_SHIELD_WOODEN,             OBJECT_GI_SHIELD_1,    GID_SHIELD_WOODEN,        GETITEM_CQ_TEXT(GI_SHIELD_WOODEN),         0xA0, CHEST_ANIM_SHORT), // GI_SHIELD_WOODEN
+    GET_ITEM(ITEM_SHIELD_SACRED,             OBJECT_GI_SHIELD_3_MM, GID_SHIELD_SACRED,        GETITEM_CQ_TEXT(GI_SHIELD_SACRED),         0x80, CHEST_ANIM_LONG),  // GI_SHIELD_SACRED
     GET_ITEM(ITEM_SHIELD_HEROS,              OBJECT_GI_SHIELD_2_MM, GID_SHIELD_HEROS,         GETITEM_CQ_TEXT(GI_SHIELD_HEROS),          0xA0, CHEST_ANIM_SHORT), // GI_SHIELD_HEROS
     GET_ITEM(ITEM_SHIELD_METAL,              OBJECT_GI_SHIELD_2_MM, GID_SHIELD_METAL,         GETITEM_CQ_TEXT(GI_SHIELD_METAL),          0xA0, CHEST_ANIM_SHORT), // GI_SHIELD_METAL
 	GET_ITEM(ITEM_SWORD_HEROS,               OBJECT_GI_SWORD_1_MM,  GID_SWORD_HEROS,          GETITEM_CQ_TEXT(GI_SWORD_HEROS),           0x80, CHEST_ANIM_LONG),  // GI_SWORD_HEROS
@@ -850,6 +867,8 @@ static GetItemEntry sGetItemTable[] = {
     GET_ITEM(ITEM_BOTTLE_POTION_SHIELD,      OBJECT_GI_LIQUID,      GID_BOTTLE_POTION_SHIELD, GETITEM_CQ_TEXT(GI_BOTTLE_POTION_SHIELD),  0x80, CHEST_ANIM_LONG),  // GI_BOTTLE_POTION_SHIELD
 	GET_ITEM(ITEM_BOOTS_PEGASUS,             OBJECT_GI_BOOTS_2,     GID_BOOTS_PEGASUS,        GETITEM_CQ_TEXT(GI_BOOTS_PEGASUS),         0x80, CHEST_ANIM_LONG),  // GI_BOOTS_PEGASUS
 	GET_ITEM(ITEM_PERFECT_BLOCK,             OBJECT_GI_TITLE_DEED,  GID_LAND_TITLE_DEED,      GETITEM_CQ_TEXT(GI_PERFECT_BLOCK),         0x80, CHEST_ANIM_LONG),  // GI_PERFECT_BLOCK
+    GET_ITEM(ITEM_ARROW_BOMB_UPGRADE,        OBJECT_GI_BOMBPOUCH,   GID_BOMB_BAG_40,          GETITEM_CQ_TEXT(GI_ARROW_BOMB_UPGRADE),    0x80, CHEST_ANIM_LONG),  // GI_ARROW_BOMB_UPGRADE
+    GET_ITEM(ITEM_ARROW_SILVER,              OBJECT_GI_M_ARROW,     GID_ARROW_SILVER,         GETITEM_CQ_TEXT(GI_ARROW_SILVER),          0x80, CHEST_ANIM_LONG),  // GI_ARROW_SILVER
 	GET_ITEM(ITEM_BULLET_BAG_60,             OBJECT_GI_DEKUPOUCH,   GID_BULLET_BAG_50,        GETITEM_CQ_TEXT(GI_BULLET_BAG_60),         0x80, CHEST_ANIM_LONG),  // GI_BULLET_BAG_60
 	GET_ITEM(ITEM_QUIVER_60,                 OBJECT_GI_ARROWCASE,   GID_QUIVER_50,            GETITEM_CQ_TEXT(GI_QUIVER_60),             0x80, CHEST_ANIM_LONG),  // GI_QUIVER_60
 	GET_ITEM(ITEM_BOMB_BAG_50,               OBJECT_GI_BOMBPOUCH,   GID_BOMB_BAG_40,          GETITEM_CQ_TEXT(GI_BOMB_BAG_50),           0x80, CHEST_ANIM_LONG),  // GI_BOMB_BAG_50
@@ -859,15 +878,17 @@ static GetItemEntry sGetItemTable[] = {
 	GET_ITEM(ITEM_BOTTOMLESS_WALLET,         OBJECT_GI_PURSE,       GID_WALLET_GIANT,         GETITEM_CQ_TEXT(GI_WALLET_BOTTOMLESS),     0x80, CHEST_ANIM_LONG),  // GI_WALLET_BOTTOMLESS
 	GET_ITEM(ITEM_SHIELD_DEKU_UPGRADE,       OBJECT_GI_SHIELD_1,    GID_SHIELD_DEKU,          GETITEM_CQ_TEXT(GI_SHIELD_DEKU_UPGRADE),   0x80, CHEST_ANIM_LONG),  // GI_SHIELD_DEKU_UPGRADE
 	GET_ITEM(ITEM_SHIELD_HYLIAN_UPGRADE,     OBJECT_GI_SHIELD_2,    GID_SHIELD_HYLIAN,        GETITEM_CQ_TEXT(GI_SHIELD_HYLIAN_UPGRADE), 0x80, CHEST_ANIM_LONG),  // GI_SHIELD_HYLIAN_UPGRADE
-	GET_ITEM(ITEM_SHIELD_MIRROR_UPGRADE,     OBJECT_GI_SHIELD_3_MM, GID_SHIELD_MIRROR_MM,     GETITEM_CQ_TEXT(GI_SHIELD_MIRROR_UPGRADE), 0x80, CHEST_ANIM_LONG),  // GI_SHIELD_MIRROR_UPGRADE
+	GET_ITEM(ITEM_SHIELD_MIRROR_UPGRADE,     OBJECT_GI_SHIELD_3,    GID_SHIELD_MIRROR,        GETITEM_CQ_TEXT(GI_SHIELD_MIRROR_UPGRADE), 0x80, CHEST_ANIM_LONG),  // GI_SHIELD_MIRROR_UPGRADE
 	GET_ITEM(ITEM_SHIELD_HEROS_UPGRADE,      OBJECT_GI_SHIELD_2_MM, GID_SHIELD_HEROS,         GETITEM_CQ_TEXT(GI_SHIELD_HEROS_UPGRADE),  0x80, CHEST_ANIM_LONG),  // GI_SHIELD_HEROS_UPGRADE
+    GET_ITEM(ITEM_SHIELD_DEKU_UPGRADE,       OBJECT_GI_SHIELD_1,    GID_SHIELD_WOODEN,        GETITEM_CQ_TEXT(GI_SHIELD_DEKU_UPGRADE),   0x80, CHEST_ANIM_LONG),  // GI_SHIELD_WOODEN_UPGRADE
+	GET_ITEM(ITEM_SHIELD_MIRROR_UPGRADE,     OBJECT_GI_SHIELD_3_MM, GID_SHIELD_SACRED,        GETITEM_CQ_TEXT(GI_SHIELD_MIRROR_UPGRADE), 0x80, CHEST_ANIM_LONG),  // GI_SHIELD_SACRED_UPGRADE
+	GET_ITEM(ITEM_SHIELD_HEROS_UPGRADE,      OBJECT_GI_SHIELD_2_MM, GID_SHIELD_METAL,         GETITEM_CQ_TEXT(GI_SHIELD_HEROS_UPGRADE),  0x80, CHEST_ANIM_LONG),  // GI_SHIELD_METAL_UPGRADE
     GET_ITEM(ITEM_SWORD_BIGGORON,            OBJECT_GI_SWORD_3_MM,  GID_SWORD_SILVER,         GETITEM_CQ_TEXT(GI_SWORD_SILVER),          0x80, CHEST_ANIM_LONG),  // GI_SWORD_SILVER
     GET_ITEM(ITEM_SWORD_BIGGORON,            OBJECT_GI_SWORD_3_MM,  GID_SWORD_GILDED,         GETITEM_CQ_TEXT(GI_SWORD_GILDED),          0x80, CHEST_ANIM_LONG),  // GI_SWORD_GILDED
 	GET_ITEM(ITEM_BROKEN_GORONS_SWORD,       OBJECT_GI_GOLD_DUST,   GID_GOLD_DUST,            GETITEM_CQ_TEXT(GI_GOLD_DUST),             0x80, CHEST_ANIM_LONG),  // GI_GOLD_DUST
 	GET_ITEM(ITEM_BOW,                       OBJECT_GI_HEROS_BOW,   GID_HEROS_BOW,            GETITEM_CQ_TEXT(GI_HEROS_BOW),             0x80, CHEST_ANIM_LONG),  // GI_HEROS_BOW
 	GET_ITEM(ITEM_STRENGTH_SILVER_GAUNTLETS, OBJECT_GI_BRACELET,    GID_POWER_BRACELET,       GETITEM_CQ_TEXT(GI_POWER_BRACELET),        0x80, CHEST_ANIM_LONG),  // GI_POWER_BRACELET
 	GET_ITEM(ITEM_STRENGTH_GOLD_GAUNTLETS,   OBJECT_GI_BRACELET,    GID_POWER_BRACELET,       GETITEM_CQ_TEXT(GI_POWER_BRACELETS),       0x80, CHEST_ANIM_LONG),  // GI_POWER_BRACELETS
-    GET_ITEM(ITEM_SHIELD_MIRROR,             OBJECT_GI_SHIELD_3_MM, GID_SHIELD_MIRROR_MM,     GETITEM_CQ_TEXT(GI_SHIELD_MIRROR_MM),      0x80, CHEST_ANIM_LONG),  // GI_SHIELD_MIRROR_MM
 	GET_ITEM(ITEM_HOOKSHOT,                  OBJECT_GI_HOOKSHOT_MM, GID_HOOKSHOT_MM,          0x36,                                      0x80, CHEST_ANIM_LONG),  // GI_HOOKSHOT_MM
 	GET_ITEM(ITEM_LONGSHOT,                  OBJECT_GI_HOOKSHOT_MM, GID_LONGSHOT_MM,          0x4F,                                      0x80, CHEST_ANIM_LONG),  // GI_LONGSHOT_MM
 };
@@ -1477,6 +1498,8 @@ static s8 sItemActions[] = {
     PLAYER_IA_CANE_OF_BYRNA,       // ITEM_CANE_OF_BYRNA
     PLAYER_IA_CANE_OF_SOMARIA,     // ITEM_CANE_OF_SOMARIA
     PLAYER_IA_BOTTLE_POTION_SHIELD, // ITEM_BOTTLE_POTION_SHIELD
+    PLAYER_IA_BOW_SILVER,          // ITEM_ARROW_SILVER
+    PLAYER_IA_BOW_SILVER,          // ITEM_BOW_SILVER
     PLAYER_IA_NONE,                // ITEM_SHIELD_WOODEN
     PLAYER_IA_NONE,                // ITEM_SHIELD_METAL
     PLAYER_IA_NONE,                // ITEM_GIANTS_KNIFE
@@ -1503,8 +1526,8 @@ static s32 (*sItemActionUpdateFuncs[])(Player* this, PlayState* play) = {
     func_8083501C,                 // PLAYER_IA_BOW_FIRE
     func_8083501C,                 // PLAYER_IA_BOW_ICE
     func_8083501C,                 // PLAYER_IA_BOW_LIGHT
-    func_8083501C,                 // PLAYER_IA_BOW_0C
-    func_8083501C,                 // PLAYER_IA_BOW_0D
+    func_8083501C,                 // PLAYER_IA_BOW_SILVER
+    func_8083501C,                 // PLAYER_IA_BOW_BOMB
     func_8083501C,                 // PLAYER_IA_BOW_0E
     func_8083501C,                 // PLAYER_IA_SLINGSHOT
     func_8083501C,                 // PLAYER_IA_HOOKSHOT
@@ -1580,8 +1603,8 @@ static void (*sItemActionInitFuncs[])(PlayState* play, Player* this) = {
     Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_FIRE
     Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_ICE
     Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_LIGHT
-    Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_0C
-    Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_0D
+    Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_SILVER
+    Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_BOMB
     Player_InitBowOrSlingshotIA, // PLAYER_IA_BOW_0E
     Player_InitBowOrSlingshotIA, // PLAYER_IA_SLINGSHOT
     Player_InitHookshotIA,       // PLAYER_IA_HOOKSHOT
@@ -1822,7 +1845,7 @@ static u8 sMagicSpellCosts[] = { 12, 24, 24, 12, 24, 12 };
 
 static u16 D_80854398[] = { NA_SE_IT_BOW_DRAW, NA_SE_IT_SLING_DRAW, NA_SE_IT_HOOKSHOT_READY };
 
-static u8 sMagicArrowCosts[] = { 4, 4, 8 };
+static u8 sMagicArrowCosts[] = { 4, 4, 8, 16 };
 
 static LinkAnimationHeader* D_808543A4[] = {
     &gPlayerAnim_link_anchor_waitR2defense,
@@ -2867,7 +2890,7 @@ void Player_ChangeShield(Player* this, PlayState* play, s32 button) {
 
         if ( (equipment->requiredAge != gSaveContext.save.linkAge && equipment->requiredAge <= LINK_AGE_CHILD) && !IS_CHILD_QUEST_AS_CHILD)
             continue;
-        if (SHIELD_DURABILITY && equipment->itemId == PLAYER_SHIELD_MIRROR && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_MIRROR_BROKEN))
+        if (HAS_SHIELD_DURABILITY && equipment->itemId == PLAYER_SHIELD_MIRROR && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_MIRROR_BROKEN))
             continue;
 
         if (CHECK_OWNED_EQUIP(EQUIP_TYPE_SHIELD, equipment->equipId)) {
@@ -2984,18 +3007,20 @@ typedef struct {
 
 static u8 ArrowIsObtained(const ItemID item) {
     switch (item) {
-        case ITEM_ARROW_FIRE:  return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_FIRE)  ? true : false;
-        case ITEM_ARROW_ICE:   return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_ICE)   ? true : false;
-        case ITEM_ARROW_LIGHT: return CHECK_UPGRADE_ITEM(UPGRADE_ARROW_LIGHT) ? true : false;
-        default:               return true;
+        case ITEM_ARROW_FIRE:   return  CHECK_UPGRADE_ITEM(UPGRADE_ARROW_FIRE)   ? true : false;
+        case ITEM_ARROW_ICE:    return  CHECK_UPGRADE_ITEM(UPGRADE_ARROW_ICE)    ? true : false;
+        case ITEM_ARROW_LIGHT:  return  CHECK_UPGRADE_ITEM(UPGRADE_ARROW_LIGHT)  ? true : false;
+        case ITEM_ARROW_SILVER: return  CHECK_UPGRADE_ITEM(UPGRADE_ARROW_SILVER) ? true : false;
+        default:                return true;
     }
 }
 
 static const ArrowInfo gArrows[] = {
-    { ITEM_BOW,         SLOT_BOW,         ITEM_BOW,       PLAYER_IA_BOW,       0x2, },
-    { ITEM_ARROW_FIRE,  SLOT_ARROW_FIRE,  ITEM_BOW_FIRE,  PLAYER_IA_BOW_FIRE,  0x3, },
-    { ITEM_ARROW_ICE,   SLOT_ARROW_ICE,   ITEM_BOW_ICE,   PLAYER_IA_BOW_ICE,   0x4, },
-    { ITEM_ARROW_LIGHT, SLOT_ARROW_LIGHT, ITEM_BOW_LIGHT, PLAYER_IA_BOW_LIGHT, 0x5, },
+    { ITEM_BOW,          SLOT_BOW,          ITEM_BOW,        PLAYER_IA_BOW,        ARROW_NORMAL },
+    { ITEM_ARROW_FIRE,   SLOT_ARROW_FIRE,   ITEM_BOW_FIRE,   PLAYER_IA_BOW_FIRE,   ARROW_FIRE   },
+    { ITEM_ARROW_ICE,    SLOT_ARROW_ICE,    ITEM_BOW_ICE,    PLAYER_IA_BOW_ICE,    ARROW_ICE    },
+    { ITEM_ARROW_LIGHT,  SLOT_ARROW_LIGHT,  ITEM_BOW_LIGHT,  PLAYER_IA_BOW_LIGHT,  ARROW_LIGHT  },
+    { ITEM_ARROW_SILVER, SLOT_ARROW_SILVER, ITEM_BOW_SILVER, PLAYER_IA_BOW_SILVER, ARROW_SILVER },
 };
 
 static const ArrowInfo* GetInfo(u16 variable) {
@@ -3008,15 +3033,16 @@ static const ArrowInfo* GetInfo(u16 variable) {
 
 static u8 GetMagicCostByInfo(const ArrowInfo *info) {
     switch (info->item) {
-        case ITEM_ARROW_FIRE:  return MAGIC_COST(sMagicArrowCosts[0]);
-        case ITEM_ARROW_ICE:   return MAGIC_COST(sMagicArrowCosts[1]);
-        case ITEM_ARROW_LIGHT: return MAGIC_COST(sMagicArrowCosts[2]);
-        default:               return 0;
+        case ITEM_ARROW_FIRE:   return MAGIC_COST(sMagicArrowCosts[0]);
+        case ITEM_ARROW_ICE:    return MAGIC_COST(sMagicArrowCosts[1]);
+        case ITEM_ARROW_LIGHT:  return MAGIC_COST(sMagicArrowCosts[2]);
+        case ITEM_ARROW_SILVER: return MAGIC_COST(sMagicArrowCosts[3]);
+        default:                return 0;
     }
 }
 
 static const ArrowInfo* GetNextInfo(u16 variable) {
-    static const u8 cycleOrder[] = { 2, 3, 4, 5 };
+    static const u8 cycleOrder[] = { 2, 3, 4, 5, 6 };
     const ArrowInfo* curInfo     = GetInfo(variable);
     const u8 magicCost           = GetMagicCostByInfo(curInfo);
     u8 i, startIdx = 0;
@@ -3100,14 +3126,14 @@ static void ArrowCycleHandle(Player* player, PlayState* play) {
     if (player->heldItemButton < 4)
         item = gSaveContext.save.info.equips.buttonItems[player->heldItemButton];
     else item = Interface_GetItemFromDpad(player->heldItemButton-4);
-    if ( (arrow->params < 2 || arrow->params > 5) || (item != ITEM_BOW && item != ITEM_BOW_FIRE && item != ITEM_BOW_ICE && item != ITEM_BOW_LIGHT) || (gSaveContext.hudVisibilityMode != HUD_VISIBILITY_ALL && gSaveContext.save.info.equips.buttonItems[0] == ITEM_BOW) )
+    if ( (arrow->params < ARROW_NORMAL || arrow->params > ARROW_SILVER) || (item != ITEM_BOW && !Interface_IsMagicBowItem(item)) || (gSaveContext.hudVisibilityMode != HUD_VISIBILITY_ALL && gSaveContext.save.info.equips.buttonItems[0] == ITEM_BOW) )
         return;
 
     curInfo  = GetInfo(arrow->params);
     nextInfo = GetNextInfo(arrow->params);
 
     if (curInfo == NULL || nextInfo == NULL || curInfo->var == nextInfo->var) {
-        if (curInfo->var == 2 && item != ITEM_BOW && gSaveContext.save.info.inventory.items[SLOT_BOW] == ITEM_BOW)
+        if (curInfo->var == ARROW_NORMAL && item != ITEM_BOW && gSaveContext.save.info.inventory.items[SLOT_BOW] == ITEM_BOW)
             UpdateButton(player, play, &gArrows[0]);
         Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
         return;
@@ -3231,8 +3257,39 @@ void Player_ProcessItemButtons(Player* this, PlayState* play) {
             u8 energyCost = (item == ITEM_ROCS_FEATHER ? 15 : 10) - (CHECK_UPGRADE_ITEM(UPGRADE_AMULET_OF_ENERGY) ? 5 : 0);
             if (((this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) || item == ITEM_GOLDEN_FEATHER) && gSaveContext.save.info.energy >= energyCost) {
                 Vec3f effectsPos = this->actor.home.pos;
+                f32 jumpVel = 7.15f;
+                u8 leafParams;
+
+                if (item == ITEM_GOLDEN_FEATHER && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && this->actor.floorBgId != BGCHECK_SCENE) {
+                    DynaPolyActor* dyna = DynaPoly_GetActor(&play->colCtx, this->actor.floorBgId);
+                    if (dyna != NULL && dyna->actor.id == ACTOR_OBJ_ETCETERA) {
+                        if (((dyna->actor.params & 0xFF80) >> 7) >= 2) { // Gold Deku Flower
+                            jumpVel    = 16.0f;
+                            leafParams = 1;
+                        } else { // Pink Deku Flower
+                            jumpVel    = 13.0f;
+                            leafParams = 0;
+                        }
+
+                        if (!(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && this->heldActor == NULL) {
+                            Actor* leaf = Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_ITEM_LEAF, this->actor.world.pos.x, this->actor.world.pos.y, this->actor.world.pos.z, 0, this->actor.shape.rot.y, 0, leafParams);
+                            if (leaf != NULL) {
+                                if (this->heldItemAction != PLAYER_IA_NONE) {
+                                    this->nextModelGroup = Player_ActionToModelGroup(this, PLAYER_IA_NONE);
+                                    Player_InitItemAction(play, this, PLAYER_IA_NONE);
+                                    this->heldItemId = ITEM_NONE_FE;
+                                }
+                                this->interactRangeActor = this->heldActor = leaf;
+                                this->getItemId = GI_NONE;
+                                this->unk_3BC.y = 0;
+                                this->stateFlags1 |= PLAYER_STATE1_CARRYING_ACTOR;
+                                func_80835688(this, play);
+                            }
+                        }
+                    }
+                }
                 this->featherUseCount++;
-                func_80838940(this, &gPlayerAnim_link_normal_newroll_jump_20f, 7.15f, play, NA_SE_VO_LI_SWORD_N);
+                func_80838940(this, &gPlayerAnim_link_normal_newroll_jump_20f, jumpVel, play, NA_SE_VO_LI_SWORD_N);
                 this->av2.actionVar2 = 1;
                 this->speedXZ = 5.0f;
                 this->actor.world.rot.y = this->yaw = this->actor.shape.rot.y;
@@ -3245,6 +3302,9 @@ void Player_ProcessItemButtons(Player* this, PlayState* play) {
             }
         } else if ((item == ITEM_CANE_OF_BYRNA || item == ITEM_CANE_OF_SOMARIA) && (R_IS_DASHING || gSaveContext.save.info.energy < 15)) {
             Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
+        } else if (Player_ItemToItemAction(item) >= PLAYER_IA_SWORD_MASTER && Player_ItemToItemAction(item) <= PLAYER_IA_SWORD_FAIRYS && this->jinxTimer != 0 && this->currentTunic != PLAYER_TUNIC_SPIRIT) {
+            if (Message_GetState(&play->msgCtx) == TEXT_STATE_NONE)
+                Message_StartTextbox(play, 0x9404, NULL);
         } else {
             this->heldItemButton = i;
             Player_UseItem(play, this, item);
@@ -3364,7 +3424,7 @@ s32 func_8083442C(Player* this, PlayState* play) {
                 magicArrowType = arrowType - ARROW_FIRE;
 
                 if (this->unk_860 >= 0) {
-                    if ((magicArrowType >= 0) && (magicArrowType <= 2) &&
+                    if ((magicArrowType >= 0) && (magicArrowType <= 3) &&
                         !Magic_RequestChange(play, sMagicArrowCosts[magicArrowType], MAGIC_CONSUME_NOW)) {
                         arrowType = ARROW_NORMAL;
                     }
@@ -3889,9 +3949,17 @@ s32 Player_UpperAction_CarryActor(Player* this, PlayState* play) {
         }
 #endif
 
-        if ((heldActor->id == ACTOR_EN_NIW) && (this->actor.velocity.y <= 0.0f)) {
-            this->actor.minVelocityY = -2.0f;
-            this->actor.gravity = -0.5f;
+        if ((heldActor->id == ACTOR_EN_NIW || heldActor->id == ACTOR_ITEM_LEAF) && (this->actor.velocity.y <= 0.0f)) {
+            if (heldActor->id == ACTOR_ITEM_LEAF && heldActor->params == 1) {
+                this->actor.minVelocityY = -1.0f;
+                this->actor.gravity = -0.1f;
+            } else if (heldActor->id == ACTOR_ITEM_LEAF && heldActor->params == 0) {
+                this->actor.minVelocityY = -1.5f;
+                this->actor.gravity = -0.25f;
+            } else {
+                this->actor.minVelocityY = -2.0f;
+                this->actor.gravity = -0.5f;
+            }
             this->fallStartHeight = this->actor.world.pos.y;
         }
 
@@ -4039,12 +4107,15 @@ s32 Player_SetupAction(PlayState* play, Player* this, PlayerActionFunc actionFun
     this->stateFlags1 &= ~(PLAYER_STATE1_2 | PLAYER_STATE1_TALKING | PLAYER_STATE1_26 | PLAYER_STATE1_28 |
                            PLAYER_STATE1_29 | PLAYER_STATE1_31);
     this->stateFlags2 &= ~(PLAYER_STATE2_19 | PLAYER_STATE2_USING_OCARINA | PLAYER_STATE2_IDLE_FIDGET);
-    this->stateFlags3 &= ~(PLAYER_STATE3_1 | PLAYER_STATE3_3 | PLAYER_STATE3_FLYING_WITH_HOOKSHOT);
+    this->stateFlags3 &= ~(PLAYER_STATE3_1 | PLAYER_STATE3_3 | PLAYER_STATE3_FLYING_WITH_HOOKSHOT | PLAYER_STATE3_ZORA_SWIMMING | PLAYER_STATE3_USING_BOOSTERS);
 
     this->av1.actionVar1 = 0;
     this->av2.actionVar2 = 0;
 
     this->idleType = PLAYER_IDLE_DEFAULT;
+
+    this->endZoraSwim = false;
+    this->zoraSwimRoll = this->shapeRollOffset = this->zoraSwimTurnInput = this->zoraSwimTurnInputSmoothed = 0;
 
     func_808326F0(this);
 
@@ -4248,7 +4319,7 @@ void func_80836448(PlayState* play, Player* this, LinkAnimationHeader* anim) {
     if (this->actor.category == ACTORCAT_PLAYER) {
         Audio_SetBgmVolumeOffDuringFanfare();
 
-        if (Inventory_ConsumeFairy(play)) {
+        if (Inventory_ConsumeFairy(play) && !play->timeChallengeModeEnded) {
             play->gameOverCtx.state = GAMEOVER_REVIVE_START;
             this->av1.actionVar1 = 1;
         } else {
@@ -5293,9 +5364,9 @@ f32 Player_SetDamageTakenMultiplierPerScene(u16 sceneId) {
         case SCENE_ROYAL_VAULT:
         case SCENE_GLOOMY_GRAVEYARD:
         case SCENE_STONE_TOWER:
-        case SCENE_STONE_TOWER_INVERTED:
+        case SCENE_STONE_TOWER_INV:
         case SCENE_STONE_TOWER_TEMPLE:
-        case SCENE_STONE_TOWER_TEMPLE_INVERTED:
+        case SCENE_STONE_TOWER_TEMPLE_INV:
             return 3.0f;
 
         case SCENE_INSIDE_GANONS_CASTLE:
@@ -5576,7 +5647,7 @@ void Player_CheckShieldDurability(Player* this, PlayState* play) {
         ShieldDurability* shield = &gSaveContext.save.info.shields[this->currentShield - 1];
         shieldDamageTimer = SECONDS(0.5);
 
-        if (Player_PerfectTime > 0 && (SHIELD_DURABILITY || CHECK_UPGRADE_ITEM(UPGRADE_PERFECT_BLOCK))) {
+        if (Player_PerfectTime > 0 && (HAS_SHIELD_DURABILITY || CHECK_UPGRADE_ITEM(UPGRADE_PERFECT_BLOCK))) {
             Player_PlaySfx(this, NA_SE_IT_EXPLOSION_LIGHT);
             if (CHECK_UPGRADE_ITEM(UPGRADE_PERFECT_BLOCK))
                 R_PERFECT_BLOCK_BOOST_TIMER = SECONDS(3);
@@ -5584,7 +5655,7 @@ void Player_CheckShieldDurability(Player* this, PlayState* play) {
             return;
         }
 
-        if (SHIELD_DURABILITY || (this->shieldDamage > 0x10 && this->currentShield == PLAYER_SHIELD_DEKU && IS_CHILD_QUEST) ) {
+        if (HAS_SHIELD_DURABILITY || (this->shieldDamage > 0x10 && this->currentShield == PLAYER_SHIELD_DEKU && IS_CHILD_QUEST) ) {
             this->shieldDamage = CLAMP_MAX(this->shieldDamage, 0x30);
             shield->durability -= CLAMP_MAX(this->shieldDamage, shield->durability);
             
@@ -5755,10 +5826,6 @@ s32 func_808382DC(Player* this, PlayState* play) {
                     this->swimmingInPoisonWater = false;
                     this->floorTypeTimer = 0;
                     this->actor.colChkInfo.damage = 4;
-                    func_80837C0C(play, this, PLAYER_HIT_RESPONSE_NONE, 4.0f, 5.0f, this->actor.shape.rot.y, 20);
-                } else if (this->floorTypeTimer >= SECONDS(5) && this->currentTunic != PLAYER_TUNIC_SPIRIT && play->roomCtx.curRoom.environmentType == ROOM_ENV_CURSED) {
-                    this->floorTypeTimer = 0;
-                    this->actor.colChkInfo.damage = 8;
                     func_80837C0C(play, this, PLAYER_HIT_RESPONSE_NONE, 4.0f, 5.0f, this->actor.shape.rot.y, 20);
                 } else if (Player_GetEnvironmentalHazard(play) < PLAYER_ENV_HAZARD_SWIMMING)
                     this->swimmingInPoisonWater = false;
@@ -6049,9 +6116,9 @@ void Player_HandleDungeonRushExits(PlayState* play) {
                 break;
 
             case ENTR_SPIRIT_TEMPLE_2:
-                if (CUR_UPG_VALUE(UPG_STRENGTH) >= PLAYER_STR_SILVER_G && !Player_GetSceneFlags(play)->extra.exit) {
+                if (CUR_UPG_VALUE(UPG_STRENGTH) >= PLAYER_STR_SILVER_G && !Player_GetSceneFlags(play)->exit) {
                     play->nextEntranceIndex = ENTR_SPIRIT_TEMPLE_DR;
-                    Player_GetSceneFlags(play)->extra.exit = 1;
+                    Player_GetSceneFlags(play)->exit = 1;
                 }
                 break;
 
@@ -6080,7 +6147,7 @@ void Player_HandleDungeonRushExits(PlayState* play) {
         }
     }
 
-    if (R_QUEST_MODE == DUNGEON_CHILD_RUSH && Player_GetSceneFlags(play)->extra.quest < 1) {
+    if (R_QUEST_MODE == DUNGEON_CHILD_RUSH && Player_GetSceneFlags(play)->quest < 1) {
         u8 resetItem = ITEM_NONE;
         u8 resetSlot = SLOT_NONE;
         u8 i;
@@ -6108,7 +6175,7 @@ void Player_HandleDungeonRushExits(PlayState* play) {
             case ENTR_GANONS_TOWER_0: {
                 SavedSceneFlags* flags = Player_GetSceneFlags(play);
                 flags->chest = flags->swch = flags->clear = flags->collect = flags->rooms = flags->floors = play->actorCtx.flags.chest = play->actorCtx.flags.swch = play->actorCtx.flags.clear = play->actorCtx.flags.collect = 0;
-                flags->extra.quest++;
+                flags->quest++;
                 play->nextEntranceIndex = sDungeonEntrances[play->sceneId];
                 gSaveContext.save.info.inventory.dungeonItems[play->sceneId] = gSaveContext.save.info.inventory.dungeonKeys[play->sceneId] = 0;
                 break;
@@ -6846,6 +6913,9 @@ void func_8083AA10(Player* this, PlayState* play) {
                 this->actor.world.pos.z = this->actor.prevPos.z;
                 return;
             }
+
+            if (Player_Action_ZoraSwimJump == this->actionFunc || this->stateFlags3 & PLAYER_STATE3_USING_BOOSTERS)
+                return;
 
             if (!(this->stateFlags3 & PLAYER_STATE3_1) &&
                 !(this->skelAnime.movementFlags & ANIM_FLAG_OVERRIDE_MOVEMENT) &&
@@ -7918,10 +7988,69 @@ void func_8083D0A8(PlayState* play, Player* this, f32 arg2) {
     Player_SetBootData(play, this);
 }
 
+void Player_ZoraSwimDamaged(Player* this, PlayState* play) {
+    func_8084B000(this);
+    Math_StepToF(&this->speedXZ, 0.0f, 0.4f);
+    if (LinkAnimation_Update(play, &this->skelAnime) && this->speedXZ < 10.0f)
+        func_80838F18(play, this);
+}
+
+s32 Player_CheckZoraSwimBonk(PlayState* play, Player* this, f32* speedXZ, f32 speedTarget) {
+    Actor* cylinderOc = NULL;
+
+    if (speedTarget <= *speedXZ) {
+        if ((this->actor.bgCheckFlags & BGCHECKFLAG_PLAYER_WALL_INTERACT) && sShapeYawToTouchedWall < 0x1C00) { // If interacting with a wall and close to facing it
+            if (!(play->transitionTrigger != TRANS_TRIGGER_OFF || play->transitionMode != TRANS_MODE_OFF)) {
+                if ((this->stateFlags3 & PLAYER_STATE3_ZORA_SWIMMING) && Player_Action_ZoraSwimJump != this->actionFunc) {
+                    Player_SetupAction(play, this, Player_ZoraSwimDamaged, 0);
+                    Player_AnimPlayOnceAdjusted(play, this, &gPlayerAnim_link_swimer_swim_hit);
+                    func_80832440(play, this);
+                    this->speedXZ *= 0.2f;
+                } else {
+                    Player_SetupAction(play, this, Player_Action_Roll, 0);
+                    Player_AnimPlayOnce(play, this, GET_PLAYER_ANIM(PLAYER_ANIMGROUP_hip_down, this->modelAnimType));
+                    this->av2.actionVar2 = 1;
+                }
+
+                this->speedXZ = -this->speedXZ;
+                Player_RequestQuake(play, 33267, 3, 12);
+                Player_RequestRumble(this, 255, 20, 150, 0);
+                Player_PlaySfx(this, NA_SE_PL_BODY_HIT);
+                Player_PlayVoiceSfx(this, NA_SE_VO_LI_CLIMB_END);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+void Player_Action_ZoraSwimJump(Player* this, PlayState* play) {
+    this->stateFlags2 |= PLAYER_STATE2_5;
+
+    if (LinkAnimation_Update(play, &this->skelAnime))
+        Player_AnimPlayLoopAdjusted(play, this, &gPlayerAnim_link_fish_swim);
+
+    Math_SmoothStepToS(&this->zoraSwimRoll, 0, 6, 0x7D0, 0x190);
+    if (!Player_CheckZoraSwimBonk(play, this, &this->speedXZ, 0.0f)) {
+        if (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+            this->stateFlags3 &= ~PLAYER_STATE3_ZORA_SWIMMING;
+            Player_SetBootData(play, this);
+            if (this->unk_6C2 > 0x36B0) {
+                this->actor.colChkInfo.damage = 0x10;
+                func_80837C0C(play, this, 1, 4.0f, 5.0f, this->actor.shape.rot.y, 20);
+            } else Player_SetupRoll(this, play);
+        } else {
+            this->actor.gravity = -1.0f;
+            this->unk_6C2 = Math_Atan2S(this->actor.speed, -this->actor.velocity.y);
+            //func_8082F164(this, BTN_R);
+        }
+    }
+}
+
 s32 func_8083D12C(PlayState* play, Player* this, Input* arg2) {
     if (!(this->stateFlags1 & PLAYER_STATE1_10) && !(this->stateFlags2 & PLAYER_STATE2_10)) {
         if ((arg2 == NULL) || (CHECK_BTN_ALL(arg2->press.button, BTN_A) && (ABS(this->unk_6C2) < 12000) &&
-                               (this->currentBoots != PLAYER_BOOTS_IRON))) {
+                               (this->currentBoots != PLAYER_BOOTS_IRON && (!Player_CanZoraSwim(this) || gSaveContext.save.info.energy < 10) && this->currentBoots != PLAYER_BOOTS_ZORA_SWIMMING))) {
 
             Player_SetupAction(play, this, Player_Action_8084DC48, 0);
             Player_AnimPlayOnce(play, this, &gPlayerAnim_link_swimer_swim_deep_start);
@@ -7940,10 +8069,27 @@ s32 func_8083D12C(PlayState* play, Player* this, Input* arg2) {
     }
 
     if ((this->stateFlags1 & PLAYER_STATE1_10) || (this->stateFlags2 & PLAYER_STATE2_10)) {
-        if (this->actor.velocity.y > 0.0f) {
+        if (this->actor.velocity.y > 0.0f && ((Player_Action_ZoraSwim != this->actionFunc && !(this->stateFlags3 & PLAYER_STATE3_ZORA_SWIMMING)) || this->unk_6C2 < -0x1555)) {
             if (this->actor.depthInWater < this->ageProperties->unk_30) {
+                s16 zoraJumpAngle;
+                f32 zoraJumpSpeed;
 
                 this->stateFlags2 &= ~PLAYER_STATE2_10;
+                func_80832340(play, this);
+
+                if (this->stateFlags3 & PLAYER_STATE3_ZORA_SWIMMING) {
+                    zoraJumpAngle = this->zoraSwimRoll;
+                    zoraJumpSpeed = this->zoraSwimYTarget * 1.5f;
+                    Player_SetupAction(play, this, Player_Action_ZoraSwimJump, 1);
+                    this->stateFlags3 |= PLAYER_STATE3_ZORA_SWIMMING;
+                    this->stateFlags1 &= ~PLAYER_STATE1_27;
+                    zoraJumpSpeed = CLAMP_MAX(zoraJumpSpeed, 13.5f);
+                    this->speedXZ = Math_CosS(this->unk_6C2) * zoraJumpSpeed;
+                    this->actor.velocity.y = -Math_SinS(this->unk_6C2) * zoraJumpSpeed;
+                    this->zoraSwimRoll = zoraJumpAngle;
+                    Player_PlaySfx(this, NA_SE_EV_JUMP_OUT_WATER);
+                    return 1;
+                }
 
                 if (arg2 != NULL) {
                     Player_SetupAction(play, this, Player_Action_8084E1EC, 1);
@@ -7955,7 +8101,6 @@ s32 func_8083D12C(PlayState* play, Player* this, Input* arg2) {
                     this->av2.actionVar2 = 2;
                 }
 
-                func_80832340(play, this);
                 Player_AnimChangeOnceMorph(play, this,
                                            (this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR)
                                                ? &gPlayerAnim_link_swimer_swim_get
@@ -7974,6 +8119,14 @@ s32 func_8083D12C(PlayState* play, Player* this, Input* arg2) {
 }
 
 void func_8083D330(PlayState* play, Player* this) {
+    if (Player_CanZoraSwim(this)) {
+        Player_SetupAction(play, this, Player_Action_8084D84C, 0);
+        LinkAnimation_Change(play, &this->skelAnime, &gPlayerAnim_link_swimer_swim, 1.0f, Animation_GetLastFrame(&gPlayerAnim_link_swimer_swim), 0.0f, ANIMMODE_LOOP, 0.0f);
+        this->zoraSwimYTarget = 2.0f;
+        this->unk_6C2 = 16000;
+        return;
+    }
+
     Player_AnimPlayLoop(play, this, &gPlayerAnim_link_swimer_swim);
     this->unk_6C2 = 16000;
     this->av2.actionVar2 = 1;
@@ -7983,7 +8136,14 @@ void func_8083D36C(PlayState* play, Player* this) {
     if ((this->currentBoots != PLAYER_BOOTS_IRON) || !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
         func_80832564(play, this);
 
-        if ((this->currentBoots != PLAYER_BOOTS_IRON) && (this->stateFlags2 & PLAYER_STATE2_10)) {
+        if (Player_Action_ZoraSwimJump == this->actionFunc) {
+            Player_SetupZoraSwim(play, this);
+            this->stateFlags3 |= PLAYER_STATE3_ZORA_SWIMMING;
+        } else if (Player_CanZoraSwim(this) && gSaveContext.save.info.energy >= 10 && Player_Action_80844A44 == this->actionFunc) {
+            Player_SetupZoraSwim(play, this);
+            this->stateFlags3 |= PLAYER_STATE3_ZORA_SWIMMING;
+            Player_AnimPlayLoopAdjusted(play, this, &gPlayerAnim_link_fish_swim);
+        } else if ((this->currentBoots != PLAYER_BOOTS_IRON) && (this->stateFlags2 & PLAYER_STATE2_10)) {
             this->stateFlags2 &= ~PLAYER_STATE2_10;
             func_8083D12C(play, this, NULL);
             this->av1.actionVar1 = 1;
@@ -8028,10 +8188,11 @@ void func_8083D53C(PlayState* play, Player* this) {
         }
     }
 
-    if ((Player_Action_80845668 != this->actionFunc) && (Player_Action_8084BDFC != this->actionFunc)) {
+    if ((Player_Action_80845668 != this->actionFunc) && (Player_Action_8084BDFC != this->actionFunc) && this->actor.parent == NULL && (Player_Action_ZoraSwimJump != this->actionFunc || this->actor.velocity.y < -2.0f)) {
         if (this->ageProperties->unk_2C < this->actor.depthInWater) {
             if (!(this->stateFlags1 & PLAYER_STATE1_27) ||
-                (!((this->currentBoots == PLAYER_BOOTS_IRON) && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) &&
+                (!((this->currentBoots == PLAYER_BOOTS_IRON && this->currentBoots == PLAYER_BOOTS_ZORA_SWIMMING) && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) &&
+                 (Player_Action_8084B1D8 != this->actionFunc) && (Player_Action_ZoraSwim != this->actionFunc) &&
                  (Player_Action_8084E30C != this->actionFunc) && (Player_Action_8084E368 != this->actionFunc) &&
                  (Player_Action_8084D610 != this->actionFunc) && (Player_Action_8084D84C != this->actionFunc) &&
                  (Player_Action_8084DAB4 != this->actionFunc) && (Player_Action_8084DC48 != this->actionFunc) &&
@@ -8039,7 +8200,7 @@ void func_8083D53C(PlayState* play, Player* this) {
                 func_8083D36C(play, this);
                 return;
             }
-        } else if ((this->stateFlags1 & PLAYER_STATE1_27) && (this->actor.depthInWater < this->ageProperties->unk_24)) {
+        } else if ((this->stateFlags1 & PLAYER_STATE1_27) && (this->actor.depthInWater < this->ageProperties->unk_24) && ((Player_Action_ZoraSwim != this->actionFunc && !(this->stateFlags3 & PLAYER_STATE3_ZORA_SWIMMING)) || (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND))) {
             if ((this->skelAnime.movementFlags == 0) && (this->currentBoots != PLAYER_BOOTS_IRON)) {
                 Player_SetupTurnInPlace(play, this, this->actor.shape.rot.y);
             }
@@ -8539,7 +8700,7 @@ s32 Player_CanThrowCarriedActor(Player* this, Actor* actor) {
 }
 
 s32 Player_ActionHandler_9(Player* this, PlayState* play) {
-    if ((this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && (this->heldActor != NULL) &&
+    if ((this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && (this->heldActor != NULL) && this->heldActor->id != ACTOR_ITEM_LEAF &&
         CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT | BTN_DUP | BTN_DRIGHT | BTN_DDOWN | BTN_DLEFT)) {
         if (!func_80835644(play, this, this->heldActor)) {
             if (!Player_CanThrowCarriedActor(this, this->heldActor)) {
@@ -10819,6 +10980,9 @@ void Player_Action_8084411C(Player* this, PlayState* play) {
             if (!func_80835644(play, this, heldActor) && (heldActor->id == ACTOR_EN_NIW) &&
                 CHECK_BTN_ANY(sControlInput->press.button, BTN_A | BTN_B | BTN_CLEFT | BTN_CDOWN | BTN_CRIGHT | BTN_DUP | BTN_DRIGHT | BTN_DDOWN | BTN_DLEFT)) {
                 func_8084409C(play, this, this->speedXZ + 2.0f, this->actor.velocity.y + 2.0f);
+            } else if (!func_80835644(play, this, heldActor) && heldActor->id == ACTOR_ITEM_LEAF && CHECK_BTN_ALL(sControlInput->press.button, BTN_A)) {
+                Actor_Kill(heldActor);
+                func_80834644(play, this);
             }
         }
 
@@ -10832,6 +10996,10 @@ void Player_Action_8084411C(Player* this, PlayState* play) {
         }
 
         if (!(this->stateFlags2 & PLAYER_STATE2_19)) {
+            if (this->heldActor != NULL && this->heldActor->id == ACTOR_ITEM_LEAF && speedTarget > 0.0f && this->focusActor == NULL && !(this->stateFlags1 & PLAYER_STATE1_PARALLEL)) {
+                Math_ScaledStepToS(&this->yaw, yawTarget, 0x600);
+                Math_ScaledStepToS(&this->actor.shape.rot.y, this->yaw, 0x600);
+            }
             func_8083DFE0(this, &speedTarget, &yawTarget);
         }
 
@@ -12206,7 +12374,7 @@ void Player_Init(Actor* thisx, PlayState* play2) {
         gSaveContext.save.info.infTable[INFTABLE_INDEX_1AX] |= gBitFlags[INFTABLE_1AE_SHIFT];
     } else if (play->sceneId == SCENE_WOODFALL_TEMPLE) {
         gSaveContext.save.info.infTable[INFTABLE_INDEX_1AX] |= gBitFlags[INFTABLE_1AA_SHIFT];
-    } else if (play->sceneId == SCENE_STONE_TOWER_TEMPLE || play->sceneId == SCENE_STONE_TOWER_TEMPLE_INVERTED) {
+    } else if (play->sceneId == SCENE_STONE_TOWER_TEMPLE || play->sceneId == SCENE_STONE_TOWER_TEMPLE_INV) {
         gSaveContext.save.info.infTable[INFTABLE_INDEX_1AX] |= gBitFlags[INFTABLE_1AF_SHIFT];
     }
 
@@ -12377,6 +12545,8 @@ void Player_UpdateInterface(PlayState* play, Player* this) {
                         } else {
                             doAction = DO_ACTION_THROW;
                         }
+                    } else if (heldActor->id == ACTOR_ITEM_LEAF) {
+                        doAction = DO_ACTION_PUTAWAY;
                     }
                 } else if (!(this->stateFlags1 & PLAYER_STATE1_27) && func_8083A0D4(this) &&
                            (this->getItemId < GI_MAX)) {
@@ -12388,6 +12558,8 @@ void Player_UpdateInterface(PlayState* play, Player* this) {
                     sp24 = (D_80854784[CUR_UPG_VALUE(UPG_SCALE)] - this->actor.depthInWater) / 40.0f;
                     sp24 = CLAMP(sp24, 0, 7);
                     doAction = sDiveNumberDoActions[sp24];
+                } else if (sp1C && Player_CanZoraSwim(this)) {
+                    doAction = DO_ACTION_SWIM;
                 } else if (sp1C && !(this->stateFlags2 & PLAYER_STATE2_10)) {
                     doAction = DO_ACTION_DIVE;
                 } else if (!sp1C && (!(this->stateFlags1 & PLAYER_STATE1_SHIELDING) || Player_IsZTargeting(this) ||
@@ -13152,6 +13324,7 @@ static s8 sCueToCsActionMap[PLAYER_CUEID_MAX] = {
     PLAYER_CSACTION_77,   // PLAYER_CUEID_75
     PLAYER_CSACTION_19,   // PLAYER_CUEID_76
     PLAYER_CSACTION_94,   // PLAYER_CUEID_77
+    PLAYER_CSACTION_ALINK_KEIREI, // PLAYER_CUEID_ALINK_KEIREI
 };
 
 static Vec3f D_80854814 = { 0.0f, 0.0f, 200.0f };
@@ -13175,8 +13348,8 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
     DECR(beamCooldown);
     DECR(R_PERFECT_BLOCK_BOOST_TIMER);
     DECR(shieldDamageTimer);
-    
-    if (SHIELD_DURABILITY) {
+
+    if (HAS_SHIELD_DURABILITY) {
         // Restore Mirror Shield
         if (!(this->stateFlags1 & (PLAYER_STATE1_DEAD | PLAYER_STATE1_29)) && Message_GetState(&play->msgCtx) == TEXT_STATE_NONE) {
             if ( (gSaveContext.save.info.shields[EQUIP_INV_SHIELD_MIRROR].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_MIRROR) && this->currentShield == PLAYER_SHIELD_MIRROR) || CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_MIRROR_BROKEN)) {
@@ -13254,6 +13427,10 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
     } else if (this->invincibilityTimer > 0) {
         this->invincibilityTimer--;
     }
+
+    if (play->roomCtx.curRoom.environmentType == ROOM_ENV_CURSED && this->currentTunic != PLAYER_TUNIC_SPIRIT && this->jinxTimer < SECONDS(3))
+        this->jinxTimer = SECONDS(3);
+    else DECR(this->jinxTimer);
 
     if (this->unk_890 != 0) {
         this->unk_890--;
@@ -13389,15 +13566,80 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
 
             Actor_UpdateVelocityXZGravity(&this->actor);
 
-            if ((this->pushedSpeed != 0.0f) && !Player_InCsMode(play) &&
+            if ((this->pushedSpeed != 0.0f || this->windSpeed != 0.0f || play->envCtx.windSpeed >= 50.0f) && !Player_InCsMode(play) &&
                 !(this->stateFlags1 & (PLAYER_STATE1_13 | PLAYER_STATE1_14 | PLAYER_STATE1_21)) &&
                 (Player_Action_80845668 != this->actionFunc) && (Player_Action_808507F4 != this->actionFunc)) {
+                f32 temp_fv1_2;
+
                 this->actor.velocity.x += this->pushedSpeed * Math_SinS(this->pushedYaw);
                 this->actor.velocity.z += this->pushedSpeed * Math_CosS(this->pushedYaw);
+
+                temp_fv1_2 = 10.0f - this->actor.velocity.y;
+                if (temp_fv1_2 > 0.0f && play->sceneId > SCENE_OUTSIDE_GANONS_CASTLE) {
+                    f32 sp58 = 1.0f;
+                    f32 sp54 = this->windSpeed * sp58;
+                    f32 sp50 = Math_SinS(this->windAngleX) * sp54;
+                    f32 sp4C = Math_CosS(this->windAngleX) * sp54;
+                    f32 sp48 = Math_SinS(this->windAngleY) * sp4C;
+                    f32 sp44 = Math_CosS(this->windAngleY) * sp4C;
+
+                    if (sp50 > 0.0f && !(this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && !(this->stateFlags1 & PLAYER_STATE1_CARRYING_ACTOR) && this->heldActor == NULL) {
+                        Actor* leaf = Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_ITEM_LEAF, this->actor.world.pos.x, this->actor.world.pos.y, this->actor.world.pos.z, 0, this->actor.shape.rot.y, 0, 0);
+
+                        if (leaf != NULL) {
+                            if (this->heldItemAction != PLAYER_IA_NONE) {
+                                Player_InitItemAction(play, this, PLAYER_IA_NONE);
+                                this->heldItemId = ITEM_NONE_FE;
+                            }
+                            this->interactRangeActor = this->heldActor = leaf;
+                            this->getItemId = GI_NONE;
+                            this->unk_3BC.y = 0;
+                            this->stateFlags1 |= PLAYER_STATE1_CARRYING_ACTOR;
+                            func_80835688(this, play);
+                        }
+                    }
+
+                    if (play->envCtx.windSpeed >= 50.0f) {
+                        f32 temp_fa0 = play->envCtx.windDirection.x;
+                        f32 temp_fa1 = play->envCtx.windDirection.y;
+                        f32 temp_ft4 = play->envCtx.windDirection.z;
+                        f32 temp_fv0_2 = sqrtf(SQ(temp_fa0) + SQ(temp_fa1) + SQ(temp_ft4));
+
+                        if (temp_fv0_2 != 0.0f) {
+                            temp_fv0_2 = ((play->envCtx.windSpeed - 50.0f) * 0.1f * sp58) / temp_fv0_2;
+                            sp48 -= temp_fa0 * temp_fv0_2;
+                            sp50 -= temp_fa1 * temp_fv0_2;
+                            sp44 -= temp_ft4 * temp_fv0_2;
+                        }
+                    }
+
+                    if (temp_fv1_2 < sp50) {
+                        temp_fv1_2 /= sp50;
+                        sp48 *= temp_fv1_2;
+                        sp50 *= temp_fv1_2;
+                        sp44 *= temp_fv1_2;
+                    }
+
+                    if (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+                        f32 windPushSpeed = (sp44 * Math_CosS(this->yaw)) + (Math_SinS(this->yaw) * sp48);
+                        if (fabsf(windPushSpeed) > 4.0f)
+                            func_8084269C(play, this);
+                        func_800F4138(&this->actor.projectedPos, Player_ApplyFloorSfxOffset(this, NA_SE_PL_SLIP_LEVEL - SFX_FLAG), fabsf(windPushSpeed));
+                    }
+
+                    this->actor.velocity.x += sp48;
+                    this->actor.velocity.z += sp44;
+                    this->actor.velocity.y += sp50;
+                }
             }
 
             Actor_UpdatePos(&this->actor);
             Player_ProcessSceneCollision(play, this);
+            
+             if (this->heldActor != NULL && this->heldActor->id == ACTOR_ITEM_LEAF && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
+                Actor_Kill(this->heldActor);
+                func_80834644(play, this);
+            }
         } else {
             sFloorType = FLOOR_TYPE_0;
             this->floorProperty = FLOOR_PROPERTY_0;
@@ -13583,6 +13825,7 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
         this->doorType = PLAYER_DOORTYPE_NONE;
         this->knockbackType = PLAYER_KNOCKBACK_NONE;
         this->autoLockOnActor = NULL;
+        Math_StepToF(&this->windSpeed, 0.0f, 0.5f);
 
         phi_f12 =
             ((this->bodyPartsPos[PLAYER_BODYPART_L_FOOT].y + this->bodyPartsPos[PLAYER_BODYPART_R_FOOT].y) * 0.5f) +
@@ -13812,7 +14055,6 @@ void Player_DrawGameplay(PlayState* play, Player* this, s32 lod, Gfx* cullDList,
 void Player_Draw(Actor* thisx, PlayState* play2) {
     PlayState* play = play2;
     Player* this = (Player*)thisx;
-    u8 unmirror = false;
 
     OPEN_DISPS(play->state.gfxCtx, "../z_player.c", 19346);
 
@@ -13828,6 +14070,9 @@ void Player_Draw(Actor* thisx, PlayState* play2) {
             this->damageFlickerAnimCounter += CLAMP(50 - this->invincibilityTimer, 8, 40);
             POLY_OPA_DISP = Gfx_SetFog2(POLY_OPA_DISP, 255, 0, 0, 0, 0,
                                         4000 - (s32)(Math_CosS(this->damageFlickerAnimCounter * 256) * 2000.0f));
+        } else if (this->jinxTimer > 0 && this->currentTunic != PLAYER_TUNIC_SPIRIT) {
+            this->damageFlickerAnimCounter += 10;
+            POLY_OPA_DISP = Gfx_SetFog2(POLY_OPA_DISP, 0, 0, 255, 0, 0, 4000 - (s32)(Math_CosS(this->damageFlickerAnimCounter * 256) * 2000.0f));
         }
 
         func_8002EBCC(&this->actor, play, 0);
@@ -13872,21 +14117,14 @@ void Player_Draw(Actor* thisx, PlayState* play2) {
         gSPClearGeometryMode(POLY_OPA_DISP++, G_CULL_BOTH);
         gSPClearGeometryMode(POLY_XLU_DISP++, G_CULL_BOTH);
 
-        if ( (Play_GetCamera(play, CAM_ID_MAIN)->mode == CAM_MODE_AIM_ADULT || Play_GetCamera(play, CAM_ID_MAIN)->mode == CAM_MODE_Z_AIM_MIRROR) && this->rideActor != NULL)
-            unmirror = true;
-        else if ( (Play_GetCamera(play, CAM_ID_MAIN)->mode == CAM_MODE_AIM_CHILD) || play->shootingGalleryStatus > 0)
-            unmirror = true;
-        else if (gSaveContext.sceneLayer >= 4 && gSaveContext.sceneLayer <= 5 && play->sceneId == SCENE_HYRULE_FIELD)
-            unmirror = true;
-
-        if (R_ENABLE_MIRROR != 1 || unmirror)
+        if (R_ENABLE_MIRROR != 1)
             Player_DrawGameplay(play, this, lod, gCullBackDList, overrideLimbDraw);
         else {
             Matrix_Scale(-1.0f, 1.0f, 1.0f, MTXMODE_APPLY);
             Player_DrawGameplay(play, this, lod, gCullFrontDList, overrideLimbDraw);
         }
 
-        if (this->invincibilityTimer > 0) {
+        if (this->invincibilityTimer > 0 || (this->jinxTimer > 0 && this->currentTunic != PLAYER_TUNIC_SPIRIT)) {
             POLY_OPA_DISP = Play_SetFog(play, POLY_OPA_DISP);
         }
 
@@ -14943,8 +15181,11 @@ void Player_Action_8084CC98(Player* this, PlayState* play) {
                 this->unk_6AD = 0;
                 this->stateFlags1 &= ~PLAYER_STATE1_20;
             } else {
-                this->upperLimbRot.y = func_8084ABD8(play, this, true, -5000) - this->actor.shape.rot.y;
-                this->upperLimbRot.y += 5000;
+                s16 yawOffset = func_8084ABD8(play, this, true, -5000) - this->actor.shape.rot.y - 5000;
+
+                if (R_ENABLE_MIRROR == 1 && (func_8002DD78(this) || func_808334B4(this)))
+                    yawOffset = -yawOffset;
+                this->upperLimbRot.y = yawOffset + 10000;
                 this->upperLimbYawSecondary = -5000;
             }
             return;
@@ -14957,15 +15198,16 @@ void Player_Action_8084CC98(Player* this, PlayState* play) {
                     this->upperLimbRot.y = func_8083DB98(this, true) - this->actor.shape.rot.y;
                     this->upperLimbRot.y = CLAMP(this->upperLimbRot.y, -0x4AAA, 0x4AAA);
                     this->actor.focus.rot.y = this->actor.shape.rot.y + this->upperLimbRot.y;
-                    this->upperLimbRot.y += 5000;
+                    this->upperLimbRot.y = (R_ENABLE_MIRROR == 1 ? -this->upperLimbRot.y : this->upperLimbRot.y) + 5000;
                     this->unk_6AE_rotFlags |= UNK6AE_ROT_UPPER_Y;
                 } else {
                     func_8083DB98(this, false);
                 }
             } else {
                 if (func_8002DD78(this)) {
-                    this->upperLimbRot.y = func_8084ABD8(play, this, true, -5000) - this->actor.shape.rot.y;
-                    this->upperLimbRot.y += 5000;
+                    s16 yawOffset = func_8084ABD8(play, this, true, -5000) - this->actor.shape.rot.y - 5000;
+
+                    this->upperLimbRot.y = (R_ENABLE_MIRROR == 1 ? -yawOffset : yawOffset) + 10000;
                     this->upperLimbYawSecondary = -5000;
                 }
             }
@@ -15032,12 +15274,158 @@ void func_8084D5CC(PlayState* play, Player* this) {
     Player_AnimChangeLoopSlowMorph(play, this, &gPlayerAnim_link_swimer_swim);
 }
 
+void Player_UpdateZoraSwimSpeed(Player* this) {
+    this->speedXZ = Math_CosS(this->unk_6C2) * this->zoraSwimYTarget;
+    this->actor.velocity.y = -Math_SinS(this->unk_6C2) * this->zoraSwimYTarget;
+}
+
+void Player_UpdateZoraSwimYaw(Player* this, f32 arg1) {
+    f32 temp_fv0;
+    s16 temp_ft0;
+
+    Math_AsymStepToF(&this->zoraSwimYTarget, arg1, 1.0f, (fabsf(this->zoraSwimYTarget) * 0.01f) + 0.4f);
+    temp_fv0 = Math_CosS(sControlInput->rel.stick_x * 0x10E);
+
+    temp_ft0 = (((sControlInput->rel.stick_x >= 0) ? 1 : -1) * (1.0f - temp_fv0) * -1100.0f);
+    temp_ft0 = CLAMP(temp_ft0, -0x1F40, 0x1F40);
+
+    this->yaw += temp_ft0;
+}
+
+void Player_Action_ZoraSwim(Player* this, PlayState* play) {
+    f32 speedTarget, fov = 0.0f;
+    s16 rollInput, yawTarget, pitchInput, sp3C, sp3A;
+
+    this->stateFlags2 |= PLAYER_STATE2_5;
+    func_8084B000(this);
+
+    if (Player_TryActionHandlerList(play, this, sActionHandlerList11, false) || func_8083D12C(play, this, sControlInput) || Player_CheckZoraSwimBonk(play, this, &this->speedXZ, 0.0f))
+        return;
+    speedTarget = 0.0f;
+
+    if (this->av2.actionVar2 != 0) {
+        if ((!(play->transitionTrigger != TRANS_TRIGGER_OFF || play->transitionMode != TRANS_MODE_OFF) && !CHECK_BTN_ALL(sControlInput->cur.button, BTN_A)) || !Player_CanZoraSwim(this) || gSaveContext.save.info.energy == 0)
+            this->endZoraSwim = true;
+
+        if (LinkAnimation_Update(play, &this->skelAnime) && (DECR(this->av2.actionVar2) == 0)) {
+            if (this->endZoraSwim == true) {
+                this->stateFlags3 &= ~PLAYER_STATE3_ZORA_SWIMMING;
+                Player_AnimPlayOnceAdjusted(play, this, &gPlayerAnim_link_swim_to_wait);
+            } else Player_AnimPlayLoopAdjusted(play, this, &gPlayerAnim_link_fish_swim);
+        } else {
+            Player_GetMovementSpeedAndYaw(this, &speedTarget, &yawTarget, SPEED_MODE_LINEAR, play);
+            Math_ScaledStepToS(&this->yaw, yawTarget, 0x640);
+
+            if (this->skelAnime.curFrame >= 13.0f) {
+                speedTarget = CHECK_BTN_ALL(sControlInput->cur.button, BTN_R) ? 24.0f : 12.0f;
+                if (LinkAnimation_OnFrame(&this->skelAnime, 13.0f))
+                    this->zoraSwimYTarget = 16.0f;
+                this->stateFlags3 |= PLAYER_STATE3_ZORA_SWIMMING;
+            } else speedTarget = 0.0f;
+        }
+
+        Math_SmoothStepToS(&this->zoraSwimRoll, sControlInput->rel.stick_x * 0xC8, 0xA, 0x3E8, 0x64);
+        Math_SmoothStepToS(&this->zoraSwimTurnInputSmoothed, this->zoraSwimRoll, IREG(40) + 1, IREG(41), IREG(42)); // Are these IREGs even set up?
+    } else if (this->endZoraSwim == false) {
+        LinkAnimation_Update(play, &this->skelAnime);
+
+        if ((!(play->transitionTrigger != TRANS_TRIGGER_OFF || play->transitionMode != TRANS_MODE_OFF) && !CHECK_BTN_ALL(sControlInput->cur.button, BTN_A)) || !Player_CanZoraSwim(this) || gSaveContext.save.info.energy == 0) {
+            this->stateFlags3 &= ~PLAYER_STATE3_ZORA_SWIMMING;
+            Player_AnimPlayOnceAdjusted(play, this, &gPlayerAnim_link_swim_to_wait);
+            this->endZoraSwim = true;
+        } else {
+            if (CHECK_BTN_ALL(sControlInput->press.button, BTN_R)) {
+                if (this->boostCooldownTimer == 0) {
+                    Player_TryStartBoosterJump(this, play);
+                    fov = 10.0f;
+                }
+                return;
+            }
+            speedTarget = 9.0f;
+            Player_PlaySfx(this, NA_SE_PL_SWIM - SFX_FLAG);
+        }
+
+        pitchInput = sControlInput->rel.stick_y * 0xC8; // Y
+        if (this->shapeRollOffset != 0) {
+            this->shapeRollOffset--;
+            pitchInput = CLAMP_MAX(pitchInput, (s16)(this->floorPitch - 0xFA0));
+        }
+
+        if (this->unk_6C2 >= -0x1555 && this->actor.depthInWater < this->ageProperties->unk_24 + 10.0f)
+            pitchInput = CLAMP_MIN(pitchInput, 0x7D0);
+        Math_SmoothStepToS(&this->unk_6C2, pitchInput, 4, 0xFA0, 0x190);
+
+        
+        rollInput = sControlInput->rel.stick_x * 0x64; // X
+        if (Math_ScaledStepToS(&this->zoraSwimTurnInput, rollInput, 0x384) && (rollInput == 0)) {
+            Math_SmoothStepToS(&this->zoraSwimRoll, 0, 4, 0x5DC, 0x64);
+            Math_SmoothStepToS(&this->zoraSwimTurnInputSmoothed, this->zoraSwimRoll, IREG(44) + 1, IREG(45), IREG(46));
+        } else {
+            sp3C = this->zoraSwimRoll;
+            sp3A = (this->zoraSwimTurnInput < 0) ? -0x3A98 : 0x3A98;
+            this->zoraSwimRoll += this->zoraSwimTurnInput;
+            Math_SmoothStepToS(&this->zoraSwimTurnInputSmoothed, this->zoraSwimRoll, IREG(47) + 1, IREG(48), IREG(49));
+
+            if (ABS_ALT(this->zoraSwimTurnInput) > 0xFA0 && (((sp3C + this->zoraSwimTurnInput) - sp3A) * (sp3C - sp3A)) <= 0)
+                Player_PlaySfx(this, NA_SE_PL_MOVE_BUBBLE);
+        }
+    } else { // Come to a stop after letting go of A
+        Math_SmoothStepToS(&this->zoraSwimRoll, 0, 4, 0xFA0, 0x190);
+        if (this->skelAnime.curFrame <= 5.0f || !Player_TryStartZoraSwim(play, this))
+            if (LinkAnimation_Update(play, &this->skelAnime))
+                func_80838F18(play, this);
+    }
+
+    if ((this->shapeRollOffset < 8) && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) { // Bounce off of floor
+        DynaPolyActor* dynaActor;
+        if (this->actor.floorBgId == BGCHECK_SCENE || (dynaActor = DynaPoly_GetActor(&play->colCtx, this->actor.floorBgId)) == NULL) {
+            this->unk_6C2 += (s16)((-this->floorPitch - this->unk_6C2) * 2);
+            this->shapeRollOffset = 0xF;
+        }
+        Player_PlaySfx(this, NA_SE_PL_BODY_BOUND);
+    }
+
+    if (speedTarget >= 9.0f) // Change FOV for speed effect
+        Math_SmoothStepToF(&play->mainCamera.fov, 70.0f + fov, 1.0f, 4.0f, 0.0f);
+
+    Player_UpdateZoraSwimYaw(this, speedTarget);
+    Player_UpdateZoraSwimSpeed(this);
+}
+
+void Player_SetupZoraSwim(PlayState* play, Player* this) {
+    Player_SetupAction(play, this, Player_Action_ZoraSwim, 0);
+    this->zoraSwimYTarget = sqrtf(SQ(this->speedXZ) + SQ(this->actor.velocity.y));
+}
+
+s32 Player_TryStartZoraSwim(PlayState* play, Player* this) {
+    if (Player_CanZoraSwim(this) && gSaveContext.save.info.energy >= 10 && CHECK_BTN_ALL(sControlInput->cur.button, BTN_A)) {
+        Player_SetupZoraSwim(play, this);
+        this->stateFlags2 |= PLAYER_STATE2_10;
+        LinkAnimation_Change(play, &this->skelAnime, &gPlayerAnim_link_water_roll, PLAYER_ANIM_ADJUSTED_SPEED, 4.0f, Animation_GetLastFrame(&gPlayerAnim_link_water_roll), ANIMMODE_ONCE, -6.0f);
+        this->av2.actionVar2 = 5;
+        this->endZoraSwim = false;
+        this->zoraSwimYTarget = this->speedXZ;
+        this->actor.velocity.y = 0.0f;
+        Player_PlaySfx(this, NA_SE_PL_ROLL);
+        return true;
+    }
+    return false;
+}
+
 void Player_Action_8084D610(Player* this, PlayState* play) {
+    this->stateFlags2 |= PLAYER_STATE2_5;
+
     func_80832CB0(play, this, &gPlayerAnim_link_swimer_swim_wait);
     func_8084B000(this);
 
+    if (this->av2.actionVar2 != 0)
+        this->av2.actionVar2--;
+
+    if (CHECK_BTN_ALL(sControlInput->press.button, BTN_A))
+        this->av2.actionVar2 = 0;
+
     if (!Player_IsTalking(play) && !Player_TryActionHandlerList(play, this, sActionHandlerList11, true) &&
-        !func_8083D12C(play, this, sControlInput)) {
+        !func_8083D12C(play, this, sControlInput) && ((this->av2.actionVar2 != 0) || !Player_TryStartZoraSwim(play, this))) {
         f32 speedTarget;
         s16 yawTarget;
 
@@ -15103,6 +15491,10 @@ void Player_Action_8084D84C(Player* this, PlayState* play) {
         Player_GetMovementSpeedAndYaw(this, &speedTarget, &yawTarget, SPEED_MODE_LINEAR, play);
 
         temp = this->actor.shape.rot.y - yawTarget;
+
+        if (Player_TryStartZoraSwim(play, this))
+            return;
+
         if ((speedTarget == 0.0f) || (ABS(temp) > 0x6000) || (this->currentBoots == PLAYER_BOOTS_IRON)) {
             func_80838F18(play, this);
         } else if (Player_IsZTargetingWithHostileUpdate(this)) {
@@ -15608,6 +16000,8 @@ void Player_Action_8084EAC0(Player* this, PlayState* play) {
                     if (this->currentShield > PLAYER_SHIELD_NONE)
                         gSaveContext.save.info.shields[this->currentShield-1].durability = CLAMP_MAX(gSaveContext.save.info.shields[this->currentShield-1].durability + Player_MaxShieldDurabilityValues[this->currentShield-1][1], Player_GetMaxShieldDurability(this->currentShield));
                 }
+
+                this->jinxTimer = 0;
             }
 
             Player_AnimPlayLoopAdjusted(play, this, &gPlayerAnim_link_bottle_drink_demo_wait);
@@ -16236,7 +16630,7 @@ s32 Player_ActionHandler_7(Player* this, PlayState* play) {
                 this->stateFlags2 |= PLAYER_STATE2_17;
                 func_80837530(play, this, 0);
                 return 1;
-            } else if ((this->itemAction == PLAYER_IA_SWORD_KOKIRI && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_HEROS)) || (this->itemAction == PLAYER_IA_SWORD_MASTER && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_MASTER) && gSaveContext.save.info.playerData.health >= gSaveContext.save.info.playerData.healthCapacity && IS_CHILD_QUEST)) {
+            } else if ((this->itemAction == PLAYER_IA_SWORD_KOKIRI && CHECK_UPGRADE_ITEM(UPGRADE_SWORD_HEROS)) || (Player_CanUseMasterSwordBeam(this) && gSaveContext.save.info.playerData.health >= gSaveContext.save.info.playerData.healthCapacity)) {
                 this->stateFlags2 |= PLAYER_STATE2_17;
                 Player_SwordBeam(play, this, 0);
             }
@@ -16701,6 +17095,9 @@ static struct_80854B18 D_80854B18[PLAYER_CSACTION_MAX] = {
     { 3, &gPlayerAnim_link_demo_kenmiru2_modori },       // PLAYER_CSACTION_102
     { -1, &PlayerCs_InitDekuWalk },                      // PLAYER_CSACTION_103
     { 3, &gPlayerAnim_alink_fukitobu },                  // PLAYER_CSACTION_104
+    { 3, &gPlayerAnim_alink_kyoro },                     // PLAYER_CSACTION_ALINK_KYORO
+    { -1, PlayerCs_InitWait2WaitR },                     // PLAYER_CSACTION_WAIT2WAITR
+    { 3, &gPlayerAnim_alink_keirei },                    // PLAYER_CSACTION_ALINK_KEIREI
 };
 
 static struct_80854B18 D_80854E50[PLAYER_CSACTION_MAX] = {
@@ -16813,6 +17210,9 @@ static struct_80854B18 D_80854E50[PLAYER_CSACTION_MAX] = {
     { 12, &gPlayerAnim_demo_link_nwait },          // PLAYER_CSACTION_102
     { -1, PlayerCs_DekuWalk },                     // PLAYER_CSACTION_103
     { 12, &gPlayerAnim_alink_fukitobu },           // PLAYER_CSACTION_104
+    { 12, &gPlayerAnim_alink_kyoro_loop },         // PLAYER_CSACTION_ALINK_KYORO
+    { -1, func_8085190C },                         // PLAYER_CSACTION_WAIT2WAITR
+    { 11, NULL },                                  // PLAYER_CSACTION_ALINK_KEIREI
 };
 
 void Player_AnimChangeOnceMorphZeroRootYawSpeed(PlayState* play, Player* this, LinkAnimationHeader* anim) {
@@ -17104,6 +17504,12 @@ void PlayerCs_DekuWalk(PlayState* play, Player* this, CsCmdActorCue* cue) {
 
     if (this->av2.actionVar2 == 24)
         Player_SetCsAction(play, NULL, 9);
+}
+
+void PlayerCs_InitWait2WaitR(PlayState* play, Player* this, CsCmdActorCue* cue) {
+    Player_SetupAction(play, this, Player_Action_80840450, 1);
+    Player_AnimChangeOnceMorph(play, this, GET_PLAYER_ANIM(PLAYER_ANIMGROUP_wait2waitR, this->modelAnimType));
+    this->av2.actionVar2 = 1;
 }
 
 void func_808518DC(PlayState* play, Player* this, CsCmdActorCue* cue) {
@@ -17856,4 +18262,163 @@ void Player_StartTalking(PlayState* play, Actor* actor) {
         this->naviActor->flags |= ACTOR_FLAG_TALK;
         Player_SetTurnAroundCamera(play, CAM_ITEM_TYPE_11);
     }
+}
+
+void Player_OffsetBoosterFlames(Vec3f* flame, f32 xOffset, f32 yOffset, f32 zOffset) {
+    flame->x -= xOffset;
+    flame->y += yOffset;
+    flame->z -= zOffset;
+}
+
+void Player_SpawnBoosterEffects(PlayState* play, Player* this) {
+    Color_RGBA8 flamePrimColor = { 255, 255, 0, 255 };
+    Color_RGBA8 flameEnvColor = { 255, 0, 0, 255 };
+    Vec3f rightFlame = this->bodyPartsPos[PLAYER_BODYPART_R_HAND];
+    Vec3f leftFlame = this->bodyPartsPos[PLAYER_BODYPART_L_HAND];
+    Vec3f zeroVec = { 0.0f, 0.0f, 0.0f };
+    f32 scaleY = -0.35f;
+
+    // Initial flame effects
+    func_8002836C(play, &rightFlame, &zeroVec, &zeroVec, &flamePrimColor, &flameEnvColor, 200.0f, 0, 5);
+    func_8002836C(play, &leftFlame, &zeroVec, &zeroVec, &flamePrimColor, &flameEnvColor, 200.0f, 0, 5);
+
+    if (this->speedXZ > 10.0f) {
+        f32 xOffset = Math_SinS(this->actor.shape.rot.y) * (this->speedXZ / 2.5f);
+        f32 zOffset = Math_CosS(this->actor.shape.rot.y) * (this->speedXZ / 2.5f);
+        u8 numFlames = 3, i;
+
+        for (i=0; i<numFlames; i++) {
+            Player_OffsetBoosterFlames(&rightFlame, xOffset, this->actor.velocity.y * scaleY, zOffset);
+            Player_OffsetBoosterFlames(&leftFlame, xOffset, this->actor.velocity.y * scaleY, zOffset);
+
+            func_8002836C(play, &rightFlame, &zeroVec, &zeroVec, &flamePrimColor, &flameEnvColor, 200.0f, 0, 5);
+            func_8002836C(play, &leftFlame, &zeroVec, &zeroVec, &flamePrimColor, &flameEnvColor, 200.0f, 0, 5);
+        }
+    }
+}
+
+
+s32 Player_CheckBoosterJumpBonk(Player* this, PlayState* play, f32 speedTarget) {
+    Actor* cylinderOc = NULL;
+    DynaPolyActor* wallPolyActor;
+
+    if (speedTarget <= this->speedXZ) { // If interacting with a wall and close to facing it. Added negative speedXZ check to prevent bugs where players end up going backward...?
+        if (((this->actor.bgCheckFlags & BGCHECKFLAG_PLAYER_WALL_INTERACT) && sShapeYawToTouchedWall < 0x1C00) || ((this->cylinder.base.ocFlags1 & OC1_HIT) && (cylinderOc = this->cylinder.base.oc, (cylinderOc->id == ACTOR_EN_WOOD02 && (ABS((s16)(this->actor.world.rot.y - cylinderOc->yawTowardsPlayer)) > 0x6000)))) || this->speedXZ < 0) {
+            if (!(play->transitionTrigger != TRANS_TRIGGER_OFF || play->transitionMode != TRANS_MODE_OFF)) {
+
+                if (cylinderOc != NULL)
+                    cylinderOc->home.rot.y = 1;
+                else if (this->actor.wallBgId != BGCHECK_SCENE) {
+                    /*wallPolyActor = DynaPoly_GetActor(&play->colCtx, this->actor.wallBgId);
+                    if (wallPolyActor != NULL && wallPolyActor->actor.id == ACTOR_BOOST_BREAKWALL) {
+                        wallPolyActor->actor.home.rot.z = 1;
+                        return false;
+                    }*/
+                }
+
+                if (sYDistToFloor > 10.0f) {
+                    this->boostCooldownTimer = 10;
+                    this->actor.colChkInfo.damage = 4;
+                    func_80837C0C(play, this, 1, 9.0f, 5.0f, this->actor.shape.rot.y, 20);
+                } else {
+                    Player_SetupAction(play, this, Player_Action_Roll, 0);
+                    Player_AnimPlayOnce(play, this, GET_PLAYER_ANIM(PLAYER_ANIMGROUP_hip_down, this->modelAnimType));
+                    this->av2.actionVar2 = 1;
+                }
+
+                this->stateFlags3 &= ~PLAYER_STATE3_USING_BOOSTERS;
+                this->speedXZ = -1.0f;
+                Player_RequestQuake(play, 33267, 3, 12);
+                Player_RequestRumble(this, 255, 20, 150, 0);
+                Player_PlaySfx(this, NA_SE_PL_BODY_HIT);
+                Player_PlayVoiceSfx(this, NA_SE_VO_LI_CLIMB_END);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+void Player_Action_FinishBoosterJump(Player* this, PlayState* play) {
+    u8 animDone = LinkAnimation_Update(play, &this->skelAnime);
+
+    Math_SmoothStepToF(&this->speedXZ, -40.0f, 1.0f, 5.0f, 0.0f);
+
+    if (animDone && !(this->actor.bgCheckFlags & (BGCHECKFLAG_GROUND | BGCHECKFLAG_WATER))) // Clear state flag, will start midair behavior
+        this->stateFlags3 &= ~PLAYER_STATE3_USING_BOOSTERS;
+
+    if (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        this->stateFlags3 &= ~PLAYER_STATE3_USING_BOOSTERS;
+        Player_ZeroSpeedXZ(this);
+        Player_SetupRoll(this, play);
+    }
+}
+
+s32 Player_TryFinishBoosterJump(Player* this, PlayState* play) {
+    if (this->boostActiveTimer == 0 || this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) {
+        this->boostActiveTimer = 0;
+        this->boostCooldownTimer = 10;
+        if (!(this->actor.bgCheckFlags & (BGCHECKFLAG_GROUND | BGCHECKFLAG_WATER)))
+            Player_AnimPlayOnce(play, this, &gPlayerAnim_link_finish_booster_jump);
+        Player_SetupActionPreserveItemAction(play, this, Player_Action_FinishBoosterJump, 0);
+        this->stateFlags3 |= PLAYER_STATE3_USING_BOOSTERS;
+        return 1;
+    }
+
+    return 0;
+}
+
+void Player_Action_BoosterJump(Player* this, PlayState* play) {
+    u8 animDone = LinkAnimation_Update(play, &this->skelAnime);
+
+    if (animDone && this->skelAnime.animation == &gPlayerAnim_link_start_booster_jump)
+        Player_AnimPlayLoop(play, this, &gPlayerAnim_link_booster_jump);
+
+    this->actor.gravity = -1.2f;
+    DECR(this->boostActiveTimer);
+    Math_SmoothStepToF(&this->speedXZ, 40.0f, 1.0f, 5.0f, 0.0f);
+    Math_SmoothStepToF(&play->mainCamera.fov, 70.0f, 1.0f, 2.0f, 0.0f);
+    Player_CheckBoosterJumpBonk(this, play, 10.0f);
+    Player_TryFinishBoosterJump(this, play);
+    Player_PlaySfx(this, NA_SE_EV_FIRE_PILLAR - SFX_FLAG);
+}
+
+void Player_Action_StartBoosterJump(Player* this, PlayState* play) {
+    if (this->skelAnime.animation != &gPlayerAnim_link_start_booster_jump)
+        LinkAnimation_Change(play, &this->skelAnime, &gPlayerAnim_link_start_booster_jump, 1.0f, 0.0f, Animation_GetLastFrame(&gPlayerAnim_link_start_booster_jump), ANIMMODE_ONCE, 2.0f);
+
+    LinkAnimation_Update(play, &this->skelAnime);
+    
+    if (this->skelAnime.curFrame >= 4.0f) {
+        Player_PlaySfx(this, NA_SE_EN_TWINROBA_FIRE_EXP - SFX_FLAG);
+        Player_SetupActionPreserveItemAction(play, this, Player_Action_BoosterJump, 0);
+        this->stateFlags3 |= PLAYER_STATE3_USING_BOOSTERS;
+        this->boostActiveTimer = FRAMES(20);
+        this->actor.velocity.y = 15.0f;
+        this->yaw = this->actor.shape.rot.y;
+    }
+}
+
+s32 Player_TryStartBoosterJump(Player* this, PlayState* play) {
+    u8 isHoldingForward = ABS(sControlStickAngle) < DEG_TO_BINANG(45.0f);
+    
+    if (this->stateFlags2 & PLAYER_STATE2_19 || (Player_IsZTargeting(this) && !isHoldingForward && (sControlStickMagnitude > 0.0f))) {
+        Sfx_PlaySfxCentered(NA_SE_SY_ERROR);
+        return 0;
+    }
+    
+    Player_SetupActionPreserveItemAction(play, this, Player_Action_StartBoosterJump, 0);
+    Player_ZeroSpeedXZ(this);
+    this->stateFlags3 |= PLAYER_STATE3_USING_BOOSTERS;
+    return 1;
+}
+
+s32 Player_UpperAction_WearBoosters(Player* this, PlayState* play) {
+    if (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)
+        DECR(this->boostCooldownTimer);
+    if (func_80834758(play, this) || this->boostCooldownTimer > 0 || this->stateFlags1 & (PLAYER_STATE1_14))
+        return 0;
+    if (sUseHeldItem)
+        return Player_TryStartBoosterJump(this, play);
+    return 0;
 }

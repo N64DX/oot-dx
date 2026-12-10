@@ -35,14 +35,14 @@ void Interface_Init(PlayState* play) {
     gItemIcons[ITEM_BOW_FIRE]                  = IS_CHILD_QUEST_AS_CHILD ? gItemIconHerosBowFireTex      : gItemIconBowFireTex;
     gItemIcons[ITEM_BOW_ICE]                   = IS_CHILD_QUEST_AS_CHILD ? gItemIconHerosBowIceTex       : gItemIconBowIceTex;
     gItemIcons[ITEM_BOW_LIGHT]                 = IS_CHILD_QUEST_AS_CHILD ? gItemIconHerosBowLightTex     : gItemIconBowLightTex;
+    gItemIcons[ITEM_BOW_SILVER]                = IS_CHILD_QUEST_AS_CHILD ? gItemIconHerosBowSilverTex    : gItemIconBowSilverTex;
     gItemIcons[ITEM_SWORD_BIGGORON]            = IS_CHILD_QUEST_AS_CHILD ? gItemIconSwordGildedTex       : gItemIconSwordBiggoronTex;
     gItemIcons[ITEM_GIANTS_KNIFE]              = IS_CHILD_QUEST_AS_CHILD ? gItemIconBrokenGiantsKnifeTex : gItemIconBrokenGiantsKnifeTex;
-    gItemIcons[ITEM_SHIELD_MIRROR]             = IS_CHILD_QUEST_AS_CHILD ? gItemIconShieldMirrorMMTex    : gItemIconShieldMirrorTex;
     gItemIcons[ITEM_STRENGTH_SILVER_GAUNTLETS] = IS_CHILD_QUEST_AS_CHILD ? gItemIconPowerBraceletTex     : gItemIconSilverGauntletsTex;
     gItemIcons[ITEM_STRENGTH_GOLD_GAUNTLETS]   = IS_CHILD_QUEST_AS_CHILD ? gItemIconPowerBraceletsTex    : gItemIconGoldenGauntletsTex;
     gItemIcons[ITEM_BROKEN_GORONS_SWORD]       = IS_CHILD_QUEST          ? gItemIconGoldDustTex          : gItemIconBrokenGoronsSwordTex;
 
-    if (SHIELD_DURABILITY)
+    if (HAS_SHIELD_DURABILITY)
         for (i=0; i<4; i++)
             if (gSaveContext.save.info.shields[i].durability > Player_GetMaxShieldDurability(i+1))
                 gSaveContext.save.info.shields[i].durability = Player_GetMaxShieldDurability(i+1);
@@ -60,17 +60,21 @@ void Interface_Init(PlayState* play) {
         if (INV_CONTENT(ITEM_ARROW_LIGHT) == ITEM_ARROW_LIGHT) {
             gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_LIGHT];
             INV_CONTENT(ITEM_ARROW_LIGHT) = ITEM_NONE;
-        } 
+        }
+        if (INV_CONTENT(ITEM_ARROW_SILVER) == ITEM_ARROW_SILVER) {
+            gSaveContext.save.info.upgradeItems |= gBitFlags[UPGRADE_ARROW_SILVER];
+            INV_CONTENT(ITEM_ARROW_SILVER) = ITEM_NONE;
+        }         
     } else {
-        if (INV_CONTENT(ITEM_BOW) == ITEM_BOW_FIRE || INV_CONTENT(ITEM_BOW) == ITEM_BOW_ICE || INV_CONTENT(ITEM_BOW) == ITEM_BOW_LIGHT) {
+        if (Interface_IsMagicBowItem(INV_CONTENT(ITEM_BOW))) {
             INV_CONTENT(ITEM_BOW) = ITEM_BOW;
             for (i=0; i<3; i++)
                 if (gSaveContext.save.info.equips.cButtonSlots[i] == SLOT_BOW)
                     gSaveContext.save.info.equips.buttonItems[i + 1] = ITEM_BOW;
         }
-        if (INV_CONTENT(ITEM_ARROW_FIRE) >= ITEM_ROCS_FEATHER && INV_CONTENT(ITEM_ARROW_FIRE) <= ITEM_GOLDEN_FEATHER)
+        if (INV_CONTENT(ITEM_ROCS_FEATHER) >= ITEM_ROCS_FEATHER && INV_CONTENT(ITEM_GOLDEN_FEATHER) <= ITEM_GOLDEN_FEATHER)
             INV_CONTENT(ITEM_ARROW_FIRE) = ITEM_ARROW_FIRE;
-        if (INV_CONTENT(ITEM_ARROW_ICE) == ITEM_SWORD_FAIRYS)
+        if (INV_CONTENT(ITEM_SWORD_FAIRYS) == ITEM_SWORD_FAIRYS)
             INV_CONTENT(ITEM_ARROW_ICE) = ITEM_ARROW_ICE;
         if (INV_CONTENT(ITEM_ARROW_LIGHT) >= ITEM_PICTOBOX && INV_CONTENT(ITEM_ARROW_LIGHT) <= ITEM_CANE_OF_SOMARIA)
             INV_CONTENT(ITEM_ARROW_LIGHT) = ITEM_ARROW_LIGHT;

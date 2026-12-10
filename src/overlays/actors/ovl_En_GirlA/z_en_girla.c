@@ -274,27 +274,25 @@ static ShopItemEntry sShopItemEntries[] = {
     /* SI_RED_POTION_R50 */
     { OBJECT_GI_LIQUID, GID_BOTTLE_POTION_RED, func_8002EBCC, 50, 1, 0x0065, 0x0063, GI_BOTTLE_POTION_RED,
       EnGirlA_CanBuy_RedPotion, EnGirlA_ItemGive_BottledItem, EnGirlA_BuyEvent_ShieldDiscount },
-    /* SI_HEROS_SHIELD          */ { OBJECT_GI_SHIELD_2_MM, GID_SHIELD_HEROS,         func_8002EBCC, 80,  1, 0x9201, 0x9101, GI_SHIELD_HEROS,          EnGirlA_CanBuy_HerosShield,   EnGirlA_ItemGive_HerosShield,  EnGirlA_BuyEvent_ShieldDiscount      },
-    /* SI_WOODEN_SHIELD         */ { OBJECT_GI_SHIELD_1,    GID_SHIELD_WOODEN,        func_8002EBCC, 40,  1, 0x9202, 0x9102, GI_SHIELD_WOODEN,         EnGirlA_CanBuy_WoodenShield,  EnGirlA_ItemGive_DekuShield,   EnGirlA_BuyEvent_ShieldDiscount      },
-    /* SI_METAL_SHIELD          */ { OBJECT_GI_SHIELD_2_MM, GID_SHIELD_METAL,         func_8002EBCC, 80,  1, 0x9203, 0x9103, GI_SHIELD_METAL,          EnGirlA_CanBuy_MetalShield,   EnGirlA_ItemGive_HerosShield,  EnGirlA_BuyEvent_ShieldDiscount      },
-    /* SI_SPIRIT_TUNIC          */ { OBJECT_GI_CLOTHES,     GID_TUNIC_SPIRIT,         func_8002EBCC, 300, 1, 0x9204, 0x9104, GI_TUNIC_SPIRIT,          EnGirlA_CanBuy_SpiritTunic,   EnGirlA_ItemGive_SpiritTunic,  EnGirlA_BuyEvent_SpiritTunic         },
-    /* SI_SHIELD_POTION         */ { OBJECT_GI_LIQUID,      GID_BOTTLE_POTION_SHIELD, func_8002EBCC, 80,  1, 0x9205, 0x9105, GI_BOTTLE_POTION_SHIELD,  EnGirlA_CanBuy_ShieldPotion,  EnGirlA_ItemGive_BottledItem,  EnGirlA_BuyEvent_ShieldDiscount      },
-    /* SI_WALLET_ADULT          */ { OBJECT_GI_PURSE,       GID_WALLET_ADULT,         func_8002EBCC, 300, 1, 0x9206, 0x9106, GI_WALLET_ADULT,          EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
-    /* SI_WALLET_GIANT          */ { OBJECT_GI_PURSE,       GID_WALLET_GIANT,         func_8002EBCC, 300, 1, 0x9207, 0x9107, GI_WALLET_GIANT,          EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
-    /* SI_WALLET_MASTER         */ { OBJECT_GI_PURSE,       GID_WALLET_GIANT,         func_8002EBCC, 300, 1, 0x9208, 0x9108, GI_WALLET_MASTER,         EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
-    /* SI_WALLET_ROYAL          */ { OBJECT_GI_PURSE,       GID_WALLET_GIANT,         func_8002EBCC, 300, 1, 0x9209, 0x9109, GI_WALLET_ROYAL,          EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
-    /* SI_WALLET_TYCOON         */ { OBJECT_GI_PURSE,       GID_WALLET_GIANT,         func_8002EBCC, 300, 1, 0x920A, 0x910A, GI_WALLET_TYCOON,         EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
-    /* SI_WALLET_BOTTOMLESS     */ { OBJECT_GI_PURSE,       GID_WALLET_GIANT,         func_8002EBCC, 300, 1, 0x920B, 0x910B, GI_WALLET_BOTTOMLESS,     EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
-    /* SI_DEKU_SHIELD_REPAIR    */ { OBJECT_GI_SHIELD_1,    GID_SHIELD_DEKU,          func_8002EBCC, 30,  1, 0x920C, 0x910C, GI_SHIELD_DEKU,           EnGirlA_CanBuy_ShieldRepair,  EnGirlA_ItemGive_DekuShield,   EnGirlA_BuyEvent_ShieldDiscount      },
-    /* SI_HYLIAN_SHIELD_REPAIR  */ { OBJECT_GI_SHIELD_2,    GID_SHIELD_HYLIAN,        func_8002EBCC, 60,  1, 0x920D, 0x910D, GI_SHIELD_HYLIAN,         EnGirlA_CanBuy_ShieldRepair,  EnGirlA_ItemGive_HylianShield, EnGirlA_BuyEvent_ShieldDiscount      },
-    /* SI_MIRROR_SHIELD_REPAIR  */ { OBJECT_GI_SHIELD_3_MM, GID_SHIELD_MIRROR_MM,     func_8002EBCC, 80,  1, 0x920E, 0x910E, GI_SHIELD_MIRROR_MM,      EnGirlA_CanBuy_ShieldRepair,  EnGirlA_ItemGive_MirrorShield, EnGirlA_BuyEvent_ShieldDiscount      },
-    /* SI_HEROS_SHIELD_REPAIR   */ { OBJECT_GI_SHIELD_2_MM, GID_SHIELD_HEROS,         func_8002EBCC, 60,  1, 0x920F, 0x910F, GI_SHIELD_HEROS,          EnGirlA_CanBuy_ShieldRepair,  EnGirlA_ItemGive_HerosShield,  EnGirlA_BuyEvent_ShieldDiscount      },
-    /* SI_WOODEN_SHIELD_REPAIR  */ { OBJECT_GI_SHIELD_1,    GID_SHIELD_WOODEN,        func_8002EBCC, 30,  1, 0x9210, 0x9110, GI_SHIELD_WOODEN,         EnGirlA_CanBuy_ShieldRepair,  EnGirlA_ItemGive_DekuShield,   EnGirlA_BuyEvent_ShieldDiscount      },
-    /* SI_METAL_SHIELD_REPAIR   */ { OBJECT_GI_SHIELD_2_MM, GID_SHIELD_METAL,         func_8002EBCC, 60,  1, 0x9211, 0x9111, GI_SHIELD_METAL,          EnGirlA_CanBuy_ShieldRepair,  EnGirlA_ItemGive_HerosShield,  EnGirlA_BuyEvent_ShieldDiscount      },
-    /* SI_DEKU_SHIELD_UPGRADE   */ { OBJECT_GI_SHIELD_1,    GID_SHIELD_DEKU,          func_8002EBCC, 50,  1, 0x9212, 0x9112, GI_SHIELD_DEKU_UPGRADE,   EnGirlA_CanBuy_ShieldUpgrade, NULL,                          EnGirlA_BuyEvent_ObtainShieldUpgrade },
-    /* SI_HYLIAN_SHIELD_UPGRADE */ { OBJECT_GI_SHIELD_2,    GID_SHIELD_HYLIAN,        func_8002EBCC, 100, 1, 0x9213, 0x9113, GI_SHIELD_HYLIAN_UPGRADE, EnGirlA_CanBuy_ShieldUpgrade, NULL,                          EnGirlA_BuyEvent_ObtainShieldUpgrade },
-    /* SI_MIRROR_SHIELD_UPGRADE */ { OBJECT_GI_SHIELD_3_MM, GID_SHIELD_MIRROR_MM,     func_8002EBCC, 400, 1, 0x9214, 0x9114, GI_SHIELD_MIRROR_UPGRADE, EnGirlA_CanBuy_ShieldUpgrade, NULL,                          EnGirlA_BuyEvent_ObtainShieldUpgrade },
-    /* SI_HEROS_SHIELD_UPGRADE  */ { OBJECT_GI_SHIELD_2_MM, GID_SHIELD_HEROS,         func_8002EBCC, 200, 1, 0x9215, 0x9115, GI_SHIELD_HEROS_UPGRADE,  EnGirlA_CanBuy_ShieldUpgrade, NULL,                          EnGirlA_BuyEvent_ObtainShieldUpgrade },
+    /* SI_HEROS_SHIELD          */ { OBJECT_GI_SHIELD_2_MM, GID_SHIELD_HEROS,         func_8002EBCC, 80,  1, SHOP_ITEM_DESC_TEXT(SI_HEROS_SHIELD),          SHOP_ITEM_BUY_TEXT(SI_HEROS_SHIELD),          GI_SHIELD_HEROS,          EnGirlA_CanBuy_HerosShield,   EnGirlA_ItemGive_HerosShield,  EnGirlA_BuyEvent_ShieldDiscount      },
+    /* SI_WOODEN_SHIELD         */ { OBJECT_GI_SHIELD_1,    GID_SHIELD_WOODEN,        func_8002EBCC, 40,  1, SHOP_ITEM_DESC_TEXT(SI_WOODEN_SHIELD),         SHOP_ITEM_BUY_TEXT(SI_WOODEN_SHIELD),         GI_SHIELD_WOODEN,         EnGirlA_CanBuy_WoodenShield,  EnGirlA_ItemGive_DekuShield,   EnGirlA_BuyEvent_ShieldDiscount      },
+    /* SI_METAL_SHIELD          */ { OBJECT_GI_SHIELD_2_MM, GID_SHIELD_METAL,         func_8002EBCC, 80,  1, SHOP_ITEM_DESC_TEXT(SI_METAL_SHIELD),          SHOP_ITEM_BUY_TEXT(SI_METAL_SHIELD),          GI_SHIELD_METAL,          EnGirlA_CanBuy_MetalShield,   EnGirlA_ItemGive_HerosShield,  EnGirlA_BuyEvent_ShieldDiscount      },
+    /* SI_SPIRIT_TUNIC          */ { OBJECT_GI_CLOTHES,     GID_TUNIC_SPIRIT,         func_8002EBCC, 300, 1, SHOP_ITEM_DESC_TEXT(SI_SPIRIT_TUNIC),          SHOP_ITEM_BUY_TEXT(SI_SPIRIT_TUNIC),          GI_TUNIC_SPIRIT,          EnGirlA_CanBuy_SpiritTunic,   EnGirlA_ItemGive_SpiritTunic,  EnGirlA_BuyEvent_SpiritTunic         },
+    /* SI_SHIELD_POTION         */ { OBJECT_GI_LIQUID,      GID_BOTTLE_POTION_SHIELD, func_8002EBCC, 80,  1, SHOP_ITEM_DESC_TEXT(SI_SHIELD_POTION),         SHOP_ITEM_BUY_TEXT(SI_SHIELD_POTION),         GI_BOTTLE_POTION_SHIELD,  EnGirlA_CanBuy_ShieldPotion,  EnGirlA_ItemGive_BottledItem,  EnGirlA_BuyEvent_ShieldDiscount      },
+    /* SI_WALLET_ADULT          */ { OBJECT_GI_PURSE,       GID_WALLET_ADULT,         func_8002EBCC, 300, 1, SHOP_ITEM_DESC_TEXT(SI_WALLET_ADULT),          SHOP_ITEM_BUY_TEXT(SI_WALLET_ADULT),          GI_WALLET_ADULT,          EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
+    /* SI_WALLET_GIANT          */ { OBJECT_GI_PURSE,       GID_WALLET_GIANT,         func_8002EBCC, 300, 1, SHOP_ITEM_DESC_TEXT(SI_WALLET_GIANT),          SHOP_ITEM_BUY_TEXT(SI_WALLET_GIANT),          GI_WALLET_GIANT,          EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
+    /* SI_WALLET_MASTER         */ { OBJECT_GI_PURSE,       GID_WALLET_GIANT,         func_8002EBCC, 300, 1, SHOP_ITEM_DESC_TEXT(SI_WALLET_MASTER),         SHOP_ITEM_BUY_TEXT(SI_WALLET_MASTER),         GI_WALLET_MASTER,         EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
+    /* SI_WALLET_ROYAL          */ { OBJECT_GI_PURSE,       GID_WALLET_GIANT,         func_8002EBCC, 300, 1, SHOP_ITEM_DESC_TEXT(SI_WALLET_ROYAL),          SHOP_ITEM_BUY_TEXT(SI_WALLET_ROYAL),          GI_WALLET_ROYAL,          EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
+    /* SI_WALLET_TYCOON         */ { OBJECT_GI_PURSE,       GID_WALLET_GIANT,         func_8002EBCC, 300, 1, SHOP_ITEM_DESC_TEXT(SI_WALLET_TYCOON),         SHOP_ITEM_BUY_TEXT(SI_WALLET_TYCOON),         GI_WALLET_TYCOON,         EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
+    /* SI_WALLET_BOTTOMLESS     */ { OBJECT_GI_PURSE,       GID_WALLET_GIANT,         func_8002EBCC, 300, 1, SHOP_ITEM_DESC_TEXT(SI_WALLET_BOTTOMLESS),     SHOP_ITEM_BUY_TEXT(SI_WALLET_BOTTOMLESS),     GI_WALLET_BOTTOMLESS,     EnGirlA_CanBuy_Wallet,        NULL,                          EnGirlA_BuyEvent_ObtainWallet        },
+    /* SI_DEKU_SHIELD_REPAIR    */ { OBJECT_GI_SHIELD_1,    GID_SHIELD_DEKU,          func_8002EBCC, 30,  1, SHOP_ITEM_DESC_TEXT(SI_DEKU_SHIELD_REPAIR),    SHOP_ITEM_BUY_TEXT(SI_DEKU_SHIELD_REPAIR),    GI_SHIELD_DEKU,           EnGirlA_CanBuy_ShieldRepair,  EnGirlA_ItemGive_DekuShield,   EnGirlA_BuyEvent_ShieldDiscount      },
+    /* SI_HYLIAN_SHIELD_REPAIR  */ { OBJECT_GI_SHIELD_2,    GID_SHIELD_HYLIAN,        func_8002EBCC, 60,  1, SHOP_ITEM_DESC_TEXT(SI_HYLIAN_SHIELD_REPAIR),  SHOP_ITEM_BUY_TEXT(SI_HYLIAN_SHIELD_REPAIR),  GI_SHIELD_HYLIAN,         EnGirlA_CanBuy_ShieldRepair,  EnGirlA_ItemGive_HylianShield, EnGirlA_BuyEvent_ShieldDiscount      },
+    /* SI_MIRROR_SHIELD_REPAIR  */ { OBJECT_GI_SHIELD_3,    GID_SHIELD_MIRROR,        func_8002EBCC, 80,  1, SHOP_ITEM_DESC_TEXT(SI_MIRROR_SHIELD_REPAIR),  SHOP_ITEM_BUY_TEXT(SI_MIRROR_SHIELD_REPAIR),  GI_SHIELD_MIRROR,         EnGirlA_CanBuy_ShieldRepair,  EnGirlA_ItemGive_MirrorShield, EnGirlA_BuyEvent_ShieldDiscount      },
+    /* SI_HEROS_SHIELD_REPAIR   */ { OBJECT_GI_SHIELD_2_MM, GID_SHIELD_HEROS,         func_8002EBCC, 60,  1, SHOP_ITEM_DESC_TEXT(SI_HEROS_SHIELD_REPAIR),   SHOP_ITEM_BUY_TEXT(SI_HEROS_SHIELD_REPAIR),   GI_SHIELD_HEROS,          EnGirlA_CanBuy_ShieldRepair,  EnGirlA_ItemGive_HerosShield,  EnGirlA_BuyEvent_ShieldDiscount      },
+    /* SI_DEKU_SHIELD_UPGRADE   */ { OBJECT_GI_SHIELD_1,    GID_SHIELD_DEKU,          func_8002EBCC, 50,  1, SHOP_ITEM_DESC_TEXT(SI_DEKU_SHIELD_UPGRADE),   SHOP_ITEM_BUY_TEXT(SI_DEKU_SHIELD_UPGRADE),   GI_SHIELD_DEKU_UPGRADE,   EnGirlA_CanBuy_ShieldUpgrade, NULL,                          EnGirlA_BuyEvent_ObtainShieldUpgrade },
+    /* SI_HYLIAN_SHIELD_UPGRADE */ { OBJECT_GI_SHIELD_2,    GID_SHIELD_HYLIAN,        func_8002EBCC, 100, 1, SHOP_ITEM_DESC_TEXT(SI_HYLIAN_SHIELD_UPGRADE), SHOP_ITEM_BUY_TEXT(SI_HYLIAN_SHIELD_UPGRADE), GI_SHIELD_HYLIAN_UPGRADE, EnGirlA_CanBuy_ShieldUpgrade, NULL,                          EnGirlA_BuyEvent_ObtainShieldUpgrade },
+    /* SI_MIRROR_SHIELD_UPGRADE */ { OBJECT_GI_SHIELD_3,    GID_SHIELD_MIRROR,        func_8002EBCC, 400, 1, SHOP_ITEM_DESC_TEXT(SI_MIRROR_SHIELD_UPGRADE), SHOP_ITEM_BUY_TEXT(SI_MIRROR_SHIELD_UPGRADE), GI_SHIELD_MIRROR_UPGRADE, EnGirlA_CanBuy_ShieldUpgrade, NULL,                          EnGirlA_BuyEvent_ObtainShieldUpgrade },
+    /* SI_HEROS_SHIELD_UPGRADE  */ { OBJECT_GI_SHIELD_2_MM, GID_SHIELD_HEROS,         func_8002EBCC, 200, 1, SHOP_ITEM_DESC_TEXT(SI_HEROS_SHIELD_UPGRADE),  SHOP_ITEM_BUY_TEXT(SI_HEROS_SHIELD_UPGRADE),  GI_SHIELD_HEROS_UPGRADE,  EnGirlA_CanBuy_ShieldUpgrade, NULL,                          EnGirlA_BuyEvent_ObtainShieldUpgrade },
 };
 
 // Defines the Hylian Shield discount amount
@@ -302,6 +300,33 @@ static s16 sShieldDiscounts[] = { 5, 10, 15, 20, 25, 30, 35, 40 };
 
 void EnGirlA_SetupAction(EnGirlA* this, EnGirlAActionFunc func) {
     this->actionFunc = func;
+}
+
+static void EnGirlA_SwapShieldModel(u16 params, s16* objID, s16* giDrawId, s16* getItemId) {
+    switch (params) {
+        case SI_DEKU_SHIELD_REPAIR:
+        case SI_DEKU_SHIELD_UPGRADE:
+            if (CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN)) {
+                *giDrawId = GID_SHIELD_WOODEN;
+                *getItemId = (params == SI_DEKU_SHIELD_UPGRADE) ? GI_SHIELD_WOODEN_UPGRADE : GI_SHIELD_WOODEN;
+            }
+            break;
+        case SI_HEROS_SHIELD_REPAIR:
+        case SI_HEROS_SHIELD_UPGRADE:
+            if (CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL)) {
+                *giDrawId = GID_SHIELD_METAL;
+                *getItemId = (params == SI_HEROS_SHIELD_UPGRADE) ? GI_SHIELD_METAL_UPGRADE : GI_SHIELD_METAL;
+            }
+            break;
+        case SI_MIRROR_SHIELD_REPAIR:
+        case SI_MIRROR_SHIELD_UPGRADE:
+            if (CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED)) {
+                *objID = OBJECT_GI_SHIELD_3_MM;
+                *giDrawId = GID_SHIELD_SACRED;
+                *getItemId = (params == SI_MIRROR_SHIELD_UPGRADE) ? GI_SHIELD_SACRED_UPGRADE : GI_SHIELD_SACRED;
+            }
+            break;
+    }
 }
 
 static u8 EnGirlA_CanBuy_ShieldUpgradeCheck(u8 shield) {
@@ -314,41 +339,34 @@ static u8 EnGirlA_CanBuy_ShieldUpgradeCheck(u8 shield) {
     return true;
 }
 
+static bool EnGirlA_ShieldNeedsRepair(s32 invSlot, s32 shieldType) {
+    return HAS_SHIELD_DURABILITY && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, invSlot) && gSaveContext.save.info.shields[invSlot].durability < Player_GetMaxShieldDurability(shieldType);
+}
+
 s32 EnGirlA_TryChangeShopItem(EnGirlA* this) {
     switch (this->actor.params) {
         case SI_DEKU_SHIELD:
-            if (!CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN) && SHIELD_DURABILITY && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_DEKU)) {
-                this->actor.params = gSaveContext.save.info.shields[EQUIP_INV_SHIELD_DEKU].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_DEKU) ? SI_DEKU_SHIELD_REPAIR : SI_DEKU_SHIELD;
-                return true;
-            }
-            break;
         case SI_WOODEN_SHIELD:
-            if (CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN) && SHIELD_DURABILITY && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_DEKU)) {
-                this->actor.params = gSaveContext.save.info.shields[EQUIP_INV_SHIELD_DEKU].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_DEKU) ? SI_WOODEN_SHIELD_REPAIR : SI_WOODEN_SHIELD;
+            if (!!CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_WOODEN) == (this->actor.params == SI_WOODEN_SHIELD) && EnGirlA_ShieldNeedsRepair(EQUIP_INV_SHIELD_DEKU, PLAYER_SHIELD_DEKU)) {
+                this->actor.params = SI_DEKU_SHIELD_REPAIR;
                 return true;
             }
             break;
         case SI_HYLIAN_SHIELD:
-            if (SHIELD_DURABILITY && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_HYLIAN)) {
-                this->actor.params = gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HYLIAN].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_HYLIAN) ? SI_HYLIAN_SHIELD_REPAIR : SI_HYLIAN_SHIELD;
+            if (EnGirlA_ShieldNeedsRepair(EQUIP_INV_SHIELD_HYLIAN, PLAYER_SHIELD_HYLIAN)) {
+                this->actor.params = SI_HYLIAN_SHIELD_REPAIR;
                 return true;
             }
             break;
         case SI_HEROS_SHIELD:
-            if (!GET_EVENTCHKINF(EVENTCHKINF_45)) {
-                this->actor.params = SI_SOLD_OUT;
-                return true;
-            } else if (!CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL) && SHIELD_DURABILITY && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_HEROS)) {
-                this->actor.params = gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HEROS].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_HEROS) ? SI_HEROS_SHIELD_REPAIR : SI_HEROS_SHIELD;
-                return true;
-            }
-            break;
         case SI_METAL_SHIELD:
             if (!GET_EVENTCHKINF(EVENTCHKINF_45)) {
                 this->actor.params = SI_SOLD_OUT;
                 return true;
-            } else if (CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL) && SHIELD_DURABILITY && CHECK_OWNED_EQUIP_ALT(EQUIP_TYPE_SHIELD, EQUIP_INV_SHIELD_HEROS)) {
-                this->actor.params = gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HEROS].durability < Player_GetMaxShieldDurability(PLAYER_SHIELD_HEROS) ? SI_METAL_SHIELD_REPAIR : SI_METAL_SHIELD;
+            }
+
+            if (!!CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_METAL) == (this->actor.params == SI_METAL_SHIELD) && EnGirlA_ShieldNeedsRepair(EQUIP_INV_SHIELD_HEROS, PLAYER_SHIELD_HEROS)) {
+                this->actor.params = SI_HEROS_SHIELD_REPAIR;
                 return true;
             }
             break;
@@ -456,6 +474,10 @@ s32 EnGirlA_TryChangeShopItem(EnGirlA* this) {
 
 void EnGirlA_InitItem(EnGirlA* this, PlayState* play) {
     s16 params = this->actor.params;
+    ShopItemEntry* itemEntry = &sShopItemEntries[params];
+    s16 objID = itemEntry->objID;
+    s16 giDrawId = itemEntry->giDrawId;
+    s16 getItemId = itemEntry->getItemId;
 
     PRINTF(T("%s(%2d)初期設定\n", "%s(%2d) Initial setup\n"), params);
 
@@ -469,7 +491,8 @@ void EnGirlA_InitItem(EnGirlA* this, PlayState* play) {
         return;
     }
 
-    this->requiredObjectSlot = Object_GetSlot(&play->objectCtx, sShopItemEntries[params].objID);
+    EnGirlA_SwapShieldModel(params, &objID, &giDrawId, &getItemId);
+    this->requiredObjectSlot = Object_GetSlot(&play->objectCtx, objID);
 
     if (this->requiredObjectSlot < 0) {
         Actor_Kill(&this->actor);
@@ -606,7 +629,7 @@ s32 EnGirlA_CanBuy_BluePotion(PlayState* play, EnGirlA* this) {
 }
 
 s32 EnGirlA_CanBuy_ShieldPotion(PlayState* play, EnGirlA* this) {
-    if (!SHIELD_DURABILITY)
+    if (!HAS_SHIELD_DURABILITY)
         return CANBUY_RESULT_CANT_BREAK_SHIELD;
     else if (!Inventory_HasEmptyBottle())
         return CANBUY_RESULT_NEED_BOTTLE;
@@ -696,7 +719,7 @@ s32 EnGirlA_CanBuy_ShieldRepair(PlayState* play, EnGirlA* this) {
         index = 3;
     else index = this->actor.params - SI_DEKU_SHIELD_REPAIR;
 
-    if (!SHIELD_DURABILITY)
+    if (!HAS_SHIELD_DURABILITY)
         return CANBUY_RESULT_CANT_BREAK_SHIELD;
     else if (gSaveContext.save.info.shields[index].durability >= Player_GetMaxShieldDurability(index+1))
         return CANBUY_RESULT_CANT_GET_NOW;
@@ -708,7 +731,7 @@ s32 EnGirlA_CanBuy_ShieldRepair(PlayState* play, EnGirlA* this) {
 s32 EnGirlA_CanBuy_ShieldUpgrade(PlayState* play, EnGirlA* this) {
     u8 index   = this->actor.params - SI_DEKU_SHIELD_UPGRADE;
     u8 upgrade = gSaveContext.save.info.shields[index].upgrade;
-    if (!SHIELD_DURABILITY)
+    if (!HAS_SHIELD_DURABILITY)
         return CANBUY_RESULT_CANT_BREAK_SHIELD;
     else if (gSaveContext.save.info.playerData.rupees < Player_MaxShieldDurabilityPrices[index][upgrade])
         return CANBUY_RESULT_NEED_RUPEES;
@@ -1036,33 +1059,6 @@ void EnGirlA_ItemGive_BottledItem(PlayState* play, EnGirlA* this) {
 }
 
 void EnGirlA_BuyEvent_ShieldDiscount(PlayState* play, EnGirlA* this) {
-    switch (this->actor.params) {
-        case SI_DEKU_SHIELD:
-        case SI_WOODEN_SHIELD:
-        case SI_DEKU_SHIELD_REPAIR:
-        case SI_WOODEN_SHIELD_REPAIR:
-            gSaveContext.save.info.shields[EQUIP_INV_SHIELD_DEKU].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_DEKU);
-            if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_DEKU)
-                DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_DEKU)), ITEM_ICON_SIZE, __FILE__, __LINE__);
-            
-            break;
-        case SI_HYLIAN_SHIELD:
-        case SI_HYLIAN_SHIELD_REPAIR:
-            gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HYLIAN].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_HYLIAN);
-            break;
-        case SI_MIRROR_SHIELD_REPAIR:
-            gSaveContext.save.info.shields[EQUIP_INV_SHIELD_MIRROR].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_MIRROR);
-            break;
-        case SI_HEROS_SHIELD:
-        case SI_METAL_SHIELD:
-        case SI_HEROS_SHIELD_REPAIR:
-        case SI_METAL_SHIELD_REPAIR:
-            gSaveContext.save.info.shields[EQUIP_INV_SHIELD_HEROS].durability = Player_GetMaxShieldDurability(PLAYER_SHIELD_HEROS);
-            if (CUR_EQUIP_VALUE(EQUIP_TYPE_SHIELD) == EQUIP_VALUE_SHIELD_HEROS)
-                DMA_REQUEST_SYNC(play->interfaceCtx.iconItemSegment + (9 * ITEM_ICON_SIZE), GET_ITEM_ICON_VROM(Interface_LoadItemIconChildQuest(play, ITEM_SHIELD_HEROS)), ITEM_ICON_SIZE,  __FILE__, __LINE__);
-            break;
-    }
-    
     if (this->actor.params == SI_HYLIAN_SHIELD) {
         if (GET_INFTABLE(INFTABLE_76)) {
             Rupees_ChangeBy(-(this->basePrice - sShieldDiscounts[(s32)Rand_ZeroFloat(7.9f)]));
@@ -1214,6 +1210,11 @@ s32 EnGirlA_TrySetMaskItemDescription(EnGirlA* this, PlayState* play) {
 void EnGirlA_WaitForObject(EnGirlA* this, PlayState* play) {
     s16 params = this->actor.params;
     ShopItemEntry* itemEntry = &sShopItemEntries[params];
+    s16 objID = itemEntry->objID;
+    s16 giDrawId = itemEntry->giDrawId;
+    s16 getItemId = itemEntry->getItemId;
+
+    EnGirlA_SwapShieldModel(params, &objID, &giDrawId, &getItemId);
 
     if (Object_IsLoaded(&play->objectCtx, this->requiredObjectSlot)) {
         this->actor.flags &= ~ACTOR_FLAG_UPDATE_CULLING_DISABLED;
@@ -1283,14 +1284,14 @@ void EnGirlA_WaitForObject(EnGirlA* this, PlayState* play) {
 
         this->setOutOfStockFunc = EnGirlA_SetItemOutOfStock;
         this->updateStockedItemFunc = EnGirlA_UpdateStockedItem;
-        this->getItemId = itemEntry->getItemId;
+        this->getItemId = getItemId;
         this->canBuyFunc = itemEntry->canBuyFunc;
         this->itemGiveFunc = itemEntry->itemGiveFunc;
         this->buyEventFunc = itemEntry->buyEventFunc;
         this->basePrice = itemEntry->price;
         this->itemCount = itemEntry->count;
         this->hiliteFunc = itemEntry->hiliteFunc;
-        this->giDrawId = itemEntry->giDrawId;
+        this->giDrawId = giDrawId;
         PRINTF("%s(%2d)\n", params);
         this->actor.flags &= ~ACTOR_FLAG_ATTENTION_ENABLED;
         Actor_SetScale(&this->actor, 0.25f);

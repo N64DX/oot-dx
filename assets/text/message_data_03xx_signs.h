@@ -1795,8 +1795,8 @@ QUICKTEXT_ENABLE SHIFT(55) "目に注意せよ。\n"
 SHIFT(40) COLOR(PURPLE) "すべてを見通す。\n" COLOR(DEFAULT)
 ),
 MSG(
-QUICKTEXT_ENABLE SHIFT(55) "Beware the eyes.\n"
-SHIFT(40) COLOR(PURPLE) "They see everything.\n" COLOR(DEFAULT)
+QUICKTEXT_ENABLE SHIFT(55) "Beware the eyes of Sapphire.\n"
+SHIFT(40) COLOR(PURPLE) "Their gaze is piercing." COLOR(DEFAULT)
 ),
 MSG(
 QUICKTEXT_ENABLE SHIFT(55) "Hütet euch vor den Augen.\n"
@@ -2146,7 +2146,7 @@ MSG(),
 MSG(
 QUICKTEXT_ENABLE "Make sure to bring your hammer\n"
 "with you. So when you get stuck...\n"
-"Boulders and blocks needs smashing!\n"
+"Boulders and blocks need smashing!\n"
 SHIFT(5) COLOR(YELLOW) "--- Goron Mines Team" COLOR(DEFAULT) QUICKTEXT_DISABLE
 ),
 MSG(),

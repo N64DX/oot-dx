@@ -55,8 +55,8 @@ static ColliderJntSphElementInit sJntSphElementsInit[] = {
     {
             {
             ELEM_MATERIAL_UNK0,
-            { 0xF7CFFFFF, 0x00, 0x20 },
-            { 0xF7CFFFFF, 0x00, 0x00 },
+            { 0xFFCFFFFF, 0x00, 0x20 },
+            { 0xFFCFFFFF, 0x00, 0x00 },
             ATELEM_ON | ATELEM_SFX_HARD,
             ACELEM_ON,
             OCELEM_ON,
@@ -155,7 +155,7 @@ void EnBat_Init(Actor* thisx, PlayState* play) {
 
     this->paramFlags = BAD_BAT_GET_PARAMFLAGS(thisx);
     this->switchFlag = BAD_BAT_GET_SWITCH_FLAG(thisx);
-    thisx->params = BAD_BAT_GET_TYPE(thisx);
+    thisx->params    = BAD_BAT_GET_TYPE(thisx);
 
     thisx->depthInWater = BGCHECK_Y_MIN;
     Actor_SetFocus(thisx, 20.0f);
@@ -172,9 +172,9 @@ void EnBat_Init(Actor* thisx, PlayState* play) {
         if (thisx->params == 0x1F)
             thisx->params = 0;
         EnBat_SetupFlyIdle(this);
-        while (BAD_BAT_GET_NUMBER_TO_SPAWN(thisx) > 1) {
+        while (thisx->params > 1) {
             Actor_SpawnAsChild(&play->actorCtx, &this->actor, play, ACTOR_EN_BAT, thisx->world.pos.x + Rand_CenteredFloat(200.0f), thisx->world.pos.y + Rand_CenteredFloat(100.0f), thisx->world.pos.z + Rand_CenteredFloat(200.0f), Rand_CenteredFloat(0x2000), 0xFFFF * Rand_ZeroOne(), 0, BAD_BAT_PARAMS(this->switchFlag, this->paramFlags, 0));
-            BAD_BAT_GET_NUMBER_TO_SPAWN(thisx)--;
+            thisx->params--;
         }
     }
 }
@@ -348,7 +348,7 @@ void EnBat_Die(EnBat* this, PlayState* play) {
             Actor_Kill(&this->actor);
 
             if (this->switchFlag <= 0x3F) {
-                Actor* enemy = play->actorCtx.actorLists[ACTORCAT_ENEMY].head;
+                Actor* enemy = Actor_FindActor(play, enemy, ACTORCAT_ENEMY, ACTOR_EN_BAT);
 
                 do { // Search for other EnBats. If find none, set switch flag
                     if (enemy != NULL && enemy->id == ACTOR_EN_BAT) {

@@ -75,6 +75,7 @@ Mtx* Matrix_Finalize(struct GraphicsContext* gfxCtx);
 /* Vector operations */
 
 void Matrix_MultVec3f(Vec3f* src, Vec3f* dest);
+void Matrix_MultVec3fXZ(Vec3f* src, Vec3f* dest);
 void Matrix_MultVec3fExt(Vec3f* src, Vec3f* dest, MtxF* mf);
 
 /* Copy and another conversion */

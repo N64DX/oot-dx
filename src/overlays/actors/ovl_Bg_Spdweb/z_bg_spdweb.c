@@ -50,7 +50,7 @@ static ColliderTrisElementInit sTrisElementsInit1[2] = {
     {
         {
             ELEM_MATERIAL_UNK0,
-            { 0xF7CFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
+            { 0xFFCFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
             { 0x00000C00, HIT_BACKLASH_NONE, 0x00 },
             ATELEM_NONE | ATELEM_SFX_NORMAL,
             ACELEM_ON,
@@ -61,7 +61,7 @@ static ColliderTrisElementInit sTrisElementsInit1[2] = {
     {
         {
             ELEM_MATERIAL_UNK0,
-            { 0xF7CFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
+            { 0xFFCFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
             { 0x00000C00, HIT_BACKLASH_NONE, 0x00 },
             ATELEM_NONE | ATELEM_SFX_NORMAL,
             ACELEM_ON,
@@ -88,7 +88,7 @@ static ColliderTrisElementInit sTrisElementsInit2[4] = {
     {
         {
             ELEM_MATERIAL_UNK0,
-            { 0xF7CFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
+            { 0xFFCFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
             { 0x00000800, HIT_BACKLASH_NONE, 0x00 },
             ATELEM_NONE | ATELEM_SFX_NORMAL,
             ACELEM_ON,
@@ -99,7 +99,7 @@ static ColliderTrisElementInit sTrisElementsInit2[4] = {
     {
         {
             ELEM_MATERIAL_UNK0,
-            { 0xF7CFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
+            { 0xFFCFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
             { 0x00000800, HIT_BACKLASH_NONE, 0x00 },
             ATELEM_NONE | ATELEM_SFX_NORMAL,
             ACELEM_ON,
@@ -110,7 +110,7 @@ static ColliderTrisElementInit sTrisElementsInit2[4] = {
     {
         {
             ELEM_MATERIAL_UNK0,
-            { 0xF7CFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
+            { 0xFFCFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
             { 0x00000800, HIT_BACKLASH_NONE, 0x00 },
             ATELEM_NONE | ATELEM_SFX_NORMAL,
             ACELEM_ON,
@@ -121,7 +121,7 @@ static ColliderTrisElementInit sTrisElementsInit2[4] = {
     {
         {
             ELEM_MATERIAL_UNK0,
-            { 0xF7CFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
+            { 0xFFCFFFFF, HIT_SPECIAL_EFFECT_NONE, 0x00 },
             { 0x00000800, HIT_BACKLASH_NONE, 0x00 },
             ATELEM_NONE | ATELEM_SFX_NORMAL,
             ACELEM_ON,

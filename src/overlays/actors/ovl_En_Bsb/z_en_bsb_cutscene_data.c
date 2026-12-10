@@ -1,0 +1,20 @@
+#include "cutscene_commands.h"
+
+CutsceneData gCaptainKeeta1Cs[] = {
+    CS_HEADER(2, 160),
+    CS_CAM_EYE_SPLINE(0, 160),
+        CS_CAM_POINT(CS_CAM_CONTINUE, 0, 0, CS_FLOAT(0x0, 0.0f), -290, 330, -1981, 0),
+        CS_CAM_POINT(CS_CAM_CONTINUE, 0, 0, CS_FLOAT(0x0, 0.0f), -290, 330, -1981, 0),
+        CS_CAM_POINT(CS_CAM_CONTINUE, 0, 0, CS_FLOAT(0x0, 0.0f), -290, 330, -1981, 0),
+        CS_CAM_POINT(CS_CAM_CONTINUE, 0, 0, CS_FLOAT(0x0, 0.0f), -290, 330, -1981, 0),
+        CS_CAM_POINT(CS_CAM_STOP, 0, 0, CS_FLOAT(0x0, 0.0f), -290, 330, -1981, 0),
+    CS_CAM_AT_SPLINE(0, 160),
+        CS_CAM_POINT(CS_CAM_CONTINUE, 0, 0, CS_FLOAT(0x42700000, 60.0f), -150, 476, -2438, 0),
+        CS_CAM_POINT(CS_CAM_CONTINUE, 0, 0, CS_FLOAT(0x42700000, 60.0f), -150, 476, -2438, 0),
+        CS_CAM_POINT(CS_CAM_CONTINUE, 0, 0, CS_FLOAT(0x42700000, 60.0f), -150, 476, -2438, 0),
+        CS_CAM_POINT(CS_CAM_CONTINUE, 0, 0, CS_FLOAT(0x42700000, 60.0f), -150, 476, -2438, 0),
+        CS_CAM_POINT(CS_CAM_STOP, 0, 0, CS_FLOAT(0x42700000, 60.0f), -150, 476, -2438, 0),
+    CS_END_OF_SCRIPT(),
+};
+
+static CutsceneData* cutscenes[] = { gCaptainKeeta1Cs };

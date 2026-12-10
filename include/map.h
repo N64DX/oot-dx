@@ -71,7 +71,9 @@ typedef struct MapData {
 
 extern MapData gMapDataTable;
 extern MapData* gMapData;
+extern const u8 gMapDataCount;
 
+u8 Map_GetMapDataIndex(struct PlayState* play);
 void Map_SavePlayerInitialInfo(struct PlayState* play);
 void Map_SetFloorPalettesData(struct PlayState* play, s16 floor);
 void Map_InitData(struct PlayState* play, s16 room);
