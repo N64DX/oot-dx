@@ -191,3 +191,53 @@ u64 gWoodfallTempleRoom10MinimapTex[] = {
 u64 gWoodfallTempleRoom11MinimapTex[] = {
 #include "assets/textures/map_i_static/gWoodfallTempleRoom11MinimapTex.i4.inc.c"
 };
+
+// Stone Tower Temple
+
+u64 gStoneTowerTempleRoom0MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom0MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom1MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom1MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom2MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom2MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom3MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom3MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom4MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom4MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom5MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom5MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom6MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom6MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom7MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom7MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom8MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom8MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom9MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom9MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom10MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom10MinimapTex.i4.inc.c"
+};
+
+u64 gStoneTowerTempleRoom11MinimapTex[] = {
+#include "assets/textures/map_i_static/gStoneTowerTempleRoom11MinimapTex.i4.inc.c"
+};

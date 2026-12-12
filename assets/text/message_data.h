@@ -1,5 +1,12 @@
 #include "versions.h"
 
+#undef  DEFINE_MESSAGE_NES
+#undef  DEFINE_MESSAGE_JPN
+#define DEFINE_MESSAGE_NES(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)              DEFINE_MESSAGE_NES_EXT(textId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
+#define DEFINE_MESSAGE_JPN(textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)              DEFINE_MESSAGE_JPN_EXT(textId, textId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
+#define DEFINE_MESSAGE_EXT(textId, symbolId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)    DEFINE_MESSAGE_NES_EXT(textId, symbolId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage) \
+                                                                                                            DEFINE_MESSAGE_JPN_EXT(textId, symbolId, type, yPos, jpnMessage, nesMessage, gerMessage, fraMessage)
+
 #if OOT_NTSC_N64
     #include "message_data_00xx_items.h"
     #include "message_data_01xx_navi.h"
@@ -9,6 +16,9 @@
     #include "message_data_06xx_enemies.h"
     #include "message_data_08xx_songs.h"
     #include "message_data_09xx_items_pause_screen.h"
+    #include "message_data_0Axx_items_gi.h"
+    #include "message_data_0Bxx_items_shop_buy.h"
+    #include "message_data_0Cxx_items_shop_desc.h"
     #include "message_data_1xxx_forest.h"
     #include "message_data_2xxx_ranch_&_zelda.h"
     #include "message_data_3xxx_mountain.h"

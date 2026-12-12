@@ -360,6 +360,7 @@ void EnBb_Init(Actor* thisx, PlayState* play) {
         Actor_SetScale(thisx, 0.01f);
         switch (thisx->params) {
             case ENBB_BLUE:
+            case ENBB_BLUE_JINX:
                 thisx->naviEnemyId = NAVI_ENEMY_BLUE_BUBBLE;
                 thisx->colChkInfo.damageTable = &sDamageTableBlueGreen;
                 this->flamePrimBlue = this->flameEnvColor.b = 255;
@@ -667,6 +668,8 @@ void EnBb_Blue(EnBb* this, PlayState* play) {
                 afterHitAngle = -0x4000;
             }
         }
+        if (this->actor.params == ENBB_BLUE_JINX)
+            GET_PLAYER(play)->jinxTimer = 1200;
         this->actor.world.rot.y = this->actor.yawTowardsPlayer + afterHitAngle;
         this->collider.base.acFlags &= ~AC_HIT;
         this->collider.base.atFlags &= ~AT_HIT;
@@ -745,6 +748,7 @@ void EnBb_Down(EnBb* this, PlayState* play) {
         Actor_PlaySfx(&this->actor, NA_SE_EN_BUBLE_UP);
         switch (this->actor.params) {
             case ENBB_BLUE:
+            case ENBB_BLUE_JINX:
                 this->actor.velocity.y = 0.0f;
                 this->actor.gravity = 0.0f;
                 EnBb_SetupBlue(this);

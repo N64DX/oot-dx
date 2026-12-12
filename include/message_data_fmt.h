@@ -4,6 +4,9 @@
 #include "save.h" // For highscores
 #include "item.h" // For item ids
 #include "sfx.h" // For sfx ids
+#include "scene.h" // For scene ids
+#include "actor.h" // For navi enemy ids
+#include "src/overlays/actors/ovl_En_GirlA/z_en_girla.h" // For shop item ids
 
 /*
  * Text control characters
@@ -13,6 +16,7 @@
 
 #define MESSAGE_NEWLINE                    0x01
 #define MESSAGE_END                        0x02
+#define MESSAGE_CONTINUE                   0x03
 #define MESSAGE_BOX_BREAK                  0x04
 #define MESSAGE_COLOR                      0x05
 #define MESSAGE_SHIFT                      0x06
@@ -41,9 +45,11 @@
 #define MESSAGE_FISH_INFO                  0x1D
 #define MESSAGE_HIGHSCORE                  0x1E
 #define MESSAGE_TIME                       0x1F
-#define MESSAGE_UPGRADE_SIZE_PREFIX        0xF6
-#define MESSAGE_SHIELD_UPGRADE_LEVEL       0xF7
-#define MESSAGE_SHIELD_UPGRADE_PRICE       0xF8
+#define MESSAGE_DELAY                      0xF4
+#define MESSAGE_UPGRADE_SIZE_PREFIX        0xF5
+#define MESSAGE_SHIELD_UPGRADE_LEVEL       0xF6
+#define MESSAGE_SHIELD_UPGRADE_PRICE       0xF7
+#define MESSAGE_SHIELD_SKIN                0xF8
 #define MESSAGE_MASTER_SWORD               0xF9
 #define MESSAGE_PLURAL_TOKENS              0xFA
 #define MESSAGE_AGE_LAD                    0xFB
@@ -194,6 +200,7 @@ typedef enum TextboxBackgroundYOffsetIndex {
 // stage to allow normal newline \n usage in message_data_static files
 # define NEWLINE                                            CTRL_BASE(NEWLINE)
 # define END                                                CTRL_BASE(END)
+# define CONTINUE                                           CTRL_BASE(CONTINUE)
 # define BOX_BREAK                                          CTRL_BASE(BOX_BREAK)
 # define COLOR(color)                                       CTRL_BASE(COLOR)                ARGC(color)
 # define SHIFT(amount)                                      CTRL_BASE(SHIFT)                ARG1(amount)
@@ -222,10 +229,11 @@ typedef enum TextboxBackgroundYOffsetIndex {
 # define FISH_INFO                                          CTRL_BASE(FISH_INFO)
 # define HIGHSCORE(highscore)                               CTRL_BASE(HIGHSCORE)            ARG1(highscore)
 # define TIME                                               CTRL_BASE(TIME)
-# define QUICKTEXT_ENABLE                                   CTRL_BASE(QUICKTEXT_ENABLE)
+# define DELAY(delay)                                       CTRL_BASE(DELAY)             ARG2(delay)
 # define UPGRADE_SIZE_PREFIX(upgrade)                       CTRL_BASE(UPGRADE_SIZE_PREFIX)  ARG1(upgrade)
 # define SHIELD_UPGRADE_LEVEL                               CTRL_BASE(SHIELD_UPGRADE_LEVEL)
 # define SHIELD_UPGRADE_PRICE                               CTRL_BASE(SHIELD_UPGRADE_PRICE)
+# define SHIELD_SKIN(shield)                                CTRL_BASE(SHIELD_SKIN)          ARG1(shield)
 # define MASTER_SWORD                                       CTRL_BASE(MASTER_SWORD)
 # define PLURAL_TOKENS                                      CTRL_BASE(PLURAL_TOKENS)
 # define AGE_LAD                                            CTRL_BASE(AGE_LAD)
