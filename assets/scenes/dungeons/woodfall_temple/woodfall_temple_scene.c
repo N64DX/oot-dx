@@ -51,7 +51,7 @@ TransitionActorEntry woodfall_temple_sceneTransitionActorList_0000C8[] = {
     { 4,  -1, 3,  -1, ACTOR_DOOR_SHUTTER, { -1110, -1485,   600 }, 0x8000, 0x01D3 }, // 0, Checks switch: 13
     { 0,  -1, 1,  -1, ACTOR_DOOR_SHUTTER, {     0, -1185,  -720 }, 0x0000, 0x0092 }, // 1, Checks switch: 12
     { 1,  -1, 2,  -1, ACTOR_DOOR_SHUTTER, {     0, -1185,   720 }, 0x0000, 0x003F }, // 2
-    { 1,  -1, 3,  -1, ACTOR_DOOR_SHUTTER, {  -720, -1485,     0 }, 0xC000, 0x02DD }, // 3, Sets switch: 1D
+    { 1,  -1, 3,  -1, ACTOR_DOOR_SHUTTER, {  -720, -1485,     0 }, 0xC000, 0x02DD }, // 3, Switch: 1D
     { 5,  -1, 1,  -1, ACTOR_DOOR_SHUTTER, {   720, -1485,     0 }, 0xC000, 0x003F }, // 4
     { 5,  -1, 1,  -1, ACTOR_DOOR_SHUTTER, {   720, -1185,     0 }, 0xC000, 0x003F }, // 5
     { 8,  -1, 5,  -1, ACTOR_DOOR_SHUTTER, {  1230, -1185,  -720 }, 0x0000, 0x01D8 }, // 6, Checks switch: 18
@@ -128,7 +128,7 @@ EnvLightSettings woodfall_temple_sceneLightSettings0x000290[] = {
 };
 
 CutsceneData gWoodfallTempleIntroCs[] = {
-    CS_HEADER(14, 120),
+    CS_HEADER(13, 120),
     CS_CAM_EYE_SPLINE(0, 6),
         CS_CAM_POINT(CS_CAM_CONTINUE, -4, 0, CS_FLOAT(0x428C0000, 70.000000f), 2, -1020, 1677, 0),
         CS_CAM_POINT(CS_CAM_CONTINUE, -4, 0, CS_FLOAT(0x428C0000, 70.000000f), 2, -1020, 1677, 0),
@@ -203,8 +203,6 @@ CutsceneData gWoodfallTempleIntroCs[] = {
         CS_CAM_POINT(CS_CAM_STOP, 0, 0, CS_FLOAT(0x42700000, 60.000000f), 2, -1132, 2367, 0),
     CS_MISC_LIST(1),
         CS_MISC(CS_MISC_SHOW_TITLE_CARD, 20, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-    CS_PLAYER_CUE_LIST(1),
-        CS_PLAYER_CUE(PLAYER_CUEID_14, 2, 51, 0x0000, 0x8000, 0x0000, 0, -1185, 2370, 0, -1185, 2370, CS_FLOAT(0x00000000, 0.000000f), CS_FLOAT(0x00000000, 0.000000f), CS_FLOAT(0x00000000, 0.000000f)),
     CS_END_OF_SCRIPT(),
 };
 
@@ -272,13 +270,13 @@ Path woodfall_temple_scenePathway_0003C4[] = {
 };
 
 BgCamInfo woodfall_temple_sceneCollisionHeader_012458CamDataList[] = {
-    { CAM_SET_DUNGEON2, 0, NULL },
-    { CAM_SET_DUNGEON0, 0, NULL },
-    { CAM_SET_DUNGEON2, 0, NULL }, // CAM_SET_DUNGEON3
-    { CAM_SET_DUNGEON2, 0, NULL }, // CAM_SET_ONTHEPOLE
-    { CAM_SET_DUNGEON2, 0, NULL }, // CAM_SET_MINI_BOSS
-    { CAM_SET_DUNGEON2, 0, NULL }, // CAM_SET_ROOM0
-    { CAM_SET_NORMAL3,  0, NULL },
+    { CAM_SET_DUNGEON2,  0, NULL },
+    { CAM_SET_DUNGEON0,  0, NULL },
+    { CAM_SET_DUNGEON3,  0, NULL },
+    { CAM_SET_ONTHEPOLE, 0, NULL },
+    { CAM_SET_MINI_BOSS, 0, NULL },
+    { CAM_SET_ROOM0,     0, NULL },
+    { CAM_SET_NORMAL3,   0, NULL },
 };
 
 SurfaceType woodfall_temple_sceneCollisionHeader_012458SurfaceType[] = {
@@ -405,7 +403,7 @@ SurfaceType woodfall_temple_sceneCollisionHeader_012458SurfaceType[] = {
                 FLOOR_TYPE_0,
                 /* unk18 */ 0,
                 WALL_TYPE_0,
-                FLOOR_PROPERTY_11,
+                FLOOR_PROPERTY_0,
                 /* isSoft */ false,
                 /* isHorseBlocked */ false
             ),

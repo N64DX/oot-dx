@@ -101,14 +101,15 @@ typedef enum EnGirlAShopItem {
     /* 0x3E */ SI_HYLIAN_SHIELD_REPAIR,
     /* 0x3F */ SI_MIRROR_SHIELD_REPAIR,
     /* 0x40 */ SI_HEROS_SHIELD_REPAIR,
-    /* 0x41 */ SI_WOODEN_SHIELD_REPAIR,
-    /* 0x42 */ SI_METAL_SHIELD_REPAIR,
-    /* 0x43 */ SI_DEKU_SHIELD_UPGRADE,
-    /* 0x44 */ SI_HYLIAN_SHIELD_UPGRADE,
-    /* 0x45 */ SI_MIRROR_SHIELD_UPGRADE,
-    /* 0x46 */ SI_HEROS_SHIELD_UPGRADE,
-    /* 0x47 */ SI_MAX
+    /* 0x41 */ SI_DEKU_SHIELD_UPGRADE,
+    /* 0x42 */ SI_HYLIAN_SHIELD_UPGRADE,
+    /* 0x43 */ SI_MIRROR_SHIELD_UPGRADE,
+    /* 0x44 */ SI_HEROS_SHIELD_UPGRADE,
+    /* 0x45 */ SI_MAX
 } EnGirlAShopItem;
+
+#define SHOP_ITEM_BUY_TEXT(siItem)  (0x0B00 + siItem - SI_HEROS_SHIELD)
+#define SHOP_ITEM_DESC_TEXT(siItem) (0x0C00 + siItem - SI_HEROS_SHIELD)
 
 typedef enum EnGirlACanBuyResult {
     /* 0 */ CANBUY_RESULT_SUCCESS_FANFARE,

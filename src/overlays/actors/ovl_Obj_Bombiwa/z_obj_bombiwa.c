@@ -15,6 +15,7 @@
 #include "z_lib.h"
 #include "effect.h"
 #include "play_state.h"
+#include "save.h"
 
 #include "assets/objects/object_bombiwa/object_bombiwa.h"
 
@@ -135,7 +136,7 @@ void ObjBombiwa_Update(Actor* thisx, PlayState* play) {
     s32 pad;
 
     if ((func_80033684(play, &this->actor) != NULL) ||
-        ((this->collider.base.acFlags & AC_HIT) && (this->collider.elem.acHitElem->atDmgInfo.dmgFlags & DMG_HAMMER))) {
+        ((this->collider.base.acFlags & AC_HIT) && (this->collider.elem.acHitElem->atDmgInfo.dmgFlags & (DMG_HAMMER | DMG_ARROW_BOMB)))) {
         ObjBombiwa_Break(this, play);
         Flags_SetSwitch(play, PARAMS_GET_U(this->actor.params, 0, 6));
         SfxSource_PlaySfxAtFixedWorldPos(play, &this->actor.world.pos, 80, NA_SE_EV_WALL_BROKEN);
@@ -145,7 +146,7 @@ void ObjBombiwa_Update(Actor* thisx, PlayState* play) {
         Actor_Kill(&this->actor);
     } else {
         this->collider.base.acFlags &= ~AC_HIT;
-        if (this->actor.xzDistToPlayer < 800.0f) {
+        if (this->actor.xzDistToPlayer < (IS_CHILD_QUEST ? 3000.0f : 800.0f)) {
             CollisionCheck_SetAC(play, &play->colChkCtx, &this->collider.base);
             CollisionCheck_SetOC(play, &play->colChkCtx, &this->collider.base);
         }

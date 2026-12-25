@@ -18,6 +18,7 @@ SceneCmd woodfall_temple_boss_scene[] = {
     SCENE_CMD_MISC_SETTINGS(SCENE_CAM_TYPE_DEFAULT, WORLD_MAP_AREA_WOODFALL),
     SCENE_CMD_COL_HEADER(&woodfall_temple_boss_sceneCollisionHeader_000778),
     SCENE_CMD_SPAWN_LIST(woodfall_temple_boss_sceneEntranceList0x000090),
+    SCENE_CMD_SPECIAL_FILES(NAVI_QUEST_HINTS_DUNGEON, OBJECT_GAMEPLAY_DANGEON_KEEP),
     SCENE_CMD_PLAYER_ENTRY_LIST(1, woodfall_temple_boss_sceneStartPositionList0x000068),
     SCENE_CMD_SKYBOX_SETTINGS(SKYBOX_NONE, 0, LIGHT_MODE_SETTINGS),
     SCENE_CMD_ENV_LIGHT_SETTINGS(4, woodfall_temple_boss_sceneLightSettings0x000094),
@@ -49,7 +50,7 @@ EnvLightSettings woodfall_temple_boss_sceneLightSettings0x000094[] = {
 };
 
 BgCamInfo woodfall_temple_boss_sceneCollisionHeader_000778CamDataList[] = {
-    { CAM_SET_BOSS_PHANTOM_GANON, 0, NULL },
+    { CAM_SET_BOSS_ODOLWA, 0, NULL },
 };
 
 SurfaceType woodfall_temple_boss_sceneCollisionHeader_000778SurfaceType[] = {

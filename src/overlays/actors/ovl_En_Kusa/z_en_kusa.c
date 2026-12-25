@@ -67,7 +67,7 @@ ActorProfile En_Kusa_Profile = {
     /**/ NULL,
 };
 
-static s16 sObjectIds[] = { OBJECT_GAMEPLAY_FIELD_KEEP, OBJECT_KUSA, OBJECT_KUSA };
+static s16 sObjectIds[] = { OBJECT_GAMEPLAY_FIELD_KEEP, OBJECT_KUSA, OBJECT_KUSA, OBJECT_KUSA };
 
 static ColliderCylinderInit sCylinderInit = {
     {
@@ -156,6 +156,10 @@ void EnKusa_DropCollectible(EnKusa* this, PlayState* play) {
             } else {
                 Item_DropCollectible(play, &this->actor.world.pos, ITEM00_RECOVERY_HEART);
             }
+            break;
+
+        case ENKUSA_TYPE_3:
+            Item_DropCollectible(play, &this->actor.world.pos, (Rand_ZeroOne() < 0.5f) ? ITEM00_BOMBS_A : ITEM00_ARROWS_SMALL);
             break;
     }
 }
@@ -406,6 +410,7 @@ void EnKusa_Fall(EnKusa* this, PlayState* play) {
                 break;
 
             case ENKUSA_TYPE_1:
+            case ENKUSA_TYPE_3:
                 EnKusa_SetupUprootedWaitRegrow(this);
                 break;
         }
@@ -449,6 +454,7 @@ void EnKusa_SetupCut(EnKusa* this) {
             EnKusa_SetupAction(this, EnKusa_DoNothing);
             break;
         case ENKUSA_TYPE_1:
+        case ENKUSA_TYPE_3:
             EnKusa_SetupAction(this, EnKusa_CutWaitRegrow);
             break;
     }
@@ -518,7 +524,7 @@ void EnKusa_Update(Actor* thisx, PlayState* play) {
 }
 
 void EnKusa_Draw(Actor* thisx, PlayState* play) {
-    static Gfx* dLists[] = { gFieldBushDL, object_kusa_DL_000140, object_kusa_DL_000140 };
+    static Gfx* dLists[] = { gFieldBushDL, object_kusa_DL_000140, object_kusa_DL_000140, object_kusa_DL_000140 };
     EnKusa* this = (EnKusa*)thisx;
 
     if (this->actor.flags & ACTOR_FLAG_GRASS_DESTROYED) {

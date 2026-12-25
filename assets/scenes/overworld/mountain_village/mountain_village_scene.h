@@ -17,6 +17,8 @@ extern EnvLightSettings mountain_village_sceneLightSettings0x00018C[];
 extern CutsceneData gSpringLakeIntroCs[];
 extern CollisionHeader mountain_village_sceneCollisionHeader_0058E8;
 
+extern SceneCmd mountain_village_sceneSet_timeskip[];
+
 extern u64 mountain_village_sceneTex_006A60[];
 extern u64 mountain_village_sceneTLUT_006E60[];
 extern u64 mountain_village_scene04Tex_000000[];

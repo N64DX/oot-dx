@@ -72,8 +72,9 @@ typedef enum DoAction {
     /* 0x1C */ DO_ACTION_8,
     /* 0x1D */ DO_ACTION_INFO,
     /* 0x1E */ DO_ACTION_DASH,
-    /* 0x1F */ DO_ACTION_SKIP,
-    /* 0x20 */ DO_ACTION_MAX
+    /* 0x1F */ DO_ACTION_SWIM,
+    /* 0x20 */ DO_ACTION_SKIP,
+    /* 0x21 */ DO_ACTION_MAX
 } DoAction;
 
 typedef struct InterfaceContext {
@@ -273,6 +274,7 @@ typedef struct InterfaceContext {
 #define HEARTS_DROWN_ENV_G 0
 #define HEARTS_DROWN_ENV_B 255
 
+u8 Interface_IsMagicBowItem(u8 item);
 void Interface_ChangeHudVisibilityMode(u16 hudVisibilityMode);
 void Interface_SetSceneRestrictions(struct PlayState* play);
 void Inventory_SwapAgeEquipment(void);

@@ -12,7 +12,7 @@ SceneCmd goron_village_room_1[] = {
     SCENE_CMD_SKYBOX_DISABLES(false, true),
     SCENE_CMD_TIME_SETTINGS(255, 255, 10),
     SCENE_CMD_ROOM_SHAPE(&goron_village_room_1RoomShapeCullable_0000A0),
-    SCENE_CMD_OBJECT_LIST(12, goron_village_room_1ObjectList_00004C),
+    SCENE_CMD_OBJECT_LIST(13, goron_village_room_1ObjectList_00004C),
     SCENE_CMD_ACTOR_LIST(6, goron_village_room_1ActorEntry_00005C),
     SCENE_CMD_END(),
 };
@@ -29,13 +29,14 @@ s16 goron_village_room_1ObjectList_00004C[] = {
     OBJECT_KIBAKO2,
     OBJECT_KA,
     OBJECT_MAMENOKI,
+    OBJECT_ICE_OBJECTS,
     OBJECT_FR,
 };
 
 ActorEntry goron_village_room_1ActorEntry_00005C[] = {
     { ACTOR_EN_GM,          { -1145, -500, -3689 }, { 0,      0,  0 }, 0x0108 }, // Unlocks on switch: 08
     { ACTOR_EN_KAKASI2,     { -1194, -140, -2365 }, { 0,      0, 14 }, 0x053E }, // Switch: 3E
-    { ACTOR_OBJ_KIBAKO3,    { -1184, -500, -3051 }, { 0, 0x4000,  0 }, 0x0213 }, // Red: 1 (Goron Mines)
+    { ACTOR_OBJ_KIBAKO3,    { -1184, -500, -3051 }, { 0, 0x4000,  0 }, 0x0213 }, // Frog #1: Red (Goron Village)
     { ACTOR_OBJ_HSBLOCK,    { -1070, -200, -2340 }, { 0,      0,  0 }, 0x0000 },
     { ACTOR_OBJ_HSBLOCK,    { -1070, -320, -2580 }, { 0,      0,  0 }, 0x0000 },
     { ACTOR_OBJ_HSBLOCK,    { -1070, -440, -2820 }, { 0,      0,  0 }, 0x0000 },

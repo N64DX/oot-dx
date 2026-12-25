@@ -39,7 +39,7 @@ s16 oceanside_spider_house_room_2ObjectList_000040[] = {
 ActorEntry oceanside_spider_house_room_2ActorEntry_000058[] = {
     { ACTOR_EN_SPIDER,       {  -925, 180, -1175 }, {             0,      0, 0 }, 0x0101 },
     { ACTOR_EN_SPIDER,       {  -485, 180,  -730 }, {             0, 0xC000, 0 }, 0x0101 },
-    { ACTOR_EN_SPIDER,       {  -915, 180, -1330 }, {             0, 0xC000, 0 }, 0x0101 },
+    { ACTOR_EN_SPIDER,       {  -915, 180, -1330 }, {             0, 0x4000, 0 }, 0x0101 },
     { ACTOR_EN_SW,           {  -810, 276,  -364 }, {             0, 0x8000, 0 }, 0x0000 },
     { ACTOR_EN_SW,           {  -780, 210, -1500 }, {             0,      0, 0 }, 0x0000 },
     { ACTOR_EN_SW,           {  -345, 320,  -700 }, {             0, 0xC000, 0 }, 0x0000 },

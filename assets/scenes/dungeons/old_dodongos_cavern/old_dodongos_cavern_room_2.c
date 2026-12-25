@@ -57,7 +57,7 @@ ActorEntry old_dodongos_cavern_room_2ActorList0x000048[] = {
     { ACTOR_EN_BOMBF,      { -2012,  40, -2010 }, {   0, 0,    0 }, 0xFFFF },
     { ACTOR_EN_BOMBF,      { -2096,  40, -2239 }, {   0, 0,    0 }, 0xFFFF },
     { ACTOR_EN_BOMBF,      { -2089,  40, -2010 }, {   0, 0,    0 }, 0xFFFF },
-    { ACTOR_OBJ_KIBAKO3,   { -2250,   0, -2576 }, {   0, 0,    0 }, 0x0243 }, // Red: 4 (Goron Mines)
+    { ACTOR_OBJ_KIBAKO3,   { -2250,   0, -2576 }, {   0, 0,    0 }, 0x0243 }, // Frog #4: Red (Goron Mines)
     { ACTOR_OBJ_KIBAKO2,   { -2250,   0, -1664 }, { 0x1, 0, 0x2B }, 0xFFFF }, // Collect: 2B, Blue Rupee
 };
 

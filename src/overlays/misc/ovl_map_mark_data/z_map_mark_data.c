@@ -1624,37 +1624,37 @@ static MapMarkData sMapMarkWoodfallTemple[] = {
         } }, { MAP_MARK_NONE, 0, { 0 } },
     }, {
         { MAP_MARK_CHEST, 1, { // Woodfall Temple minimap 1
-            { 23, 44, 61 },
+            { 0, 44, 61 },
         } }, { MAP_MARK_NONE, 0, { 0 } },
     }, {
         { MAP_MARK_CHEST, 1, { // Woodfall Temple minimap 2
-            { 24, 65, 57 },
+            { 1, 65, 57 },
         } }, { MAP_MARK_NONE, 0, { 0 } },
     }, {
         { MAP_MARK_NONE, 0, { 0 } }, // Woodfall Temple minimap 3
     }, {
         { MAP_MARK_CHEST, 1, { // Woodfall Temple minimap 4
-            { 28, 44, 46 },
+            { 2, 44, 46 },
         } }, { MAP_MARK_NONE, 0, { 0 } },
     }, {
         { MAP_MARK_CHEST, 1, { // Woodfall Temple minimap 5
-            { 1, 42, 10 },
+            { 3, 42, 10 },
         } }, { MAP_MARK_NONE, 0, { 0 } },
     }, {
         { MAP_MARK_CHEST, 1, { // Woodfall Temple minimap 6
-            { 29, 44, 39 },
+            { 4, 44, 39 },
         } }, { MAP_MARK_NONE, 0, { 0 } },
     }, {
         { MAP_MARK_CHEST, 1, { // Woodfall Temple minimap 7
-            { 27, 43, 47 },
+            { 5, 43, 47 },
         } }, { MAP_MARK_NONE, 0, { 0 } },
     }, {
         { MAP_MARK_CHEST, 1, { // Woodfall Temple minimap 8
-            { 30, 44, 12 },
+            { 6, 44, 12 },
         } }, { MAP_MARK_NONE, 0, { 0 } }, 
     }, {
         { MAP_MARK_CHEST, 1, { // Woodfall Temple minimap 9
-            { 25, 45, 61 },
+            { 7, 45, 61 },
         } }, { MAP_MARK_NONE, 0, { 0 } },
     }, {
         { MAP_MARK_NONE, 0, { 0 } }, // Woodfall Temple minimap 10
@@ -1663,9 +1663,73 @@ static MapMarkData sMapMarkWoodfallTemple[] = {
     },
 };
 
+static MapMarkData sMapMarkStoneTowerTemple[] = {
+    {
+        { MAP_MARK_CHEST, 3, { // Stone Tower Temple minimap 0
+            {  0, 44, 23 },
+            {  1, 44, 17 },
+            {  2, 44, 20 },
+        } }, { MAP_MARK_NONE, 0, { 0 } },
+    }, {
+        { MAP_MARK_CHEST, 4, { // Stone Tower Temple minimap 1
+            {  3, 44, 21 },
+            {  4, 35, 20 },
+            {  5, 44, 41 },
+            {  6, 67, 40 },
+        } }, { MAP_MARK_NONE, 0, { 0 } },
+    }, {
+        { MAP_MARK_CHEST, 1, { // Stone Tower Temple minimap 2
+            {  7, 37, 60 },
+        } }, { MAP_MARK_NONE, 0, { 0 } },
+    }, {
+        { MAP_MARK_CHEST, 5, { // Stone Tower Temple minimap 3
+            {  8, 44, 50 },
+            {  9, 44, 12 },
+            { 10, 44, 50 },
+            { 11, 44, 52 },
+            { 12, 29, 70 },
+        } }, { MAP_MARK_NONE, 0, { 0 } },
+    }, {
+        { MAP_MARK_CHEST, 4, { // Stone Tower Temple minimap 4
+            { 13, 36, 21 },
+            { 14, 46, 39 },
+            { 15, 34, 25 },
+            { 16, 46, 62 },
+        } }, { MAP_MARK_NONE, 0, { 0 } },
+    }, {
+        { MAP_MARK_NONE, 0, { 0 } }, // Stone Tower Temple minimap 5
+    }, {
+        { MAP_MARK_NONE, 0, { 0 } }, // Stone Tower Temple minimap 6
+    }, {
+        { MAP_MARK_CHEST, 2, { // Stone Tower Temple minimap 7
+            { 17, 40, 35 },
+            { 18, 65, 40 },
+        } }, { MAP_MARK_NONE, 0, { 0 } },
+    }, {
+        { MAP_MARK_CHEST, 1, { // Stone Tower Temple minimap 8
+            { 19, 44, 51 },
+        } }, { MAP_MARK_NONE, 0, { 0 } },
+    }, {
+        { MAP_MARK_CHEST, 2, { // Stone Tower Temple minimap 9
+            { 20, 45, 66 },
+            { 21, 43, 42 },
+        } }, { MAP_MARK_NONE, 0, { 0 } },
+    }, {
+        { MAP_MARK_CHEST, 1, { // Stone Tower Temple minimap 10
+            { 22, 44, 37 },
+        } }, { MAP_MARK_BOSS, 1, {
+            {  0, 44, 42 },
+        } }, { MAP_MARK_NONE, 0, { 0 } },
+    }, {
+        { MAP_MARK_CHEST, 1, { // Stone Tower Temple minimap 11
+            { 23, 64, 37 },
+        } }, { MAP_MARK_NONE, 0, { 0 } },
+    },
+};
+
 MapMarkData* gMapMarkDataTable[] = {
-    sMapMarkDekuTree,    sMapMarkDodongosCavern, sMapMarkJabuJabuBelly, sMapMarkForestTemple, sMapMarkFireTemple,
-    sMapMarkWaterTemple, sMapMarkSpiritTemple,   sMapMarkShadowTemple,  sMapMarkBottomWell,   sMapMarkIceCavern,
-    NULL,                NULL,                   NULL,                  NULL,                   NULL,
-    NULL,                NULL,                   sMapMarkAncientHollow, sMapMarkWoodfallTemple, sMapMarkGoronMines,
+    sMapMarkDekuTree,         sMapMarkDodongosCavern, sMapMarkJabuJabuBelly, sMapMarkForestTemple, sMapMarkFireTemple,
+    sMapMarkWaterTemple,      sMapMarkSpiritTemple,   sMapMarkShadowTemple,  sMapMarkBottomWell,   sMapMarkIceCavern,
+    sMapMarkStoneTowerTemple, NULL,                   NULL,                  NULL,                   NULL,
+    NULL,                     NULL,                   sMapMarkAncientHollow, sMapMarkWoodfallTemple, sMapMarkGoronMines,
 };

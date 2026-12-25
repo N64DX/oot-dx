@@ -214,7 +214,6 @@ void EnPoh_Init(Actor* thisx, PlayState* play) {
     Collider_InitCylinder(play, &this->colliderCylinder);
     Collider_SetCylinder(play, &this->colliderCylinder, &this->actor, &sCylinderInit);
     CollisionCheck_SetInfo(&this->actor.colChkInfo, &sDamageTable, &sColChkInfoInit);
-    this->actor.colChkInfo.health = Actor_EnemyHealthMultiply(this->actor.colChkInfo.health, MONSTER_HP);
     this->unk_194 = 0;
     this->unk_195 = 32;
     this->visibilityTimer = Rand_S16Offset(700, 300);
@@ -260,6 +259,10 @@ void EnPoh_Init(Actor* thisx, PlayState* play) {
     if (this->requiredObjectSlot < 0) {
         Actor_Kill(&this->actor);
     }
+
+    if ((this->actor.params == EN_POH_FLAT || this->actor.params == EN_POH_SHARP) && play->sceneId == SCENE_PURPLE_ICE_CAVERN)
+        this->actor.colChkInfo.health = Actor_EnemyHealthMultiply(this->actor.colChkInfo.health * 3, ELITE_HP);
+    else this->actor.colChkInfo.health = Actor_EnemyHealthMultiply(this->actor.colChkInfo.health, MONSTER_HP);
 }
 
 void EnPoh_Destroy(Actor* thisx, PlayState* play) {

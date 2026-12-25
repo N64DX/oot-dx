@@ -49,6 +49,7 @@ static EnPohSoulNpcInfo sSoulInfo[] = {
 
 static InitChainEntry sInitChain[] = {
     ICHAIN_F32(lockOnArrowOffset, 3200, ICHAIN_STOP),
+    ICHAIN_F32(attentionRangeType, ATTENTION_RANGE_2, ICHAIN_STOP),
 };
 
 void EnPohSoul_Init(Actor* thisx, PlayState* play) {

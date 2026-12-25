@@ -237,7 +237,7 @@ void func_80A4E100(EnMkk* this, PlayState* play) {
 }
 
 void func_80A4E190(EnMkk* this) {
-    this->unk_14E = (s32)(Rand_ZeroOne() * 20.0f) + 10;
+    this->unk_14E = (s32)(Rand_ZeroOne() * 10.0f) + 5;
     if (this->unk_149 != 0)
         this->unk_149--;
     this->actionFunc = func_80A4E1F0;
@@ -273,15 +273,15 @@ void func_80A4E2E8(EnMkk* this, PlayState* play) {
     if ((this->actor.params == 1) && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && (this->actor.speed > 2.5f) && ((play->gameplayFrames % 3) == 0))
         func_80A4E22C(this, play);
     if (this->unk_14E > 0) {
-        Math_StepToF(&this->actor.speed, 5.0f, 0.7f);
+        Math_StepToF(&this->actor.speed, 6.0f, 1.0f);
         sp20 = false;
     } else sp20 = Math_StepToF(&this->actor.speed, 0.0f, 0.7f);
 
-    if ((player->stateFlags3 & PLAYER_STATE3_3) || (Player_GetMask(play) == PLAYER_MASK_SKULL))
-        Math_ScaledStepToS(&this->unk_150, Actor_WorldYawTowardPoint(&this->actor, &this->actor.home.pos), 0x400);
+    if (Player_GetMask(play) == PLAYER_MASK_SKULL)
+        Math_ScaledStepToS(&this->unk_150, Actor_WorldYawTowardPoint(&this->actor, &this->actor.home.pos), 0x800);
     else if ((player->stateFlags2 & PLAYER_STATE2_7) || (player->actor.freezeTimer > 0))
-        Math_ScaledStepToS(&this->unk_150, this->actor.yawTowardsPlayer + 0x8000, 0x400);
-    else Math_ScaledStepToS(&this->unk_150, this->actor.yawTowardsPlayer, 0x400);
+        Math_ScaledStepToS(&this->unk_150, this->actor.yawTowardsPlayer + 0x8000, 0x800);
+    else Math_ScaledStepToS(&this->unk_150, this->actor.yawTowardsPlayer, 0x800);
 
     this->actor.shape.rot.y = (s32)(Math_SinF(this->unk_14E * ((2 * M_PI) / 15)) * (614.4f * this->actor.speed)) + this->unk_150;
     Actor_PlaySfx_Flagged(&this->actor, NA_SE_EN_KUROSUKE_MOVE - SFX_FLAG);
@@ -289,25 +289,26 @@ void func_80A4E2E8(EnMkk* this, PlayState* play) {
     if (sp20) {
         this->unk_14B &= ~2;
         func_80A4E190(this);
-    } else if (this->unk_149 == 0 && !(player->stateFlags3 & PLAYER_STATE3_3) && Player_GetMask(play) != PLAYER_MASK_SKULL && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && Actor_IsFacingPlayer(&this->actor, 0x1800) && this->actor.xzDistToPlayer < 120.0f && fabsf(this->actor.yDistToPlayer) < 100.0f)
+    } else if (this->unk_149 == 0 && Player_GetMask(play) != PLAYER_MASK_SKULL && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND) && Actor_IsFacingPlayer(&this->actor, 0x1800) && this->actor.xzDistToPlayer < 160.0f && fabsf(this->actor.yDistToPlayer) < 100.0f)
         func_80A4E58C(this);
 }
 
 void func_80A4E58C(EnMkk* this) {
     this->unk_14B |= 1;
-    this->actor.speed = 3.0f;
+    this->actor.speed = 4.5f;
     this->actor.velocity.y = 5.0f;
     Actor_PlaySfx(&this->actor, NA_SE_EN_KUROSUKE_ATTACK);
     this->collider.base.atFlags |= AT_ON;
-    Math_ScaledStepToS(&this->actor.shape.rot.y, this->actor.yawTowardsPlayer, 0x800);
+    Math_ScaledStepToS(&this->actor.shape.rot.y, this->actor.yawTowardsPlayer, 0x1000);
     this->actionFunc = func_80A4E60C;
 }
 
 void func_80A4E60C(EnMkk* this, PlayState* play) {
+    Math_ScaledStepToS(&this->actor.shape.rot.y, this->actor.yawTowardsPlayer, 0x300);
     if (this->collider.base.atFlags & AT_HIT)
         this->collider.base.atFlags &= ~(AT_ON | AT_HIT);
     if ((this->actor.velocity.y < 0.0f) && (this->actor.bgCheckFlags & BGCHECKFLAG_GROUND)) {
-        this->unk_149 = 2;
+        this->unk_149 = 1;
         this->collider.base.atFlags &= ~AT_ON;
         func_80A4E2B8(this);
     }
@@ -344,7 +345,7 @@ void func_80A4E72C(EnMkk* this, PlayState* play) {
             
             Actor_PlaySfx(&this->actor, NA_SE_EN_EXTINCT);
             if (this->unk_14C != 0)
-                Item_DropCollectibleRandom(play, &this->actor, &this->actor.world.pos, this->unk_14C * 0x10);
+                Item_DropCollectibleRandom(play, &this->actor, &this->actor.world.pos, this->unk_14C * COLLECTIBLE_DROP_RANDOM_PARAMS(COLLECTIBLE_DROP_TABLE_1, false));
             func_80A4EEF4(this);
         } else {
             this->actor.velocity.y *= -0.8f;
@@ -543,7 +544,7 @@ void EnMkk_Draw(Actor* thisx, PlayState* play) {
             gSPDisplayList(&gfx[6], modelInfo->modelDL);
 
             matrix->mf[3][0] = this->unk_160.x;
-            matrix->mf[3][1] = this->unk_160.y + 7.2250004f;
+            matrix->mf[3][1] = this->unk_160.y + 7225.0f * 0.001f;
             matrix->mf[3][2] = this->unk_160.z;
 
             Matrix_Scale(0.85f, 0.85f, 0.85f, MTXMODE_APPLY);

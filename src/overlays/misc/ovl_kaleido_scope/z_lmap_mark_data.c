@@ -576,19 +576,51 @@ PauseMapMarksData gPauseMapMarkDataTable[] = {
         } }, { PAUSE_MAP_MARK_NONE, 0, NULL, 0, 0, { 0 } },
     }, {
         { PAUSE_MAP_MARK_CHEST, 23, sMarkChestVtx, 4, 1, { // Woodfall Temple map 0
-            { 25, 36.0f, -37.0f }, // room 9
+            { 7, 36.0f, -37.0f }, // room 9
         } }, { PAUSE_MAP_MARK_NONE, 0, NULL, 0, 0, { 0 } },
     }, {
         { PAUSE_MAP_MARK_CHEST, 23, sMarkChestVtx, 4, 7, { // Woodfall Temple map 1
-            {  1, 62.5f, -27.0f }, // room 5
-            { 23, 43.5f, -42.0f }, // room 1
-            { 24, 48.0f, -65.0f }, // room 2
-            { 27, 62.5f, -57.5f }, // room 7
-            { 28, 23.5f, -51.0f }, // room 4
-            { 29, 78.0f, -35.5f }, // room 6
-            { 30, 62.5f,  -1.0f }, // room 8
+            { 0, 43.5f, -42.0f }, // room 1
+            { 1, 48.0f, -65.0f }, // room 2
+            { 2, 23.5f, -51.0f }, // room 4
+            { 3, 62.5f, -27.0f }, // room 5
+            { 4, 62.5f, -57.5f }, // room 7
+            { 5, 78.0f, -35.5f }, // room 6
+            { 6, 62.5f,  -1.0f }, // room 8
         } }, { PAUSE_MAP_MARK_BOSS, 23, sMarkBossVtx, 4, 1, {
             { -1, 43.0f, 0.0f },
+        } }, { PAUSE_MAP_MARK_NONE, 0, NULL, 0, 0, { 0 } },
+    }, {
+        { PAUSE_MAP_MARK_CHEST, 23, sMarkChestVtx, 4, 18, { // Stone Tower Temple map 0
+            {  0, 41.0f, -56.0f }, // room 0
+            {  1, 41.0f, -54.0f }, // room 0
+            {  2, 41.0f, -55.0f }, // room 0
+            {  3, 41.0f, -37.5f }, // room 1
+            {  4, 38.0f, -37.0f }, // room 1
+            {  5, 41.0f, -43.5f }, // room 1
+            {  6, 48.0f, -42.5f }, // room 1
+            {  7, 20.5f, -48.5f }, // room 2
+            {  9, 60.0f, -38.5f }, // room 3
+            { 11, 60.5f, -48.5f }, // room 3
+            { 12, 54.0f, -55.5f }, // room 3
+            { 17, 62.5f, -26.5f }, // room 7
+            { 18, 71.0f, -28.0f }, // room 7
+            { 19, 41.0f, -32.0f }, // room 8
+            { 20, 55.5f, -14.0f }, // room 9
+            { 21, 54.5f,  -7.0f }, // room 9
+            { 22, 41.0f, -15.0f }, // room 10
+            { 23, 85.0f, -42.0f }, // room 11
+        } }, { PAUSE_MAP_MARK_BOSS, 23, sMarkBossVtx, 4, 1, {
+            { -1, 41.0f, -20.0f },
+        } }, { PAUSE_MAP_MARK_NONE, 0, NULL, 0, 0, { 0 } },
+    }, {
+        { PAUSE_MAP_MARK_CHEST, 23, sMarkChestVtx, 4, 6, { // Stone Tower Temple map 1
+            {  8, 60.5f, -48.5f }, // room 3
+            { 10, 60.5f, -49.5f }, // room 3
+            { 13, 25.5f, -39.0f }, // room 4
+            { 14, 27.5f, -45.0f }, // room 4
+            { 15, 24.0f, -40.5f }, // room 4
+            { 16, 27.5f, -51.5f }, // room 4
         } }, { PAUSE_MAP_MARK_NONE, 0, NULL, 0, 0, { 0 } },
     },
 };

@@ -30,7 +30,7 @@ SceneCmd mountain_village_scene[] = {
 
 SceneCmd* mountain_village_sceneAlternateHeaders[] = {
     NULL,
-    NULL,
+    mountain_village_sceneSet_timeskip,
     NULL,
 };
 
@@ -190,13 +190,13 @@ CutsceneData gSpringLakeIntroCs[] = {
 };
 
 BgCamInfo mountain_village_sceneCollisionHeader_0058E8CamDataList[] = {
-    { CAM_SET_NORMAL0,     0, NULL },
-    { CAM_SET_DUNGEON2,    0, NULL },
-    { CAM_MODE_WALL_CLIMB, 0, NULL },
-    { CAM_SET_DUNGEON0,    0, NULL },
-    { CAM_SET_DUNGEON2,    0, NULL },
-    { CAM_SET_NONE,        0, NULL },
-    { CAM_SET_BOSS_GOHMA,  0, NULL },
+    { CAM_SET_NORMAL0,        0, NULL },
+    { CAM_SET_DUNGEON3,       0, NULL },
+    { CAM_SET_VERTICAL_CLIMB, 0, NULL },
+    { CAM_SET_DUNGEON0,       0, NULL },
+    { CAM_SET_DUNGEON2,       0, NULL },
+    { CAM_SET_NONE,           0, NULL },
+    { CAM_SET_MINI_BOSS,      0, NULL },
 };
 
 SurfaceType mountain_village_sceneCollisionHeader_0058E8SurfaceType[] = {
@@ -2790,12 +2790,27 @@ CollisionHeader mountain_village_sceneCollisionHeader_0058E8 = {
     mountain_village_sceneCollisionHeader_0058E8WaterBoxes
 };
 
+SceneCmd mountain_village_sceneSet_timeskip[] = {
+    SCENE_CMD_SOUND_SETTINGS(1, NATURE_ID_GENERAL_NIGHT, NA_BGM_TERMINA_FIELD),
+    SCENE_CMD_ROOM_LIST(2, mountain_village_sceneRoomList0x00015C),
+    SCENE_CMD_TRANSITION_ACTOR_LIST(3, mountain_village_sceneTransitionActorList_00012C),
+    SCENE_CMD_MISC_SETTINGS(SCENE_CAM_TYPE_DEFAULT, WORLD_MAP_AREA_SPRING_LAKE),
+    SCENE_CMD_COL_HEADER(&mountain_village_sceneCollisionHeader_0058E8),
+    SCENE_CMD_SPAWN_LIST(mountain_village_sceneEntranceList0x00016C),
+    SCENE_CMD_SPECIAL_FILES(NAVI_QUEST_HINTS_OVERWORLD, OBJECT_GAMEPLAY_FIELD_KEEP),
+    SCENE_CMD_PLAYER_ENTRY_LIST(6, mountain_village_sceneStartPositionList0x00009C),
+    SCENE_CMD_SKYBOX_SETTINGS(SKYBOX_TERMINA_SKY, 0, LIGHT_MODE_TIME),
+    SCENE_CMD_EXIT_LIST(mountain_village_sceneExitList_000180),
+    SCENE_CMD_ENV_LIGHT_SETTINGS(24, mountain_village_sceneLightSettings0x00018C),
+    SCENE_CMD_END(),
+};
+
 u64 mountain_village_sceneTex_006A60[] = {
 #include "assets/scenes/overworld/mountain_village/mountain_village_sceneTex_006A60.ci8.inc.c"
 };
 
 u64 mountain_village_sceneTLUT_006E60[] = {
-#include "assets/scenes/overworld/mountain_village/mountain_village_sceneTex_006A60.tlut.rgba16.inc.c"
+#include "assets/scenes/overworld/mountain_village/mountain_village_sceneTex_006E60.rgba16.inc.c"
 };
 
 u64 mountain_village_scene04Tex_000000[] = {

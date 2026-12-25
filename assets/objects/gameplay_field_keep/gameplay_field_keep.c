@@ -263,30 +263,6 @@ u64 gFieldDoor1Tex[TEX_LEN(u64, gFieldDoor1Tex_WIDTH, gFieldDoor1Tex_HEIGHT, 4)]
 #include "assets/objects/gameplay_field_keep/gFieldDoor1Tex.i4.inc.c"
 };
 
-u64 gFieldSilverRockTLUT[] = {
-#include "assets/objects/gameplay_field_keep/gFieldSilverRockTex.tlut.rgba16.inc.c"
-};
-
-u64 gFieldSilverRockTex[TEX_LEN(u64, gFieldSilverRockTex_WIDTH, gFieldSilverRockTex_HEIGHT, 4)] = {
-#include "assets/objects/gameplay_field_keep/gFieldSilverRockTex.ci4.inc.c"
-};
-
-Vtx gSilverRockVtx[] = {
-#include "assets/objects/gameplay_field_keep/gSilverRockVtx.inc.c"
-};
-
-Gfx gSilverRockDL[34] = {
-#include "assets/objects/gameplay_field_keep/gSilverRockDL.inc.c"
-};
-
-Vtx gSilverRockFragmentsVtx[] = {
-#include "assets/objects/gameplay_field_keep/gSilverRockFragmentsVtx.inc.c"
-};
-
-Gfx gSilverRockFragmentsDL[28] = {
-#include "assets/objects/gameplay_field_keep/gSilverRockFragmentsDL.inc.c"
-};
-
 u64 gFieldBushTex[TEX_LEN(u64, gFieldBushTex_WIDTH, gFieldBushTex_HEIGHT, 16)] = {
 #include "assets/objects/gameplay_field_keep/gFieldBushTex.rgba16.inc.c"
 };

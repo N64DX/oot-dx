@@ -27,6 +27,8 @@ void ObjHakaisi_Draw(Actor* thisx, struct PlayState* play);
 
 void ObjHakaisi_80B1444C(ObjHakaisi* this);
 void ObjHakaisi_80B14460(ObjHakaisi* this, struct PlayState* play);
+void ObjHakaisi_80B14510(ObjHakaisi* this);
+void ObjHakaisi_80B14524(ObjHakaisi* this, PlayState* play);
 void ObjHakaisi_80B14558(ObjHakaisi* this);
 void ObjHakaisi_80B1456C(ObjHakaisi* this, struct PlayState* play);
 void ObjHakaisi_80B145F4(ObjHakaisi* this);
@@ -85,6 +87,19 @@ void ObjHakaisi_Init(Actor* thisx, PlayState* play) {
     CollisionHeader* sp7C = NULL;
     MtxF sp3C;
     s32 i;
+
+    switch (OBJHAKAISI_GET_FF(&this->dyna.actor)) {
+        case 0:  this->dyna.actor.textId = 0x8550; break;
+        case 1:  this->dyna.actor.textId = 0x8551; break;
+        case 2:  this->dyna.actor.textId = 0x8552; break;
+        case 3:  this->dyna.actor.textId = 0x8553; break;
+        default: this->dyna.actor.textId = 0x8554; break;
+
+        case 4:
+        case 5:
+            ObjHakaisi_80B151E0(this, play);
+            return;
+    }
 
     Actor_SetScale(&this->dyna.actor, 1.0f);
     this->dyna.actor.attentionRangeType = ATTENTION_RANGE_0;
@@ -150,6 +165,11 @@ void ObjHakaisi_80B1444C(ObjHakaisi* this) {
 void ObjHakaisi_80B14460(ObjHakaisi* this, PlayState* play) {
     s16 sp26 = BINANG_SUB(this->dyna.actor.shape.rot.y, this->dyna.actor.yawTowardsPlayer);
 
+    if (Actor_TalkOfferAccepted(&this->dyna.actor, play))
+        ObjHakaisi_80B14510(this);
+    else if (this->dyna.actor.textId != 0 && ABS_ALT(sp26) < 0x2000)
+        Actor_OfferTalk(&this->dyna.actor, play, 100.0f);
+
     if (this->collider.base.acFlags & AC_HIT) {
         this->collider.base.acFlags &= ~AC_HIT;
         this->dyna.actor.colChkInfo.health--;
@@ -159,6 +179,15 @@ void ObjHakaisi_80B14460(ObjHakaisi* this, PlayState* play) {
     if (this->dyna.actor.colChkInfo.health == 0)
         ObjHakaisi_80B14558(this);
     CollisionCheck_SetAC(play, &play->colChkCtx, &this->collider.base);
+}
+
+void ObjHakaisi_80B14510(ObjHakaisi* this) {
+    this->actionFunc = ObjHakaisi_80B14524;
+}
+
+void ObjHakaisi_80B14524(ObjHakaisi* this, PlayState* play) {
+    if (Actor_TextboxIsClosing(&this->dyna.actor, play))
+        ObjHakaisi_80B1444C(this);
 }
 
 void ObjHakaisi_80B14558(ObjHakaisi* this) {
