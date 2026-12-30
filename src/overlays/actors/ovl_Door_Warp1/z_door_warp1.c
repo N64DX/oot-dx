@@ -545,11 +545,17 @@ void DoorWarp1_ChildWarpOut(DoorWarp1* this, PlayState* play) {
             play->nextEntranceIndex = ENTR_ZORAS_FOUNTAIN_0;
             gSaveContext.nextCutsceneIndex = CS_INDEX_NONE;
         } else if (play->sceneId == SCENE_ANCIENT_HOLLOW) {
-            Flags_SetEventChkInf(EVENTCHKINF_CLEANSED_ANCIENT_HOLLOW);
+            if (!Flags_GetEventChkInf(EVENTCHKINF_CLEANSED_ANCIENT_HOLLOW)) {
+                Play_SaveTimerChallenge(play);
+                Flags_SetEventChkInf(EVENTCHKINF_CLEANSED_ANCIENT_HOLLOW);
+            }
             play->nextEntranceIndex = ENTR_FORBIDDEN_WOODS_5;
             gSaveContext.nextCutsceneIndex = CS_INDEX_NONE;
         } else if (play->sceneId == SCENE_GORON_MINES) {
-            Flags_SetEventChkInf(EVENTCHKINF_CLEANSED_GORON_MINES);
+            if (!Flags_GetEventChkInf(EVENTCHKINF_CLEANSED_GORON_MINES)) {
+                Play_SaveTimerChallenge(play);
+                Flags_SetEventChkInf(EVENTCHKINF_CLEANSED_GORON_MINES);
+            }
             play->nextEntranceIndex = ENTR_GORON_VILLAGE_3;
             gSaveContext.nextCutsceneIndex = CS_INDEX_NONE;
         } else if (play->sceneId == SCENE_WOODFALL_TEMPLE_BOSS) {
