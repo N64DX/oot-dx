@@ -4,7 +4,6 @@
 #include "ultra64.h"
 #include "actor.h"
 
-#define BAD_BAT_GET_NUMBER_TO_SPAWN(thisx)               ((thisx)->params)
 #define BAD_BAT_GET_TYPE(thisx)                         (((thisx)->params >> 0) & 0x1F)
 #define BAD_BAT_GET_PARAMFLAGS(thisx)                   (((thisx)->params >> 5) & 7)
 #define BAD_BAT_GET_SWITCH_FLAG(thisx)                  (((thisx)->params >> 8) & 0xFF)

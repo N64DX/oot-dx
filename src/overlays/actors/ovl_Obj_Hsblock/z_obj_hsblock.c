@@ -56,6 +56,7 @@ static InitChainEntry sInitChain[] = {
 static CollisionHeader* sCollisionHeaders[] = { &gHookshotPostCol, &gHookshotPostCol, &gHookshotTargetCol };
 
 static Color_RGB8 sFireTempleColor = { 165, 125, 55 };
+static Color_RGB8 sStoneTowerTempleColor = { 120, 100, 70 };
 
 static Gfx* sDLists[] = { gHookshotPostDL, gHookshotPostDL, gHookshotTargetDL };
 
@@ -174,6 +175,8 @@ void ObjHsblock_Draw(Actor* thisx, PlayState* play) {
 
     if (play->sceneId == SCENE_FIRE_TEMPLE) {
         color = &sFireTempleColor;
+    } else if (play->sceneId == SCENE_STONE_TOWER_TEMPLE) {
+        color = &sStoneTowerTempleColor;
     } else {
 #if DEBUG_FEATURES
         defaultColor.r = mREG(13);

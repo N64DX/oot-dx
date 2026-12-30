@@ -61,8 +61,9 @@ typedef enum PlayerShield {
     /* 0x03 */ PLAYER_SHIELD_MIRROR,
     /* 0x04 */ PLAYER_SHIELD_HEROS,
     /* 0x05 */ PLAYER_SHIELD_WOODEN,
-    /* 0x06 */ PLAYER_SHIELD_METAL,
-    /* 0x07 */ PLAYER_SHIELD_MAX
+    /* 0x06 */ PLAYER_SHIELD_SACRED,
+    /* 0x07 */ PLAYER_SHIELD_METAL,
+    /* 0x08 */ PLAYER_SHIELD_MAX
 } PlayerShield;
 
 typedef enum PlayerTunic {
@@ -140,8 +141,8 @@ typedef enum PlayerItemAction {
     /* 0x0D */ PLAYER_IA_BOW_FIRE,
     /* 0x0E */ PLAYER_IA_BOW_ICE,
     /* 0x0F */ PLAYER_IA_BOW_LIGHT,
-    /* 0x10 */ PLAYER_IA_BOW_0C,
-    /* 0x11 */ PLAYER_IA_BOW_0D,
+    /* 0x10 */ PLAYER_IA_BOW_SILVER,
+    /* 0x11 */ PLAYER_IA_BOW_BOMB,
     /* 0x12 */ PLAYER_IA_BOW_0E,
     /* 0x13 */ PLAYER_IA_SLINGSHOT,
     /* 0x14 */ PLAYER_IA_HOOKSHOT,
@@ -568,7 +569,10 @@ typedef enum PlayerCsAction {
     /* 0x66 */ PLAYER_CSACTION_102,
     /* 0x67 */ PLAYER_CSACTION_103,
     /* 0x68 */ PLAYER_CSACTION_104,
-    /* 0x69 */ PLAYER_CSACTION_MAX
+    /* 0x69 */ PLAYER_CSACTION_ALINK_KYORO,
+    /* 0x6A */ PLAYER_CSACTION_WAIT2WAITR,
+    /* 0x6B */ PLAYER_CSACTION_ALINK_KEIREI,
+    /* 0x6C */ PLAYER_CSACTION_MAX
 } PlayerCsAction;
 
 typedef enum PlayerCueId {
@@ -650,7 +654,8 @@ typedef enum PlayerCueId {
     /* 0x4B */ PLAYER_CUEID_75,
     /* 0x4C */ PLAYER_CUEID_76,
     /* 0x4D */ PLAYER_CUEID_77,
-    /* 0x4E */ PLAYER_CUEID_MAX
+    /* 0x4E */ PLAYER_CUEID_ALINK_KEIREI,
+    /* 0x4F */ PLAYER_CUEID_MAX
 } PlayerCueId;
 
 typedef enum PlayerLedgeClimbType {
@@ -1036,6 +1041,10 @@ typedef struct Player {
     /* 0x0C10 */ s16 zoraSwimTurnInputSmoothed;
     /* 0x0C12 */ u8 boostActiveTimer;
     /* 0x0C13 */ u8 boostCooldownTimer;
+    /* 0x0C14 */ f32 windSpeed;
+    /* 0x0C18 */ s16 windAngleX;
+    /* 0x0C1A */ s16 windAngleY;
+    /* 0x0C1C */ u16 jinxTimer;
 } Player; // size = 0xC14
 
 // z_player_lib.c
@@ -1061,7 +1070,9 @@ s32 Player_GetStrength(void);
 u8 Player_GetMask(struct PlayState* play);
 Player* Player_UnsetMask(struct PlayState* play);
 s32 Player_HasMirrorShieldEquipped(struct PlayState* play);
+u8 Player_HasSacredShieldEquipped(struct PlayState* play);
 int Player_HasMirrorShieldSetToDraw(struct PlayState* play);
+u8 Player_HasLightArrow(void);
 s32 Player_ActionToMagicSpell(Player* this, s32 itemAction);
 int Player_HoldsHookshot(Player* this);
 int func_8008F128(Player* this);
@@ -1069,6 +1080,7 @@ s32 Player_ActionToMeleeWeapon(s32 itemAction);
 s32 Player_GetMeleeWeaponHeld(Player* this);
 s32 Player_HoldsTwoHandedWeapon(Player* this);
 int Player_HoldsBrokenKnife(Player* this);
+u8 Player_CanUseMasterSwordBeam(Player* this);
 u8 Player_HoldsCane(Player* this);
 s32 Player_ActionToBottle(Player* this, s32 itemAction);
 s32 Player_GetBottleHeld(Player* this);

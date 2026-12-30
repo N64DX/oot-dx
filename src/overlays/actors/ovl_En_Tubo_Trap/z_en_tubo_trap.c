@@ -230,6 +230,15 @@ void EnTuboTrap_HandleImpact(EnTuboTrap* this, PlayState* play) {
     }
 }
 
+static u8 EnTuboTrap_IsMajoraStyle(PlayState* play) {
+    switch (play->sceneId) {
+        case SCENE_STONE_TOWER_TEMPLE:
+        case SCENE_STONE_TOWER_TEMPLE_INV:
+            return true;
+        default: return false;
+    }
+}
+
 void EnTuboTrap_WaitForProximity(EnTuboTrap* this, PlayState* play) {
     Player* player = GET_PLAYER(play);
     f32 targetHeight;
@@ -241,7 +250,7 @@ void EnTuboTrap_WaitForProximity(EnTuboTrap* this, PlayState* play) {
         PRINTF("\n\n");
     }
 
-    if (this->actor.xzDistToPlayer < 200.0f && this->actor.world.pos.y <= player->actor.world.pos.y) {
+    if (this->actor.xzDistToPlayer < 200.0f && this->actor.world.pos.y <= player->actor.world.pos.y && (!EnTuboTrap_IsMajoraStyle || this->actor.home.rot.z == 0 || this->actor.yDistToPlayer <= this->actor.home.rot.z * 10.0f)) {
         Actor_ChangeCategory(play, &play->actorCtx, &this->actor, ACTORCAT_ENEMY);
         this->actor.flags |= ACTOR_FLAG_ATTENTION_ENABLED;
         targetHeight = 40.0f + -10.0f * gSaveContext.save.linkAge;

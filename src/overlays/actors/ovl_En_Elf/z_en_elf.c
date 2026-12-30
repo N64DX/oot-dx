@@ -376,6 +376,7 @@ void EnElf_Init(Actor* thisx, PlayState* play) {
             break;
         case FAIRY_REVIVE_BOTTLE:
             colorConfig = -1;
+            player->jinxTimer = 0;
             EnElf_SetupAction(this, func_80A03610);
             this->unk_2B8 = Math_Vec3f_DistXZ(&thisx->world.pos, &player->actor.world.pos);
             this->unk_2AC = player->actor.shape.rot.y;
@@ -657,6 +658,7 @@ void func_80A0329C(EnElf* this, PlayState* play) {
                 if (this->fairyFlags & FAIRY_FLAG_BIG) {
                     Magic_Fill(play);
                 }
+                player->jinxTimer = 0;
                 this->unk_2B8 = 50.0f;
                 this->unk_2AC = refActor->actor.shape.rot.y;
                 this->unk_2B0 = -0x1000;

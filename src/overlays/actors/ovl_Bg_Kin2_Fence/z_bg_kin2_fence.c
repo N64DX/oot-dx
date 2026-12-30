@@ -15,6 +15,7 @@
 #include "play_state.h"
 #include "effect.h"
 #include "array_count.h"
+#include "regs.h"
 
 #include "assets/objects/object_kin2_obj/object_kin2_obj.h"
 
@@ -158,13 +159,6 @@ void BgKin2Fence_Init(Actor* thisx, PlayState* play) {
     Matrix_SetTranslateRotateYXZ(this->dyna.actor.world.pos.x, this->dyna.actor.world.pos.y, this->dyna.actor.world.pos.z, &this->dyna.actor.shape.rot);
     Matrix_Scale(this->dyna.actor.scale.x, this->dyna.actor.scale.y, this->dyna.actor.scale.z, MTXMODE_APPLY);
 
-    this->spiderHouseMaskOrder[0] = 1;
-    this->spiderHouseMaskOrder[1] = 3;
-    this->spiderHouseMaskOrder[2] = 0;
-    this->spiderHouseMaskOrder[3] = 2;
-    this->spiderHouseMaskOrder[4] = 3;
-    this->spiderHouseMaskOrder[5] = 1;
-
     for (i=0; i<4; i++)
         Collider_UpdateSpheres(i, &this->collider);
 
@@ -193,7 +187,7 @@ void BgKin2Fence_HandleMaskCode(BgKin2Fence* this, PlayState* play) {
     if (this->collider.base.acFlags & AC_HIT) {
         hitMask = BgKin2Fence_CheckHitMask(this);
         if (hitMask >= 0) {
-            nextMask = this->spiderHouseMaskOrder[this->masksHit];
+            nextMask = (s8)R_ROYAL_VAULT_CODE(this->masksHit);
             if (hitMask == nextMask) {
                 Audio_PlaySfxGeneral(NA_SE_SY_TRE_BOX_APPEAR, &gSfxDefaultPos, 4, &gSfxDefaultFreqAndVolScale, &gSfxDefaultFreqAndVolScale, &gSfxDefaultReverb);
                 this->masksHit += 1;

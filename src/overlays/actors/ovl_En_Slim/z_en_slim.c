@@ -143,7 +143,7 @@ void EnSlim_Init(Actor* thisx, PlayState* play) {
     EnSlim* this = (EnSlim*)thisx;
 
     Actor_ProcessInitChain(thisx, sInitChain);
-    thisx->attentionRangeType = 3;
+    thisx->attentionRangeType = ATTENTION_RANGE_3;
     ActorShape_Init(&thisx->shape, -200.0f, ActorShadow_DrawCircle, 35.0f);
     this->flipState = TEKSLIM_INITIAL;
     thisx->colChkInfo.damageTable = sDamageTable;

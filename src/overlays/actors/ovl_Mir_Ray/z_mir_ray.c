@@ -501,9 +501,12 @@ void MirRay_Draw(Actor* thisx, PlayState* play) {
 
             Gfx_SetupDL_25Xlu(play->state.gfxCtx);
             Matrix_Scale(1.0f, 1.0f, this->reflectIntensity * 5.0f, MTXMODE_APPLY);
+            if (LINK_IS_CHILD && !CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED))
+                Matrix_Scale(0.65f, 0.65f, this->reflectIntensity * 5.0f, MTXMODE_APPLY);
             MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_mir_ray.c", 972);
             gDPSetPrimColor(POLY_XLU_DISP++, 0, 0, 255, 255, 150, (s32)(this->reflectIntensity * 100.0f) & 0xFF);
-            gSPDisplayList(POLY_XLU_DISP++, LINK_IS_CHILD ? gMajoraShieldBeamGlowDL : gShieldBeamGlowDL);
+            gSPDisplayList(POLY_XLU_DISP++, LINK_IS_CHILD && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED) ? gMajoraShieldBeamGlowDL : gShieldBeamGlowDL);
+
             MirRay_SetupReflectionPolys(this, play, reflection);
             MirRay_RemoveSimilarReflections(reflection);
             MirRay_ReflectedBeam(this, play, reflection);
@@ -523,10 +526,12 @@ void MirRay_Draw(Actor* thisx, PlayState* play) {
                     Matrix_Translate(reflection[i].pos.x, reflection[i].pos.y, reflection[i].pos.z, MTXMODE_NEW);
                     Matrix_Scale(0.01f, 0.01f, 0.01f, MTXMODE_APPLY);
                     Matrix_Mult(&reflection[i].mtx, MTXMODE_APPLY);
+                    if (LINK_IS_CHILD && !CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED))
+                        Matrix_Scale(0.65f, 0.65f, this->reflectIntensity * 5.0f, MTXMODE_APPLY);
                     MATRIX_FINALIZE_AND_LOAD(POLY_XLU_DISP++, play->state.gfxCtx, "../z_mir_ray.c", 1006);
                     gDPSetRenderMode(POLY_XLU_DISP++, G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_DECAL2);
                     gDPSetPrimColor(POLY_XLU_DISP++, 0, 0, 255, 255, 150, reflection[0].opacity);
-                    gSPDisplayList(POLY_XLU_DISP++, LINK_IS_CHILD ? gMajoraShieldBeamImageDL : gShieldBeamImageDL);
+                    gSPDisplayList(POLY_XLU_DISP++, LINK_IS_CHILD && CHECK_UPGRADE_ITEM(UPGRADE_SHIELD_SACRED) ? gMajoraShieldBeamImageDL : gShieldBeamImageDL);
                 }
             }
 

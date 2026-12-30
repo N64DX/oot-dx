@@ -360,6 +360,7 @@ void EnBb_Init(Actor* thisx, PlayState* play) {
         Actor_SetScale(thisx, 0.01f);
         switch (thisx->params) {
             case ENBB_BLUE:
+            case ENBB_BLUE_JINX:
                 thisx->naviEnemyId = NAVI_ENEMY_BLUE_BUBBLE;
                 thisx->colChkInfo.damageTable = &sDamageTableBlueGreen;
                 this->flamePrimBlue = this->flameEnvColor.b = 255;
@@ -667,6 +668,8 @@ void EnBb_Blue(EnBb* this, PlayState* play) {
                 afterHitAngle = -0x4000;
             }
         }
+        if (this->actor.params == ENBB_BLUE_JINX)
+            GET_PLAYER(play)->jinxTimer = 1200;
         this->actor.world.rot.y = this->actor.yawTowardsPlayer + afterHitAngle;
         this->collider.base.acFlags &= ~AC_HIT;
         this->collider.base.atFlags &= ~AT_HIT;
@@ -745,6 +748,7 @@ void EnBb_Down(EnBb* this, PlayState* play) {
         Actor_PlaySfx(&this->actor, NA_SE_EN_BUBLE_UP);
         switch (this->actor.params) {
             case ENBB_BLUE:
+            case ENBB_BLUE_JINX:
                 this->actor.velocity.y = 0.0f;
                 this->actor.gravity = 0.0f;
                 EnBb_SetupBlue(this);
@@ -1254,11 +1258,13 @@ void EnBb_Update(Actor* thisx, PlayState* play2) {
             Actor_MoveXZGravity(&this->actor);
         }
         if (this->moveMode == BBMOVE_NORMAL) {
-            if ((this->actor.world.pos.y - 20.0f) <= this->actor.floorHeight) {
-                sp34 = 20.0f;
+            if (this->actor.params == ENBB_BLUE_JINX)
+                Actor_UpdateBgCheckInfo(play, &this->actor, 30.0f, 25.0f, 40.0f, UPDBGCHECKINFO_FLAG_0 | UPDBGCHECKINFO_FLAG_1 | UPDBGCHECKINFO_FLAG_2);
+            else {
+                if (this->actor.world.pos.y - 20.0f <= this->actor.floorHeight)
+                    sp34 = 20.0f;
+                Actor_UpdateBgCheckInfo(play, &this->actor, sp34, 25.0f, 20.0f, UPDBGCHECKINFO_FLAG_0 | UPDBGCHECKINFO_FLAG_2);
             }
-            Actor_UpdateBgCheckInfo(play, &this->actor, sp34, 25.0f, 20.0f,
-                                    UPDBGCHECKINFO_FLAG_0 | UPDBGCHECKINFO_FLAG_2);
         }
         this->actor.focus.pos = this->actor.world.pos;
         this->collider.elements[0].dim.worldSphere.center.x = this->actor.world.pos.x;

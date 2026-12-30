@@ -21,7 +21,8 @@ typedef enum CollectibleDropTable {
     /* 11 */ COLLECTIBLE_DROP_TABLE_11,
     /* 12 */ COLLECTIBLE_DROP_TABLE_12,
     /* 13 */ COLLECTIBLE_DROP_TABLE_13,
-    /* 14 */ COLLECTIBLE_DROP_TABLE_14
+    /* 14 */ COLLECTIBLE_DROP_TABLE_14,
+    /* 15 */ COLLECTIBLE_DROP_TABLE_15
 } CollectibleDropTable;
 
 typedef enum Item00Type {

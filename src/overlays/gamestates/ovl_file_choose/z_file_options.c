@@ -125,7 +125,7 @@ char* FileSelectOptions_GetShieldDurability(FileSelectState* this, u8 index, u8 
         case 3:
             return "100%";
         default:
-            return "Off";
+            return (this->questMode[this->buttonIndex] == CHILD_QUEST || this->questMode[this->buttonIndex] == CHILD_MASTER_QUEST ||  this->questMode[this->buttonIndex] == CHILD_URA_QUEST || this->questMode[this->buttonIndex] == DUNGEON_CHILD_RUSH) ? "10%" : "Off";
     }
 }
 
@@ -178,7 +178,7 @@ static FileSelectOptionsEntry sFileOptionsEntries[] = {
     { SHOW_OPTION_ALL_BUILDS | SHOW_OPTION_ALL_QUESTS, 0, 4,  NO_OPTION_FLAG, "No Letterboxing",        FileSelectOptions_ToggleOption,  FileSelectOptions_GetOption           },
     { SHOW_OPTION_ALL_BUILDS | SHOW_OPTION_ALL_QUESTS, 0, 5,  NO_OPTION_FLAG, "Resume Last Area",       FileSelectOptions_ToggleOption,  FileSelectOptions_GetOption           },
     { SHOW_OPTION_NO_IQUE    | SHOW_OPTION_ALL_QUESTS, 0, 6,  NO_OPTION_FLAG, "Disable Token Freeze",   FileSelectOptions_ToggleOption,  FileSelectOptions_GetOption           },
-    { SHOW_OPTION_ALL_BUILDS | SHOW_OPTION_ALL_QUESTS, 0, 7,  NO_OPTION_FLAG, "Fire Temple",            FileSelectOptions_ToggleOption,  FileSelectOptions_GetOption           },
+    { SHOW_OPTION_ALL_BUILDS | SHOW_OPTION_ALL_QUESTS, 0, 7,  NO_OPTION_FLAG, "Censor Fire Temple",     FileSelectOptions_ToggleOption,  FileSelectOptions_GetOption           },
     { SHOW_OPTION_ALL_BUILDS | SHOW_OPTION_ALL_QUESTS, 0, 8,  NO_OPTION_FLAG, "Skip Intros",            FileSelectOptions_ToggleOption,  FileSelectOptions_GetOption           },
     { SHOW_OPTION_ALL_BUILDS | SHOW_OPTION_ALL_QUESTS, 0, 9,  NO_OPTION_FLAG, "No Owl",                 FileSelectOptions_ToggleOption,  FileSelectOptions_GetOption           },
     { SHOW_OPTION_ALL_BUILDS | SHOW_OPTION_ALL_QUESTS, 0, 10, NO_OPTION_FLAG, "Instant Put Away",       FileSelectOptions_ToggleOption,  FileSelectOptions_GetOption           },

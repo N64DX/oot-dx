@@ -37,12 +37,12 @@ ActorEntry swamp_spider_house_room_2ActorEntry_000068[] = {
     { ACTOR_OBJ_BEAN,    { -270, 180, -1617 }, { 0,   0,      0    }, 0x0020 },
     { ACTOR_OBJ_SWITCH,  {  329, 180, -1289 }, { 0,   0,      0    }, 0x0D00 }, // Switch: 0D
     { ACTOR_BG_LADDER,   { -180, 0,   -1410 }, { 0,   0x4000, 3    }, 0x0D00 }, // Checks switch: 0D
-    { ACTOR_OBJ_TSUBO,   { -30,  20,  -1650 }, { 0,   0,      0    }, 0x0003 },
-    { ACTOR_OBJ_TSUBO,   {  30,  20,  -1650 }, { 0,   0,      0    }, 0x0003 },
-    { ACTOR_OBJ_TSUBO,   {  330, 180, -1651 }, { 0,   0,      0    }, 0x0000 },
-    { ACTOR_OBJ_TSUBO,   {  330, 180, -1470 }, { 0,   0,      0    }, 0x0000 },
-    { ACTOR_OBJ_TSUBO,   {  330, 180, -1531 }, { 0,   0,      0    }, 0x0000 },
-    { ACTOR_OBJ_TSUBO,   {  330, 180, -1590 }, { 0,   0,      0    }, 0x0000 },
+    { ACTOR_OBJ_TSUBO,   { -30,  20,  -1650 }, { 0,   0,      0    }, 0x5003 }, // Collect: 28, Recovery Heart
+    { ACTOR_OBJ_TSUBO,   {  30,  20,  -1650 }, { 0,   0,      0    }, 0x5203 }, // Collect: 29, Recovery Heart
+    { ACTOR_OBJ_TSUBO,   {  330, 180, -1651 }, { 0,   0,      0    }, 0x5400 }, // Collect: 2A, Green Rupee
+    { ACTOR_OBJ_TSUBO,   {  330, 180, -1470 }, { 0,   0,      0    }, 0x5600 }, // Collect: 2B, Green Rupee
+    { ACTOR_OBJ_TSUBO,   {  330, 180, -1531 }, { 0,   0,      0    }, 0x5800 }, // Collect: 2C, Green Rupee
+    { ACTOR_OBJ_TSUBO,   {  330, 180, -1590 }, { 0,   0,      0    }, 0x5A00 }, // Collect: 2D, Green Rupee
     { ACTOR_OBJ_KIBAKO2, { -335, 180, -1300 }, { 0xB, 0x4000, 0x31 }, 0xFFFF },
     { ACTOR_OBJ_KIBAKO2, { -335, 180, -1360 }, { 0xB, 0x4000, 0x32 }, 0xFFFF },
     { ACTOR_EN_MINIBLIN, {  0,   0,   -1400 }, { 0,   0x1000, 0    }, 0x0000 },

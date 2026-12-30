@@ -50,6 +50,10 @@ only used for signum of z rotation
 when set, gets cleared next EnBox_Update call and clip to the floor
 */
 #define ENBOX_MOVE_STICK_TO_GROUND (1 << 4)
+/*
+when set, the chest is spawned upside-down
+*/
+#define ENBOX_MOVE_UPSIDE_DOWN (1 << 7)
 
 typedef enum EnBoxOcarinaState {
     ENBOX_OCARINA_STATE_IDLE,     // player not close enough or not yet ready
@@ -102,6 +106,9 @@ void EnBox_ClipToGround(EnBox* this, PlayState* play) {
     s32 bgId;
     Vec3f checkPos;
 
+    if (this->movementFlags & ENBOX_MOVE_UPSIDE_DOWN)
+        return;
+
     checkPos = this->dyna.actor.world.pos;
     checkPos.y += 1.0f;
     newY = BgCheck_EntityRaycastDown4(&play->colCtx, &poly, &bgId, &this->dyna.actor, &checkPos);
@@ -133,14 +140,20 @@ void EnBox_Init(Actor* thisx, PlayState* play2) {
     DynaPolyActor_Init(&this->dyna, 0);
     CollisionHeader_GetVirtual(EnBox_CanHookshot(play2) ? &gTreasureChestCol : &gTreasureChestNoHookshotCol, &colHeader);
     this->dyna.bgId = DynaPoly_SetBgActor(play, &play->colCtx.dyna, &this->dyna.actor, colHeader);
-    DynaPoly_DisableCeilingCollision(play, &play->colCtx.dyna, this->dyna.bgId);
-
     this->movementFlags = 0;
+    if ((u16)this->dyna.actor.home.rot.x >= 0x8000) {
+        this->movementFlags |= ENBOX_MOVE_UPSIDE_DOWN;
+        DynaPoly_DisableFloorCollision(play, &play->colCtx.dyna, this->dyna.bgId);
+    } else DynaPoly_DisableCeilingCollision(play, &play->colCtx.dyna, this->dyna.bgId);
+    this->dyna.actor.home.rot.x &= 0x7FFF;
+    if (this->dyna.actor.home.rot.x > 0 && this->dyna.actor.home.rot.x < GI_MAX)
+        this->giItem = this->dyna.actor.home.rot.x & 0xFF;
+    else this->giItem = 0;
+
     this->type = ENBOX_GET_TYPE(thisx);
     this->iceSmokeTimer = 0;
     this->ocarinaState = ENBOX_OCARINA_STATE_IDLE;
     this->dyna.actor.gravity = -5.5f;
-    this->giItem = this->dyna.actor.world.rot.x & 0xFF;
     this->switchFlag = this->dyna.actor.world.rot.z;
     this->dyna.actor.minVelocityY = -50.0f;
 
@@ -168,7 +181,7 @@ void EnBox_Init(Actor* thisx, PlayState* play2) {
         EnBox_SetupAction(this, EnBox_AppearOnRoomClear);
         DynaPoly_DisableCollision(play, &play->colCtx.dyna, this->dyna.bgId);
         this->movementFlags |= ENBOX_MOVE_IMMOBILE;
-        this->dyna.actor.world.pos.y = this->dyna.actor.home.pos.y - 50.0f;
+        this->dyna.actor.world.pos.y = this->dyna.actor.home.pos.y + ((this->movementFlags & ENBOX_MOVE_UPSIDE_DOWN) ? 50.0f : -50.0f);
         this->alpha = 0;
         this->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
     } else if (this->type == ENBOX_TYPE_LULLABY_BIG || this->type == ENBOX_TYPE_SUNS_BIG) {
@@ -176,14 +189,14 @@ void EnBox_Init(Actor* thisx, PlayState* play2) {
         this->dyna.actor.flags |= ACTOR_FLAG_UPDATE_DURING_OCARINA;
         DynaPoly_DisableCollision(play, &play->colCtx.dyna, this->dyna.bgId);
         this->movementFlags |= ENBOX_MOVE_IMMOBILE;
-        this->dyna.actor.world.pos.y = this->dyna.actor.home.pos.y - 50.0f;
+        this->dyna.actor.world.pos.y = this->dyna.actor.home.pos.y + ((this->movementFlags & ENBOX_MOVE_UPSIDE_DOWN) ? 50.0f : -50.0f);
         this->alpha = 0;
         this->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
-    } else if ((this->type == ENBOX_TYPE_SWITCH_FLAG_BIG || this->type == ENBOX_TYPE_SWITCH_FLAG_DECORATED_BIG) && !Flags_GetSwitch(play, this->switchFlag)) {
+    } else if ((this->type == ENBOX_TYPE_SWITCH_FLAG_BIG || this->type == ENBOX_TYPE_SWITCH_FLAG_SMALL) && !Flags_GetSwitch(play, this->switchFlag)) {
         EnBox_SetupAction(this, EnBox_AppearOnSwitchFlag);
         DynaPoly_DisableCollision(play, &play->colCtx.dyna, this->dyna.bgId);
         this->movementFlags |= ENBOX_MOVE_IMMOBILE;
-        this->dyna.actor.world.pos.y = this->dyna.actor.home.pos.y - 50.0f;
+        this->dyna.actor.world.pos.y = this->dyna.actor.home.pos.y + ((this->movementFlags & ENBOX_MOVE_UPSIDE_DOWN) ? 50.0f : -50.0f);
         this->alpha = 0;
         this->dyna.actor.flags |= ACTOR_FLAG_UPDATE_CULLING_DISABLED;
     } else {
@@ -195,8 +208,10 @@ void EnBox_Init(Actor* thisx, PlayState* play2) {
         this->movementFlags |= ENBOX_MOVE_STICK_TO_GROUND;
     }
 
+    this->dyna.actor.world.rot.x = (this->movementFlags & ENBOX_MOVE_UPSIDE_DOWN) ? 0x7FFF : 0;
     this->dyna.actor.world.rot.y += 0x8000;
-    this->dyna.actor.home.rot.x = this->dyna.actor.world.rot.x = this->dyna.actor.shape.rot.x = 0;
+    this->dyna.actor.home.rot.x = this->dyna.actor.world.rot.x;
+    this->dyna.actor.shape.rot.x = this->dyna.actor.world.rot.x;
     this->dyna.actor.home.rot.z = this->dyna.actor.world.rot.z = this->dyna.actor.shape.rot.z = 0;
 
     //! @bug Flex skeleton is used as normal skeleton
@@ -209,6 +224,7 @@ void EnBox_Init(Actor* thisx, PlayState* play2) {
         case ENBOX_TYPE_6:
         case ENBOX_TYPE_ROOM_CLEAR_SMALL:
         case ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL:
+        case ENBOX_TYPE_SWITCH_FLAG_SMALL:
             Actor_SetScale(&this->dyna.actor, 0.005f);
             Actor_SetFocus(&this->dyna.actor, 20.0f);
             break;
@@ -387,9 +403,16 @@ void EnBox_AppearOnRoomClear(EnBox* this, PlayState* play) {
  */
 void EnBox_AppearInit(EnBox* this, PlayState* play) {
     if (func_8005B198() == this->dyna.actor.category || this->appearTimer != 0) {
+        f32 sparkleY = this->dyna.actor.home.pos.y;
+
         EnBox_SetupAction(this, EnBox_AppearAnimation);
         this->appearTimer = 0;
-        Actor_Spawn(&play->actorCtx, play, ACTOR_DEMO_KANKYO, this->dyna.actor.home.pos.x, this->dyna.actor.home.pos.y,
+
+        if (this->movementFlags & ENBOX_MOVE_UPSIDE_DOWN) {
+            this->dyna.actor.world.rot.x = this->dyna.actor.home.rot.x = this->dyna.actor.shape.rot.x = 0x7FFF;
+            sparkleY -= (this->type == ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL || this->type == ENBOX_TYPE_SWITCH_FLAG_SMALL || this->type == ENBOX_TYPE_SMALL || this->type == ENBOX_TYPE_6 || this->type == ENBOX_TYPE_ROOM_CLEAR_SMALL) ? 20.0f : 40.0f;
+        }
+        Actor_Spawn(&play->actorCtx, play, ACTOR_DEMO_KANKYO, this->dyna.actor.home.pos.x, sparkleY,
                     this->dyna.actor.home.pos.z, 0, 0, 0, DEMOKANKYO_SPARKLES);
         SFX_PLAY_AT_POS(&this->dyna.actor.projectedPos, NA_SE_EV_TRE_BOX_APPEAR);
     }
@@ -402,7 +425,7 @@ void EnBox_AppearAnimation(EnBox* this, PlayState* play) {
         this->appearTimer++;
     } else if (this->appearTimer < 40) {
         this->appearTimer++;
-        this->dyna.actor.world.pos.y += 1.25f;
+        this->dyna.actor.world.pos.y += (this->movementFlags & ENBOX_MOVE_UPSIDE_DOWN) ? -1.25f : 1.25f;
     } else if (this->appearTimer < 60) {
         this->alpha += 12;
         this->appearTimer++;
@@ -437,6 +460,7 @@ void EnBox_WaitOpen(EnBox* this, PlayState* play) {
                 case ENBOX_TYPE_6:
                 case ENBOX_TYPE_ROOM_CLEAR_SMALL:
                 case ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL:
+                case ENBOX_TYPE_SWITCH_FLAG_SMALL:
                     break;
                 default:
                     Actor_SpawnAsChild(&play->actorCtx, &this->dyna.actor, play, ACTOR_DEMO_TRE_LGT,
@@ -527,7 +551,7 @@ void EnBox_SpawnIceSmoke(EnBox* this, PlayState* play) {
         f0 = 2.0f * Rand_ZeroOne() - 1.0f;
         pos = this->dyna.actor.world.pos;
         if (this->type == ENBOX_TYPE_SMALL || this->type == ENBOX_TYPE_6 || this->type == ENBOX_TYPE_ROOM_CLEAR_SMALL ||
-            this->type == ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL) {
+            this->type == ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL || this->type == ENBOX_TYPE_SWITCH_FLAG_SMALL) {
             pos.x += f0 * 10.0f * Math_SinS(this->dyna.actor.world.rot.y + 0x4000);
             pos.z += f0 * 10.0f * Math_CosS(this->dyna.actor.world.rot.y + 0x4000);
             f0 = 2.0f * Rand_ZeroOne() - 1.0f;
@@ -556,6 +580,9 @@ void EnBox_Update(Actor* thisx, PlayState* play) {
 
     this->actionFunc(this, play);
 
+    if (this->movementFlags & ENBOX_MOVE_UPSIDE_DOWN)
+        this->movementFlags |= ENBOX_MOVE_IMMOBILE;
+
     if (!(this->movementFlags & ENBOX_MOVE_IMMOBILE)) {
         Actor_MoveXZGravity(&this->dyna.actor);
         Actor_UpdateBgCheckInfo(play, &this->dyna.actor, 0.0f, 0.0f, 0.0f,
@@ -567,6 +594,7 @@ void EnBox_Update(Actor* thisx, PlayState* play) {
         case ENBOX_TYPE_6:
         case ENBOX_TYPE_ROOM_CLEAR_SMALL:
         case ENBOX_TYPE_SWITCH_FLAG_FALL_SMALL:
+        case ENBOX_TYPE_SWITCH_FLAG_SMALL:
             Actor_SetFocus(&this->dyna.actor, 20.0f);
             break;
         default:
@@ -599,6 +627,7 @@ u8 EnBox_IsItem(s16 item) {
         case GI_SHIELD_MIRROR:
         case GI_SHIELD_HEROS:
         case GI_SHIELD_WOODEN:
+        case GI_SHIELD_SACRED:
         case GI_SHIELD_METAL:
         case GI_BOOTS_IRON:
         case GI_BOOTS_HOVER:
@@ -607,6 +636,7 @@ u8 EnBox_IsItem(s16 item) {
         case GI_ARROW_FIRE:
         case GI_ARROW_ICE:
         case GI_ARROW_LIGHT:
+        case GI_ARROW_SILVER:
         case GI_BULLET_BAG_30:
         case GI_BULLET_BAG_40:
         case GI_BULLET_BAG_50:
@@ -656,7 +686,7 @@ void EnBox_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot,
 
     if (limbIndex == 1) {
         MATRIX_FINALIZE_AND_LOAD((*gfx)++, play->state.gfxCtx, "../z_en_box.c", 1492);
-        if (this->type != ENBOX_TYPE_DECORATED_BIG && this->type != ENBOX_TYPE_SWITCH_FLAG_DECORATED_BIG) {
+        if (this->type != ENBOX_TYPE_DECORATED_BIG) {
             if (is_key && REFLECT_CHEST_CONTENTS) {
                 gSPDisplayList((*gfx)++, gTreasureChestKeyChestFrontDL);
             } else if (is_dungeon_item && REFLECT_CHEST_CONTENTS) {
@@ -671,7 +701,7 @@ void EnBox_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot,
         }
     } else if (limbIndex == 3) {
         MATRIX_FINALIZE_AND_LOAD((*gfx)++, play->state.gfxCtx, "../z_en_box.c", 1502);
-        if (this->type != ENBOX_TYPE_DECORATED_BIG && this->type != ENBOX_TYPE_SWITCH_FLAG_DECORATED_BIG) {
+        if (this->type != ENBOX_TYPE_DECORATED_BIG) {
             if (is_key && REFLECT_CHEST_CONTENTS) {
                 gSPDisplayList((*gfx)++, gTreasureChestKeyChestSideAndLidDL);
             } else if (is_dungeon_item && REFLECT_CHEST_CONTENTS) {

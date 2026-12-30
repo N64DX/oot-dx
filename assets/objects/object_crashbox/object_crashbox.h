@@ -5,11 +5,10 @@
 #include "ultra64.h"
 
 extern Gfx gCrashboxDL[];
-extern CollisionHeader gCrashboxCol;
-
 extern Gfx gDLiftDL[];
 extern Gfx gDLiftBigDL[];
+
+extern CollisionHeader gCrashboxCol;
 extern CollisionHeader gDLiftCol;
 
 #endif
-

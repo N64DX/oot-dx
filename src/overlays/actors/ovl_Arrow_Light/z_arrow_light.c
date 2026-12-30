@@ -16,6 +16,8 @@
 #include "translation.h"
 #include "z_lib.h"
 #include "play_state.h"
+#include "item.h"
+#include "save.h"
 
 #define FLAGS (ACTOR_FLAG_UPDATE_CULLING_DISABLED | ACTOR_FLAG_UPDATE_DURING_OCARINA)
 
@@ -227,6 +229,8 @@ void ArrowLight_Draw(Actor* thisx, PlayState* play) {
     u32 stateFrames = play->state.frames;
     EnArrow* arrow = (EnArrow*)this->actor.parent;
     Actor* transform;
+    u8 primR, primG, primB, envR, envG, envB, flashR, flashG, flashB;
+    s16 shimmer = 0;
 
     if ((arrow == NULL) || (arrow->actor.update == NULL)) {
         return;
@@ -234,6 +238,15 @@ void ArrowLight_Draw(Actor* thisx, PlayState* play) {
 
     if (this->timer >= 255) {
         return;
+    }
+
+    if (this->actor.params == ARROW_SILVER) {
+        shimmer = (s32)(Math_SinS((s16)(stateFrames * 0x800)) * 12.0f);
+        primR   = 250;           primG  = 252;           primB  = 255;
+        envR    = 150 + shimmer; envG   = 154 + shimmer; envB   = 162 + shimmer;
+        flashR  = 40;            flashG = 42;            flashB = 46;
+    } else {
+        primR = 255; primG = 255; primB = 170; envR  = 255; envG  = 255; envB  = 0;   flashR = 30; flashG = 40; flashB = 0;
     }
 
     transform = (arrow->hitFlags & 2) ? &this->actor : &arrow->actor;
@@ -249,8 +262,7 @@ void ArrowLight_Draw(Actor* thisx, PlayState* play) {
     // Draw yellow effect over the screen when arrow hits
     if (this->unk_164 > 0) {
         POLY_XLU_DISP = Gfx_SetupDL_57(POLY_XLU_DISP);
-        gDPSetPrimColor(POLY_XLU_DISP++, 0, 0, (s32)(30.0f * this->unk_164) & 0xFF, (s32)(40.0f * this->unk_164) & 0xFF,
-                        0, (s32)(150.0f * this->unk_164) & 0xFF);
+        gDPSetPrimColor(POLY_XLU_DISP++, 0, 0, (s32)(flashR * this->unk_164) & 0xFF, (s32)(flashG * this->unk_164) & 0xFF, (s32)(flashB * this->unk_164) & 0xFF, (s32)(150.0f * this->unk_164) & 0xFF);
         gDPSetAlphaDither(POLY_XLU_DISP++, G_AD_DISABLE);
         gDPSetColorDither(POLY_XLU_DISP++, G_CD_DISABLE);
         gDPFillRectangle(POLY_XLU_DISP++, 0, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
@@ -258,8 +270,8 @@ void ArrowLight_Draw(Actor* thisx, PlayState* play) {
 
     // Draw light on the arrow
     Gfx_SetupDL_25Xlu(play->state.gfxCtx);
-    gDPSetPrimColor(POLY_XLU_DISP++, 0x80, 0x80, 255, 255, 170, this->alpha);
-    gDPSetEnvColor(POLY_XLU_DISP++, 255, 255, 0, 128);
+    gDPSetPrimColor(POLY_XLU_DISP++, 0x80, 0x80, primR, primG, primB, this->alpha);
+    gDPSetEnvColor(POLY_XLU_DISP++, envR, envG, envB, 128);
     Matrix_RotateZYX(0x4000, 0x0, 0x0, MTXMODE_APPLY);
     if (this->timer != 0) {
         Matrix_Translate(0.0f, 0.0f, 0.0f, MTXMODE_APPLY);

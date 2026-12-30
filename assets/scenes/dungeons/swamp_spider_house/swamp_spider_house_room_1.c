@@ -42,24 +42,24 @@ ActorEntry swamp_spider_house_room_1ActorEntry_000068[] = {
     { ACTOR_EN_SW,          {  270,  0,   -700  }, { 0xC000, 0x1000, 0 }, 0x0001 },
     { ACTOR_EN_SW,          { -300,  0,   -1140 }, { 0xC000, 0x7000, 0 }, 0x0001 },
     { ACTOR_EN_DEKUNUTS,    { -268,  300, -690  }, { 0,      0xC000, 0 }, 0x007F },
-    { ACTOR_EN_ITEM00,      {  0,    294, -900  }, { 0,      0,      0 }, 0x0806 },
+    { ACTOR_EN_ITEM00,      {  0,    294, -900  }, { 0,      0,      0 }, 0x0806 }, // Collect: 08, Piece of Heart
     { ACTOR_EN_DEKUNUTS,    {  270,  300, -690  }, { 0,      0x4000, 0 }, 0x007F },
-    { ACTOR_OBJ_TSUBO,      { -330,  300, -210  }, { 0,      0,      0 }, 0x0008 }, // Collect: 04
-    { ACTOR_OBJ_TSUBO,      { -270,  300, -210  }, { 0,      0,      0 }, 0x0008 }, // Collect: 01
-    { ACTOR_OBJ_TSUBO,      { -90,   0,   -270  }, { 0,      0,      0 }, 0x0003 }, // Collect: 01
-    { ACTOR_OBJ_TSUBO,      {  89,   0,   -269  }, { 0,      0,      0 }, 0x0003 }, // Collect: 01
-    { ACTOR_OBJ_TSUBO,      {  90,   0,   -209  }, { 0,      0,      0 }, 0x0003 }, // Collect: 01
-    { ACTOR_OBJ_TSUBO,      {  270,  300, -210  }, { 0,      0,      0 }, 0x0008 }, // Collect: 04
-    { ACTOR_OBJ_TSUBO,      {  330,  300, -210  }, { 0,      0,      0 }, 0x0008 }, // Collect: 04
-    { ACTOR_OBJ_TSUBO,      { -90,   0,   -211  }, { 0,      0,      0 }, 0x0003 }, // Collect: 01
+    { ACTOR_OBJ_TSUBO,      { -330,  300, -210  }, { 0,      0,      0 }, 0x4003 }, // Collect: 20, Recovery Heart (5)
+    { ACTOR_OBJ_TSUBO,      { -270,  300, -210  }, { 0,      0,      0 }, 0x4203 }, // Collect: 21, Recovery Heart (5)
+    { ACTOR_OBJ_TSUBO,      {  270,  300, -210  }, { 0,      0,      0 }, 0x4403 }, // Collect: 22, Recovery Heart (5)
+    { ACTOR_OBJ_TSUBO,      {  330,  300, -210  }, { 0,      0,      0 }, 0x4603 }, // Collect: 23, Recovery Heart (5)
+    { ACTOR_OBJ_TSUBO,      { -90,   0,   -270  }, { 0,      0,      0 }, 0x4808 }, // Collect: 24, Arrows (5)
+    { ACTOR_OBJ_TSUBO,      {  90,   0,   -270  }, { 0,      0,      0 }, 0x4A08 }, // Collect: 25, Arrows (5)
+    { ACTOR_OBJ_TSUBO,      { -90,   0,   -210  }, { 0,      0,      0 }, 0x4C08 }, // Collect: 26, Arrows (5)
+    { ACTOR_OBJ_TSUBO,      {  90,   0,   -210  }, { 0,      0,      0 }, 0x4E08 }, // Collect: 27, Arrows (5)
     { ACTOR_EN_KANBAN,      {  0,   -20,  -965  }, { 0,      0x8000, 0 }, 0x0049 },
     { ACTOR_EN_KANBAN,      {  0,   -20,  -830  }, { 0,      0,      0 }, 0x0047 },
-    { ACTOR_EN_HIT_TAG,     { -18,   204, -866  }, { 0,      0,      0 }, 0x7E00 }, // Switch: 3F
-    { ACTOR_EN_HIT_TAG,     {  20,   204, -866  }, { 0,      0,      0 }, 0x7E00 }, // Switch: 3F
-    { ACTOR_EN_HIT_TAG,     {  20,   204, -934  }, { 0,      0,      0 }, 0x7E00 }, // Switch: 3F
-    { ACTOR_EN_HIT_TAG,     { -19,   204, -934  }, { 0,      0,      0 }, 0x7E00 }, // Switch: 3F
-    { ACTOR_EN_WONDER_ITEM, {  0,    215, -865  }, { 0,      0,      1 }, 0x1806 }, // Collect: 06, Green Rupees
-    { ACTOR_EN_WONDER_ITEM, {  0,    215, -935  }, { 0,      0,      1 }, 0x1806 }, // Collect: 06, Green Rupees
+    { ACTOR_EN_HIT_TAG,     { -18,   204, -866  }, { 0,      0,      0 }, 0x7E00 }, // Switch: 3F, Green Rupees
+    { ACTOR_EN_HIT_TAG,     {  20,   204, -866  }, { 0,      0,      0 }, 0x7E00 }, // Switch: 3F, Green Rupees
+    { ACTOR_EN_HIT_TAG,     {  20,   204, -934  }, { 0,      0,      0 }, 0x7E00 }, // Switch: 3F, Green Rupees
+    { ACTOR_EN_HIT_TAG,     { -19,   204, -934  }, { 0,      0,      0 }, 0x7E00 }, // Switch: 3F, Green Rupees
+    { ACTOR_EN_WONDER_ITEM, {  0,    215, -865  }, { 0,      0,      1 }, 0x1806 }, // Switch: 06
+    { ACTOR_EN_WONDER_ITEM, {  0,    215, -935  }, { 0,      0,      1 }, 0x1806 }, // Switch: 06
 };
 
 RoomShapeCullable swamp_spider_house_room_1RoomShapeCullable_000220 = { 

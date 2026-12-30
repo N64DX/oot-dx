@@ -2748,6 +2748,13 @@ void DynaPoly_EnableCeilingCollision(PlayState* play, DynaCollisionContext* dyna
     }
 }
 
+void DynaPoly_DisableFloorCollision(PlayState* play, DynaCollisionContext* dyna, s32 bgId) {
+    if (DynaPoly_IsBgIdBgActor(bgId)) {
+        dyna->bgActorFlags[bgId] |= BGACTOR_FLOOR_COLLISION_DISABLED;
+        dyna->bitFlag |= DYNAPOLY_INVALIDATE_LOOKUP;
+    }
+}
+
 /**
  * original name: DynaPolyInfo_delReserve
  */
@@ -2860,7 +2867,7 @@ void DynaPoly_AddBgActorToLookup(PlayState* play, DynaCollisionContext* dyna, s3
             CollisionPoly* poly = &dyna->polyList[pi];
             s16 normalY = poly->normal.y;
 
-            if (normalY > COLPOLY_SNORMAL(0.5f)) {
+            if (normalY > COLPOLY_SNORMAL(0.5f) && !(dyna->bgActorFlags[bgId] & BGACTOR_FLOOR_COLLISION_DISABLED)) {
                 s16 polyIndex = pi;
 
                 DynaSSNodeList_SetSSListHead(&dyna->polyNodes, &dyna->bgActors[bgId].dynaLookup.floor, &polyIndex);
@@ -2968,7 +2975,7 @@ void DynaPoly_AddBgActorToLookup(PlayState* play, DynaCollisionContext* dyna, s3
         }
 
         newPoly->dist = -DOTXYZ(newNormal, dVtxList[(u32)COLPOLY_VTX_INDEX(newPoly->flags_vIA)]);
-        if (newNormal.y > 0.5f) {
+        if (newNormal.y > 0.5f && !(dyna->bgActorFlags[bgId] & BGACTOR_FLOOR_COLLISION_DISABLED)) {
             s16 polyId = *polyStartIndex + i;
 
             DynaSSNodeList_SetSSListHead(&dyna->polyNodes, &dyna->bgActors[bgId].dynaLookup.floor, &polyId);

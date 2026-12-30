@@ -23,6 +23,7 @@ typedef struct EnFirefly {
     /* 0x0314 */ ColliderJntSph collider;
     /* 0x0344 */ ColliderJntSphElement colliderElements[1];
     /* 0x0374 */ u8 shockTimer;
+    /* 0x0375 */ u8 isElectric;
 } EnFirefly; // size = 0x0375
 
 typedef enum KeeseType {

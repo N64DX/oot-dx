@@ -27,7 +27,6 @@
 #include "item.h"
 #include "play_state.h"
 
-#include "assets/objects/gameplay_field_keep/gameplay_field_keep.h"
 #include "assets/objects/gameplay_keep/gameplay_keep_extra.h"
 
 #define FLAGS ACTOR_FLAG_THROW_ONLY
@@ -228,7 +227,7 @@ void EnIshi_SpawnFragmentsLarge(EnIshi* this, PlayState* play) {
             phi_v1 = -320;
         }
         EffectSsKakera_Spawn(play, &pos, &velocity, &this->actor.world.pos, phi_v1, phi_v0, 30, 5, 0, scales[i], 5, 2,
-                             70, KAKERA_COLOR_WHITE, OBJECT_GAMEPLAY_FIELD_KEEP, gSilverRockFragmentsDL);
+                             70, KAKERA_COLOR_WHITE, OBJECT_GAMEPLAY_KEEP, gSilverRockFragmentsDL);
     }
 }
 

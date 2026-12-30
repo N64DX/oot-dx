@@ -103,3 +103,21 @@ u64 gWoodfallTemplePauseScreenMapFloor1LeftTex[] = {
 u64 gWoodfallTemplePauseScreenMapFloor1RightTex[] = {
 #include "assets/textures/map_48x85_static/gWoodfallTemplePauseScreenMapFloor1RightTex.i4.inc.c"
 };
+
+// Stone Tower Temple
+
+u64 gStoneTowerTemplePauseScreenMapFloor1LeftTex[] = {
+#include "assets/textures/map_48x85_static/gStoneTowerTemplePauseScreenMapFloor1LeftTex.i4.inc.c"
+};
+
+u64 gStoneTowerTemplePauseScreenMapFloor1RightTex[] = {
+#include "assets/textures/map_48x85_static/gStoneTowerTemplePauseScreenMapFloor1RightTex.i4.inc.c"
+};
+
+u64 gStoneTowerTemplePauseScreenMapBasement1LeftTex[] = {
+#include "assets/textures/map_48x85_static/gStoneTowerTemplePauseScreenMapBasement1LeftTex.i4.inc.c"
+};
+
+u64 gStoneTowerTemplePauseScreenMapBasement1RightTex[] = {
+#include "assets/textures/map_48x85_static/gStoneTowerTemplePauseScreenMapBasement1RightTex.i4.inc.c"
+};

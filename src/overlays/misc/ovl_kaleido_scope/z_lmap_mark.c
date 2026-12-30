@@ -139,7 +139,7 @@ void PauseMapMark_DrawForDungeon(PlayState* play) {
                     }
                 }
             } else {
-                display = true;
+                display = mapMarkData->markType != PAUSE_MAP_MARK_BOSS || play->sceneId != SCENE_STONE_TOWER_TEMPLE;
             }
 
             if (display) {
@@ -194,6 +194,8 @@ void PauseMapMark_Draw(PlayState* play) {
         case SCENE_ANCIENT_HOLLOW:
         case SCENE_GORON_MINES:
         case SCENE_WOODFALL_TEMPLE:
+        case SCENE_STONE_TOWER_TEMPLE:
+        case SCENE_STONE_TOWER_TEMPLE_INV:
             PauseMapMark_DrawForDungeon(play);
             break;
     }

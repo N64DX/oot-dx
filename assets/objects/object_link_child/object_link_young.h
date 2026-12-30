@@ -85,6 +85,11 @@ extern Gfx gLinkYoungRazorSwordSheathDL[];
 extern Gfx gLinkYoungGildedSwordSheathDL[];
 extern Gfx gLinkYoungMasterSwordSheathDL[];
 
+// Mirror Shield
+extern Gfx gLinkYoungMirrorShieldDL[];
+extern Gfx gLinkYoungHoldingMirrorShieldDL[];
+extern Gfx gLinkYoungMirrorShieldWithMatrixDL[];
+
 // Hero's Shield
 extern Gfx gLinkYoungHerosShieldDL[];
 extern Gfx gLinkYoungHoldingHerosShieldDL[];
@@ -95,15 +100,15 @@ extern Gfx gLinkYoungWoodenShieldDL[];
 extern Gfx gLinkYoungHoldingWoodenShieldDL[];
 extern Gfx gLinkYoungWoodenShieldWithMatrixDL[];
 
+// Sacred Shield
+extern Gfx gLinkYoungSacredShieldDL[];
+extern Gfx gLinkYoungHoldingSacredShieldDL[];
+extern Gfx gLinkYoungSacredShieldWithMatrixDL[];
+
 // Metal Shield
 extern Gfx gLinkYoungMetalShieldDL[];
 extern Gfx gLinkYoungHoldingMetalShieldDL[];
 extern Gfx gLinkYoungMetalShieldWithMatrixDL[];
-
-// Mirror Shield
-extern Gfx gLinkYoungMirrorShieldDL[];
-extern Gfx gLinkYoungHoldingMirrorShieldDL[];
-extern Gfx gLinkYoungMirrorShieldWithMatrixDL[];
 
 // Megaton Hammer
 extern Gfx gLinkYoungLeftHandHoldingHammerNearDL[];

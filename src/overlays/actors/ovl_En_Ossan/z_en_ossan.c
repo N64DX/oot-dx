@@ -620,7 +620,7 @@ void EnOssan_TalkHappyMaskShopkeeper(PlayState* play) {
 }
 
 void EnOssan_TalkSmithyShopkeeper(PlayState* play) {
-    Message_ContinueTextbox(play, SHIELD_DURABILITY ? 0x8305 : 0x8306);
+    Message_ContinueTextbox(play, HAS_SHIELD_DURABILITY ? 0x8305 : 0x8306);
 }
 
 void EnOssan_TalkAncientGroveShopkeeper(PlayState* play) {
@@ -799,7 +799,7 @@ void EnOssan_StartShopping(PlayState* play, EnOssan* this) {
         Message_ContinueTextbox(play, 0x83);
     }
 
-    if (this->actor.params == OSSAN_TYPE_SMITHY && SHIELD_DURABILITY) {
+    if (this->actor.params == OSSAN_TYPE_SMITHY && HAS_SHIELD_DURABILITY) {
         if (!GET_EVENTCHKINF(EVENTCHKINF_45) && !GET_INFTABLE(INFTABLE_TALKED_TO_SMITHY_PRE_TIME_SKIP))
             SET_INFTABLE(INFTABLE_TALKED_TO_SMITHY_PRE_TIME_SKIP);
         if (GET_EVENTCHKINF(EVENTCHKINF_45)) {
@@ -2273,7 +2273,7 @@ u16 EnOssan_SetupHelloDialog(EnOssan* this) {
     }
 
     if (this->actor.params == OSSAN_TYPE_SMITHY) {
-        if (!SHIELD_DURABILITY)
+        if (!HAS_SHIELD_DURABILITY)
             return 0x8304;
         if (!GET_EVENTCHKINF(EVENTCHKINF_45) && !GET_INFTABLE(INFTABLE_TALKED_TO_SMITHY_PRE_TIME_SKIP))
             return 0x8300;

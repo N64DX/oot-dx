@@ -220,6 +220,7 @@ void EnFirefly_Init(Actor* thisx, PlayState* play) {
         }
     }
 
+    this->isElectric = this->auraType == KEESE_AURA_ELECTRIC ? true : false;
     this->collider.elements[0].dim.worldSphere.radius = sJntSphInit.elements[0].dim.modelSphere.radius;
 }
 
@@ -873,8 +874,6 @@ void* bodyTextures[4][2] = {
     { gKeeseEarTex,   gElectricKeeseEarTex   },
 };
 
-#define IS_ELECTRIC (this->actor.params == KEESE_ELECTRIC_FLY) ? 1 : 0
-
 void EnFirefly_Draw(Actor* thisx, PlayState* play) {
     EnFirefly* this = (EnFirefly*)thisx;
 
@@ -887,10 +886,10 @@ void EnFirefly_Draw(Actor* thisx, PlayState* play) {
         gDPSetEnvColor(POLY_OPA_DISP++, 0, 0, 0, 255);
     }
 
-    gSPSegment(POLY_OPA_DISP++, 0x8, SEGMENTED_TO_VIRTUAL(bodyTextures[0][IS_ELECTRIC]));
-    gSPSegment(POLY_OPA_DISP++, 0x9, SEGMENTED_TO_VIRTUAL(bodyTextures[1][IS_ELECTRIC]));
-    gSPSegment(POLY_OPA_DISP++, 0xA, SEGMENTED_TO_VIRTUAL(bodyTextures[2][IS_ELECTRIC]));
-    gSPSegment(POLY_OPA_DISP++, 0xB, SEGMENTED_TO_VIRTUAL(bodyTextures[3][IS_ELECTRIC]));
+    gSPSegment(POLY_OPA_DISP++, 0x8, SEGMENTED_TO_VIRTUAL(bodyTextures[0][this->isElectric]));
+    gSPSegment(POLY_OPA_DISP++, 0x9, SEGMENTED_TO_VIRTUAL(bodyTextures[1][this->isElectric]));
+    gSPSegment(POLY_OPA_DISP++, 0xA, SEGMENTED_TO_VIRTUAL(bodyTextures[2][this->isElectric]));
+    gSPSegment(POLY_OPA_DISP++, 0xB, SEGMENTED_TO_VIRTUAL(bodyTextures[3][this->isElectric]));
 
     if (this->auraType == KEESE_AURA_ELECTRIC)
         EnFirefly_UpdateBodyShock(thisx, play);
@@ -915,10 +914,10 @@ void EnFirefly_DrawInvisible(Actor* thisx, PlayState* play) {
     if (this->auraType == KEESE_AURA_ELECTRIC)
         EnFirefly_UpdateBodyShock(thisx, play);
 
-    gSPSegment(POLY_XLU_DISP++, 0x8, SEGMENTED_TO_VIRTUAL(bodyTextures[0][IS_ELECTRIC]));
-    gSPSegment(POLY_XLU_DISP++, 0x9, SEGMENTED_TO_VIRTUAL(bodyTextures[1][IS_ELECTRIC]));
-    gSPSegment(POLY_XLU_DISP++, 0xA, SEGMENTED_TO_VIRTUAL(bodyTextures[2][IS_ELECTRIC]));
-    gSPSegment(POLY_XLU_DISP++, 0xB, SEGMENTED_TO_VIRTUAL(bodyTextures[3][IS_ELECTRIC]));
+    gSPSegment(POLY_XLU_DISP++, 0x8, SEGMENTED_TO_VIRTUAL(bodyTextures[0][this->isElectric]));
+    gSPSegment(POLY_XLU_DISP++, 0x9, SEGMENTED_TO_VIRTUAL(bodyTextures[1][this->isElectric]));
+    gSPSegment(POLY_XLU_DISP++, 0xA, SEGMENTED_TO_VIRTUAL(bodyTextures[2][this->isElectric]));
+    gSPSegment(POLY_XLU_DISP++, 0xB, SEGMENTED_TO_VIRTUAL(bodyTextures[3][this->isElectric]));
 
     POLY_XLU_DISP = SkelAnime_Draw(play, this->skelAnime.skeleton, this->skelAnime.jointTable,
                                    EnFirefly_OverrideLimbDraw, EnFirefly_PostLimbDraw, this, POLY_XLU_DISP);

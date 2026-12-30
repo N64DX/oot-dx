@@ -372,6 +372,24 @@ static u8 sItemDropIds[] = {
     ITEM00_RECOVERY_HEART,
     ITEM00_SEEDS,
     ITEM00_FLEXIBLE,
+
+    // COLLECTIBLE_DROP_TABLE_15
+    ITEM00_STICK,
+    ITEM00_STICK,
+    ITEM00_STICK,
+    ITEM00_STICK,
+    ITEM00_STICK,
+    ITEM00_STICK,
+    ITEM00_NUTS,
+    ITEM00_NUTS,
+    ITEM00_NUTS,
+    ITEM00_NUTS,
+    ITEM00_NUTS,
+    ITEM00_NUTS,
+    ITEM00_NONE,
+    ITEM00_NONE,
+    ITEM00_NONE,
+    ITEM00_NONE,
 };
 
 static u8 sDropQuantities[] = {
@@ -390,6 +408,7 @@ static u8 sDropQuantities[] = {
     3, 3, 3, 1, 3, 3, 3, 1, 1, 3, 1, 3, 1, 1, 1, 3, // 12
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, // 13
     3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, // 14
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, // 15
 };
 
 void EnItem00_SetupAction(EnItem00* this, EnItem00ActionFunc actionFunc) {
