@@ -289,7 +289,7 @@ BAD_RETURN(s32) Scene_CommandRoomBehavior(PlayState* play, SceneCmd* cmd) {
     play->roomCtx.curRoom.environmentType = cmd->roomBehavior.gpFlag2 & 0xFF;
     play->roomCtx.curRoom.lensMode = (cmd->roomBehavior.gpFlag2 >> 8) & 1;
     play->msgCtx.disableWarpSongs = (cmd->roomBehavior.gpFlag2 >> 0xA) & 1;
-    play->roomCtx.curRoom.enablePosLights = 0;
+    play->roomCtx.curRoom.enablePosLights = false;
 }
 
 BAD_RETURN(s32) Scene_CommandRoomShape(PlayState* play, SceneCmd* cmd) {
@@ -616,7 +616,12 @@ BAD_RETURN(s32) Scene_CommandRoomBehaviorPosLights(PlayState* play, SceneCmd* cm
     play->roomCtx.curRoom.environmentType = cmd->roomBehavior.gpFlag2 & 0xFF;
     play->roomCtx.curRoom.lensMode = (cmd->roomBehavior.gpFlag2 >> 8) & 1;
     play->msgCtx.disableWarpSongs = (cmd->roomBehavior.gpFlag2 >> 0xA) & 1;
-    play->roomCtx.curRoom.enablePosLights = 1;
+    play->roomCtx.curRoom.enablePosLights = true;
+}
+
+BAD_RETURN(s32) Scene_CommandWindEnablePushback(PlayState* play, SceneCmd* cmd) {
+    play->envCtx.windEnablePushback = true;
+    play->envCtx.windDirection.x = play->envCtx.windDirection.y = play->envCtx.windDirection.z = play->envCtx.windSpeed = 0;
 }
 
 SceneCmdHandlerFunc sSceneCmdHandlers[SCENE_CMD_ID_MAX] = {
@@ -650,6 +655,7 @@ SceneCmdHandlerFunc sSceneCmdHandlers[SCENE_CMD_ID_MAX] = {
     Scene_CommandTitleCard,                // SCENE_CMD_ID_TITLE_CARD
     Scene_CommandRestrictions,             // SCENE_CMD_ID_RESTRICTIONS
     Scene_CommandRoomBehaviorPosLights,    // SCENE_CMD_ID_ROOM_BEHAVIOR_WITH_POS_LIGHTS
+    Scene_CommandWindEnablePushback,       // SCENE_CMD_ID_WIND_ENABLE_PUSHBACK
 };
 
 RomFile sNaviQuestHintFiles[] = {

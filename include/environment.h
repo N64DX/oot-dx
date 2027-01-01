@@ -248,6 +248,7 @@ typedef struct EnvironmentContext {
     /* 0xF3 */ u8 finalHoursBellIndex;
     /* 0xF4 */ u16 timerChallengeSkyboxFadeTimer;
     /* 0xF6 */ u8 finalHoursBellReady;
+    /* 0xF7 */ u8 windEnablePushback;
 } EnvironmentContext; // size = 0xFC
 
 extern u8 gSkyboxIsChanging;

@@ -13587,7 +13587,7 @@ void Player_UpdateCommon(Player* this, PlayState* play, Input* input) {
                 this->actor.velocity.z += this->pushedSpeed * Math_CosS(this->pushedYaw);
 
                 temp_fv1_2 = 10.0f - this->actor.velocity.y;
-                if (temp_fv1_2 > 0.0f && play->sceneId > SCENE_OUTSIDE_GANONS_CASTLE) {
+                if (temp_fv1_2 > 0.0f && play->envCtx.windEnablePushback) {
                     f32 sp58 = 1.0f;
                     f32 sp54 = this->windSpeed * sp58;
                     f32 sp50 = Math_SinS(this->windAngleX) * sp54;

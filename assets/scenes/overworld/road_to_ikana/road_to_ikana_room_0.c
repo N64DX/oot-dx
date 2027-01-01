@@ -13,8 +13,8 @@ SceneCmd road_to_ikana_room_0[] = {
     SCENE_CMD_TIME_SETTINGS(255, 255, 10),
     SCENE_CMD_WIND_SETTINGS(80, 80, 80, 0),
     SCENE_CMD_ROOM_SHAPE(&road_to_ikana_room_0RoomShapeCullable_000550),
-    SCENE_CMD_OBJECT_LIST(11, road_to_ikana_room_0ObjectList_000040),
-    SCENE_CMD_ACTOR_LIST(38, road_to_ikana_room_0ActorEntry_000064),
+    SCENE_CMD_OBJECT_LIST(10, road_to_ikana_room_0ObjectList_000040),
+    SCENE_CMD_ACTOR_LIST(37, road_to_ikana_room_0ActorEntry_000064),
     SCENE_CMD_END(),
 };
 
@@ -28,7 +28,6 @@ s16 road_to_ikana_room_0ObjectList_000040[] = {
     OBJECT_GOROIWA,
     OBJECT_HAMMERGEIST,
     OBJECT_BOX,
-    OBJECT_SPOT00_OBJECTS,
     OBJECT_SEK,
 };
 
@@ -68,18 +67,17 @@ ActorEntry road_to_ikana_room_0ActorEntry_000064[] = {
     { ACTOR_EN_A_OBJ,           {  1614,  200,  -877 }, {      0,      0,  0 }, 0x460A }, 
     { ACTOR_EN_HAMMERGEIST,     {  1614,  200,  -777 }, {      0, 0xC000,  0 }, 0x0000 }, // Sets switch: 00
     { ACTOR_EN_BOX,             {  2014,  200,  -877 }, {   0x3E, 0x4000,  0 }, 0xB000 }, // Chest: 00, checks switch: 00, Piece of Heart
-    { ACTOR_BG_SPOT00_HANEBASI, {   790,  328, -1810 }, { 0x1000, 0xF574,  0 }, 0xFFFE },
     { ACTOR_EN_WEATHER_TAG,     {  4000,  575,  -500 }, {      0,      0,  0 }, 0x0A00 },
     { ACTOR_OBJ_WARPSTONE,      {  1825,  200,   125 }, {      0, 0xA800,  0 }, 0x0003 }, // Requiem of Spirit
 };
 
 RoomShapeCullable road_to_ikana_room_0RoomShapeCullable_000550 = { 
-    2, 14,
+    2, 15,
     road_to_ikana_room_0RoomShapeCullableEntry_00055C,
     road_to_ikana_room_0RoomShapeCullableEntry_00055C + ARRAY_COUNTU(road_to_ikana_room_0RoomShapeCullableEntry_00055C)
 };
 
-RoomShapeCullableEntry road_to_ikana_room_0RoomShapeCullableEntry_00055C[14] = {
+RoomShapeCullableEntry road_to_ikana_room_0RoomShapeCullableEntry_00055C[15] = {
     { {    611,    292,    -77 },    140, road_to_ikana_room_0DL_001DF8, NULL },
     { {   1074,    414,    -93 },    298, road_to_ikana_room_0DL_002440, NULL },
     { {    990,    395,  -1524 },    192, road_to_ikana_room_0DL_002A18, NULL },
@@ -94,68 +92,73 @@ RoomShapeCullableEntry road_to_ikana_room_0RoomShapeCullableEntry_00055C[14] = {
     { {   1361,    337,  -1032 },   1112, road_to_ikana_room_0DL_0018E0, NULL },
     { {  -1369,    220,  -1730 },   3762, road_to_ikana_room_0DL_0041E0, NULL },
     { {   -875,    170,  -1258 },   2546, road_to_ikana_room_0DL_0043C0, NULL },
+    { {    742,    200,  -1628 },    320, road_to_ikana_room_0DL_Ramp,   NULL },
 };
 
 s32 road_to_ikana_room_0_terminatorMaybe_00064C = { 0x01000000 };
 
-Vtx road_to_ikana_room_0Vtx_000658[] = {
+static Vtx road_to_ikana_room_0Vtx_000658[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_000658.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_0017E0[] = {
+static Vtx road_to_ikana_room_0Vtx_0017E0[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_0017E0.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_001A18[] = {
+static Vtx road_to_ikana_room_0Vtx_001A18[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_001A18.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_001E08[] = {
+static Vtx road_to_ikana_room_0Vtx_001E08[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_001E08.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_002450[] = {
+static Vtx road_to_ikana_room_0Vtx_002450[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_002450.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_002A28[] = {
+static Vtx road_to_ikana_room_0Vtx_002A28[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_002A28.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_002DB0[] = {
+static Vtx road_to_ikana_room_0Vtx_002DB0[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_002DB0.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_003170[] = {
+static Vtx road_to_ikana_room_0Vtx_003170[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_003170.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_003460[] = {
+static Vtx road_to_ikana_room_0Vtx_003460[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_003460.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_003848[] = {
+static Vtx road_to_ikana_room_0Vtx_003848[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_003848.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_003C80[] = {
+static Vtx road_to_ikana_room_0Vtx_003C80[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_003C80.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_004080[] = {
+static Vtx road_to_ikana_room_0Vtx_004080[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_004080.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_0042C0[] = {
+static Vtx road_to_ikana_room_0Vtx_0042C0[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_0042C0.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_004518[] = {
+static Vtx road_to_ikana_room_0Vtx_004518[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_004518.vtx.inc"
 };
 
-Vtx road_to_ikana_room_0Vtx_0048D8[] = {
+static Vtx road_to_ikana_room_0Vtx_0048D8[] = {
 #include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_0048D8.vtx.inc"
+};
+
+static Vtx road_to_ikana_room_0Vtx_ramp[] = {
+#include "assets/scenes/overworld/road_to_ikana/road_to_ikana_room_0Vtx_ramp.vtx.inc"
 };
 
 static u64 scene_texture_08_Tex_000000[] = {
@@ -666,5 +669,23 @@ Gfx road_to_ikana_room_0DL_004BA8_2[] = {
 Gfx road_to_ikana_room_0DL_004BA8[] = {
     gsSPDisplayList(road_to_ikana_room_0DL_004BA8_1),
     gsSPDisplayList(road_to_ikana_room_0DL_004BA8_2),
+    gsSPEndDisplayList(),
+};
+
+Gfx road_to_ikana_room_0DL_Ramp[] = {
+    gsSPVertex(road_to_ikana_room_0Vtx_ramp, 13, 0),
+    gsSPTexture(0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON),
+    gsDPPipeSync(),
+    gsDPSetCombineLERP(TEXEL1, TEXEL0, PRIM_LOD_FRAC, TEXEL0, TEXEL1, TEXEL0, PRIM_LOD_FRAC, TEXEL0, COMBINED, 0, SHADE, 0, COMBINED, 0, PRIMITIVE, 0),
+    gsDPSetPrimColor(0, 0xB9, 255, 255, 255, 255),
+    gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2),
+    gsDPSetTextureLUT(G_TT_NONE),
+    gsDPLoadTextureBlock_4b(road_to_ikana_sceneTex_005850, G_IM_FMT_I, 64, 64, 15, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 6, 6, 15, 15),
+    gsDPLoadMultiBlock(road_to_ikana_sceneTex_004850, 0x0100, 1, G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, 3, 4),
+    gsSPLoadGeometryMode(G_ZBUFFER | G_SHADE | G_CULL_BACK | G_FOG | G_LIGHTING | G_SHADING_SMOOTH),
+    gsSP2Triangles(0, 1, 2, 0, 0, 2, 3, 0),
+    gsSP2Triangles(1, 4, 5, 0, 1, 5, 2, 0),
+    gsSP1Triangle(6, 7, 8, 0),
+    gsSP2Triangles(9, 10, 11, 0, 9, 11, 12, 0),
     gsSPEndDisplayList(),
 };

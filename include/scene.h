@@ -483,7 +483,8 @@ typedef enum SceneCommandTypeID {
     /* 0x1B */ SCENE_CMD_ID_TITLE_CARD,
     /* 0x1C */ SCENE_CMD_ID_RESTRICTIONS,
     /* 0x1D */ SCENE_CMD_ID_ROOM_BEHAVIOR_WITH_POS_LIGHTS,
-    /* 0x1E */ SCENE_CMD_ID_MAX
+    /* 0x1E */ SCENE_CMD_ID_WIND_ENABLE_PUSHBACK,
+    /* 0x1F */ SCENE_CMD_ID_MAX
 } SceneCommandTypeID;
 
 #define SCENE_CMD_PLAYER_ENTRY_LIST(length, playerEntryList) \
@@ -577,6 +578,9 @@ typedef enum SceneCommandTypeID {
 #define SCENE_CMD_ROOM_BEHAVIOR_WITH_POS_LIGHTS(type, environment, showInvisActors, disableWarpSongs) \
     { SCENE_CMD_ID_ROOM_BEHAVIOR_WITH_POS_LIGHTS, type, \
         environment | _SHIFTL(showInvisActors, 8, 1) | _SHIFTL(disableWarpSongs, 10, 1) }
+
+#define SCENE_CMD_WIND_ENABLE_PUSHBACK() \
+    { SCENE_CMD_ID_WIND_ENABLE_PUSHBACK, 0, CMD_W(0) }
 
 s32 Scene_ExecuteCommands(struct PlayState* play, SceneCmd* sceneCmd);
 void Scene_ResetTransitionActorList(struct GameState* state, TransitionActorList* transitionActors);

@@ -25,6 +25,7 @@ SceneCmd stone_tower_temple_scene[] = {
     SCENE_CMD_SKYBOX_SETTINGS(SKYBOX_TERMINA_SKY, 8, LIGHT_MODE_TIME),
     SCENE_CMD_EXIT_LIST(stone_tower_temple_sceneExitList_0001DC),
     SCENE_CMD_ENV_LIGHT_SETTINGS(29, stone_tower_temple_sceneLightSettings0x0001E0),
+    SCENE_CMD_WIND_ENABLE_PUSHBACK(),
     SCENE_CMD_END(),
 };
 
